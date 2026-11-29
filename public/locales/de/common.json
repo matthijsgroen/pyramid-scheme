@@ -1362,32 +1362,32 @@
       "legs": "Dann kommt die nächste Menge, abgemessen von dem, was dann noch in den Gefäßen ist.",
       "default": {
         "moves": "Heb einen Kanister hoch und wähle dann einen anderen, um hineinzugießen. Das Gießen hört auf, wenn der erste leer oder der zweite voll ist.",
-        "contents": "Mehr Wasser gibt es nicht – ein Kanister ist am Anfang voll, und man kann nichts wegschütten oder neu holen.",
+        "contents": "Mehr Wasser gibt es nicht – man kann nichts wegschütten oder neu holen.",
         "levels": "Auf jedem Kanister steht, wie viel drin ist und wie viel reinpasst, wenn er voll ist."
       },
       "grain": {
         "moves": "Heb ein Maß hoch und wähle dann ein anderes, um das Korn hineinzukippen. Das Kippen hört auf, wenn das erste leer ist oder das zweite bis zum Rand voll.",
-        "contents": "Mehr Korn gibt es nicht – ein Maß ist am Anfang voll, und man kann nichts wegfegen oder aus dem Kornspeicher holen.",
+        "contents": "Mehr Korn gibt es nicht – man kann nichts wegfegen oder aus dem Kornspeicher holen.",
         "levels": "Auf jedem Maß steht, wie viel drin ist und wie viel reinpasst, wenn es bis zum Rand voll ist."
       },
       "oil": {
         "moves": "Heb einen Krug hoch und wähle dann einen anderen, um hineinzugießen. Das Gießen hört auf, wenn der erste leer oder der zweite voll ist.",
-        "contents": "Mehr Öl gibt es nicht – ein Krug ist am Anfang voll, und man kann nichts wegschütten oder neu abfüllen.",
+        "contents": "Mehr Öl gibt es nicht – man kann nichts wegschütten oder neu abfüllen.",
         "levels": "Auf jedem Krug steht, wie viel drin ist und wie viel reinpasst, wenn er voll ist."
       },
       "wine": {
         "moves": "Heb eine Amphore hoch und wähle dann eine andere, um umzufüllen. Das Umfüllen hört auf, wenn die erste leer oder die zweite voll ist.",
-        "contents": "Mehr Wein gibt es nicht – eine Amphore ist am Anfang voll, und man kann nichts verschütten oder aus dem Keller holen.",
+        "contents": "Mehr Wein gibt es nicht – man kann nichts verschütten oder aus dem Keller holen.",
         "levels": "Auf jeder Amphore steht, wie viel drin ist und wie viel reinpasst, wenn sie voll ist."
       },
       "natron": {
         "moves": "Heb einen Krug hoch und wähle dann einen anderen, um das Natron hineinzukippen. Das Kippen hört auf, wenn der erste leer ist oder der zweite bis zum Deckel voll.",
-        "contents": "Mehr Natron gibt es nicht – ein Krug ist am Anfang voll, und man kann nichts wegfegen oder neu holen.",
+        "contents": "Mehr Natron gibt es nicht – man kann nichts wegfegen oder neu holen.",
         "levels": "Auf jedem Krug steht, wie viel drin ist und wie viel reinpasst, wenn er bis zum Deckel voll ist."
       },
       "ink": {
         "moves": "Heb einen Topf hoch und wähle dann einen anderen, um hineinzugießen. Das Gießen hört auf, wenn der erste leer oder der zweite voll ist.",
-        "contents": "Mehr Tinte gibt es nicht – ein Topf ist am Anfang voll, und man kann nichts auskippen oder frisch anrühren.",
+        "contents": "Mehr Tinte gibt es nicht – man kann nichts auskippen oder frisch anrühren.",
         "levels": "Auf jedem Topf steht, wie viel drin ist und wie viel reinpasst, wenn er voll ist."
       }
     },

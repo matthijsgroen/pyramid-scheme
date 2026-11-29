@@ -1602,32 +1602,32 @@
       "legs": "Tada kitas kiekis, matuojamas iš to, kas induose liko.",
       "default": {
         "moves": "Paimk talpyklą, tada pasirink kitą, kad į ją pilstum. Pilti liaujamasi, kai pirmoji ištuštėja arba antroji prisipildo.",
-        "contents": "Tai visas vanduo, koks yra — viena talpykla iš pradžių pilna, ir nieko negalima išpilti ar atsinešti.",
+        "contents": "Tai visas vanduo, koks yra — nieko negalima išpilti ar atsinešti.",
         "levels": "Ant kiekvienos talpyklos parašyta, kiek joje yra ir kiek telpa, kai ji pilna."
       },
       "grain": {
         "moves": "Pakelk saiką, tada pasirink kitą, kad į jį subertum grūdus. Berti liaujamasi, kai pirmasis ištuštėja arba antrasis prisipildo iki kraštų.",
-        "contents": "Tai visi grūdai, kokie yra — vienas saikas iš pradžių pilnas, ir nieko negalima iššluoti ar atsinešti iš klėties.",
+        "contents": "Tai visi grūdai, kokie yra — nieko negalima iššluoti ar atsinešti iš klėties.",
         "levels": "Ant kiekvieno saiko parašyta, kiek jame yra ir kiek telpa, kai jis pilnas iki kraštų."
       },
       "oil": {
         "moves": "Pakelk ąsotį, tada pasirink kitą, kad į jį pilstum. Pilti liaujamasi, kai pirmasis ištuštėja arba antrasis prisipildo.",
-        "contents": "Tai visas aliejus, koks yra — vienas ąsotis iš pradžių pilnas, ir nieko negalima išpilti ar įsipilti.",
+        "contents": "Tai visas aliejus, koks yra — nieko negalima išpilti ar įsipilti.",
         "levels": "Ant kiekvieno ąsočio parašyta, kiek jame yra ir kiek telpa, kai jis pilnas."
       },
       "wine": {
         "moves": "Pakelk amforą, tada pasirink kitą, kad į ją perpiltum. Pilti liaujamasi, kai pirmoji ištuštėja arba antroji prisipildo.",
-        "contents": "Tai visas vynas, koks yra — viena amfora iš pradžių pilna, ir nieko negalima išlaistyti ar atsinešti iš rūsio.",
+        "contents": "Tai visas vynas, koks yra — nieko negalima išlaistyti ar atsinešti iš rūsio.",
         "levels": "Ant kiekvienos amforos parašyta, kiek joje yra ir kiek telpa, kai ji pilna."
       },
       "natron": {
         "moves": "Pakelk indą, tada pasirink kitą, kad į jį subertum natroną. Berti liaujamasi, kai pirmasis ištuštėja arba antrasis prisipildo iki dangčio.",
-        "contents": "Tai visas natronas, koks yra — vienas indas iš pradžių pilnas, ir nieko negalima iššluoti ar atsinešti.",
+        "contents": "Tai visas natronas, koks yra — nieko negalima iššluoti ar atsinešti.",
         "levels": "Ant kiekvieno indo parašyta, kiek jame yra ir kiek telpa, kai jis pilnas iki dangčio."
       },
       "ink": {
         "moves": "Pakelk puodelį, tada pasirink kitą, kad į jį pilstum. Pilti liaujamasi, kai pirmasis ištuštėja arba antrasis prisipildo.",
-        "contents": "Tai visas rašalas, koks yra — vienas puodelis iš pradžių pilnas, ir nieko negalima išpilti ar pasigaminti naujo.",
+        "contents": "Tai visas rašalas, koks yra — nieko negalima išpilti ar pasigaminti naujo.",
         "levels": "Ant kiekvieno puodelio parašyta, kiek jame yra ir kiek telpa, kai jis pilnas."
       }
     },

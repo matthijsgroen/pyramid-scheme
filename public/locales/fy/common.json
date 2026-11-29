@@ -1362,32 +1362,32 @@
       "legs": "Dêrnei de folgjende hoemannichte, metten út wat der noch yn 'e fetten stiet.",
       "default": {
         "moves": "Pak in krûk op en kies dan in oare om oer te jitten. It jitten stopet sa gau't de earste leech is of de twadde fol.",
-        "contents": "Dit is al it wetter dat der is — ien krûk begjint fol, en der kin neat ôf en neat by.",
+        "contents": "Dit is al it wetter dat der is — der kin neat ôf en neat by.",
         "levels": "Op elke krûk stiet hoefolle der yn sit, en hoefolle der fol yn giet."
       },
       "grain": {
         "moves": "Til in mjitte op en kies dan in oare om it nôt deryn te stoartsjen. It stoartsjen stopet sa gau't de earste leech is of de twadde oant de râne stiet.",
-        "contents": "Dit is al it nôt dat der is — ien mjitte begjint fol, en der kin neat ôf en neat by út 'e skuorre.",
+        "contents": "Dit is al it nôt dat der is — der kin neat ôf en neat by út 'e skuorre.",
         "levels": "Op elke mjitte stiet hoefolle der yn sit, en hoefolle der oant de râne yn giet."
       },
       "oil": {
         "moves": "Til in krûk op en kies dan in oare om oer te jitten. It jitten stopet sa gau't de earste leech is of de twadde fol.",
-        "contents": "Dit is alle oalje dy't der is — ien krûk begjint fol, en der kin neat ôf en neat by.",
+        "contents": "Dit is alle oalje dy't der is — der kin neat ôf en neat by.",
         "levels": "Op elke krûk stiet hoefolle der yn sit, en hoefolle der fol yn giet."
       },
       "wine": {
         "moves": "Til in amfoar op en kies dan in oare om oer te skinken. It skinken stopet sa gau't de earste leech is of de twadde fol.",
-        "contents": "Dit is alle wyn dy't der is — ien amfoar begjint fol, en der kin neat ôf en neat by út 'e kelder.",
+        "contents": "Dit is alle wyn dy't der is — der kin neat ôf en neat by út 'e kelder.",
         "levels": "Op elke amfoar stiet hoefolle der yn sit, en hoefolle der fol yn giet."
       },
       "natron": {
         "moves": "Til in kanoop op en kies dan in oare om it natron deryn te stoartsjen. It stoartsjen stopet sa gau't de earste leech is of de twadde oant it deksel stiet.",
-        "contents": "Dit is al it natron dat der is — ien kanoop begjint fol, en der kin neat ôf en neat by.",
+        "contents": "Dit is al it natron dat der is — der kin neat ôf en neat by.",
         "levels": "Op elke kanoop stiet hoefolle der yn sit, en hoefolle der oant it deksel yn giet."
       },
       "ink": {
         "moves": "Til in pot op en kies dan in oare om oer te jitten. It jitten stopet sa gau't de earste leech is of de twadde fol.",
-        "contents": "Dit is alle inket dy't der is — ien pot begjint fol, en der kin neat ôf en der kin neat by wreaun wurde.",
+        "contents": "Dit is alle inket dy't der is — der kin neat ôf en der kin neat by wreaun wurde.",
         "levels": "Op elke pot stiet hoefolle der yn sit, en hoefolle der fol yn giet."
       }
     },

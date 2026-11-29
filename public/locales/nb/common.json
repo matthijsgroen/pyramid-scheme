@@ -1362,32 +1362,32 @@
       "legs": "Så den neste mengden, målt fra det beholderne har igjen.",
       "default": {
         "moves": "Løft en beholder, og velg så en annen for å helle over i den. Du slutter å helle når den første er tom eller den andre er full.",
-        "contents": "Dette er alt vannet som finnes – én beholder er full fra start, og ingenting kan helles ut eller hentes.",
+        "contents": "Dette er alt vannet som finnes – ingenting kan helles ut eller hentes.",
         "levels": "Hver beholder viser hvor mye som er i den, og hvor mye den rommer når den er full."
       },
       "grain": {
         "moves": "Løft et mål, og velg så et annet for å tømme kornet over i det. Du slutter når det første er tomt eller det andre er fylt til kanten.",
-        "contents": "Dette er alt kornet som finnes – ett mål er fullt fra start, og ingenting kan feies bort eller hentes fra kornlageret.",
+        "contents": "Dette er alt kornet som finnes – ingenting kan feies bort eller hentes fra kornlageret.",
         "levels": "Hvert mål viser hvor mye som er i det, og hvor mye det rommer når det er fylt til kanten."
       },
       "oil": {
         "moves": "Løft en krukke, og velg så en annen for å helle over i den. Du slutter å helle når den første er tom eller den andre er full.",
-        "contents": "Dette er all oljen som finnes – én krukke er full fra start, og ingenting kan helles ut eller hentes.",
+        "contents": "Dette er all oljen som finnes – ingenting kan helles ut eller hentes.",
         "levels": "Hver krukke viser hvor mye som er i den, og hvor mye den rommer når den er full."
       },
       "wine": {
         "moves": "Løft en amfora, og velg så en annen for å helle over i den. Du slutter å helle når den første er tom eller den andre er full.",
-        "contents": "Dette er all vinen som finnes – én amfora er full fra start, og ingenting kan søles eller hentes fra kjelleren.",
+        "contents": "Dette er all vinen som finnes – ingenting kan søles eller hentes fra kjelleren.",
         "levels": "Hver amfora viser hvor mye som er i den, og hvor mye den rommer når den er full."
       },
       "natron": {
         "moves": "Løft en krukke, og velg så en annen for å tømme natronet over i den. Du slutter når den første er tom eller den andre er fylt opp til lokket.",
-        "contents": "Dette er alt natronet som finnes – én krukke er full fra start, og ingenting kan feies bort eller hentes.",
+        "contents": "Dette er alt natronet som finnes – ingenting kan feies bort eller hentes.",
         "levels": "Hver krukke viser hvor mye som er i den, og hvor mye den rommer når den er fylt opp til lokket."
       },
       "ink": {
         "moves": "Løft en krukke, og velg så en annen for å helle over i den. Du slutter å helle når den første er tom eller den andre er full.",
-        "contents": "Dette er alt blekket som finnes – én krukke er full fra start, og ingenting kan helles ut eller lages nytt.",
+        "contents": "Dette er alt blekket som finnes – ingenting kan helles ut eller lages nytt.",
         "levels": "Hver krukke viser hvor mye som er i den, og hvor mye den rommer når den er full."
       }
     },

@@ -1362,32 +1362,32 @@
       "legs": "Gero hurrengo kopurua, ontziek geratzen zaien edukitik neurtuta.",
       "default": {
         "moves": "Hartu ontzi bat, eta gero aukeratu beste bat hartara isurtzeko. Isurtzea gelditzen da lehena hustu edo bigarrena bete denean.",
-        "contents": "Hau da dagoen ur guztia: ontzi bat beteta hasten da, eta ezin da ezer bota edo ekarri.",
+        "contents": "Hau da dagoen ur guztia: ezin da ezer bota edo ekarri.",
         "levels": "Ontzi bakoitzak dio zenbat duen barruan, eta zenbat sartzen zaion beteta dagoenean."
       },
       "grain": {
         "moves": "Altxatu neurri bat, eta gero aukeratu beste bat garia hartara isurtzeko. Isurtzea gelditzen da lehena hustu edo bigarrena ertzeraino bete denean.",
-        "contents": "Hau da dagoen gari guztia: neurri bat beteta hasten da, eta ezin da ezer erratzaz kendu edo alearen biltegitik ekarri.",
+        "contents": "Hau da dagoen gari guztia: ezin da ezer erratzaz kendu edo alearen biltegitik ekarri.",
         "levels": "Neurri bakoitzak dio zenbat duen barruan, eta zenbat sartzen zaion ertzeraino beteta."
       },
       "oil": {
         "moves": "Altxatu pitxer bat, eta gero aukeratu beste bat hartara isurtzeko. Isurtzea gelditzen da lehena hustu edo bigarrena bete denean.",
-        "contents": "Hau da dagoen olio guztia: pitxer bat beteta hasten da, eta ezin da ezer bota edo atera.",
+        "contents": "Hau da dagoen olio guztia: ezin da ezer bota edo atera.",
         "levels": "Pitxer bakoitzak dio zenbat duen barruan, eta zenbat sartzen zaion beteta dagoenean."
       },
       "wine": {
         "moves": "Altxatu anfora bat, eta gero aukeratu beste bat hartara isurtzeko. Isurtzea gelditzen da lehena hustu edo bigarrena bete denean.",
-        "contents": "Hau da dagoen ardo guztia: anfora bat beteta hasten da, eta ezin da ezer isuri edo upategitik ekarri.",
+        "contents": "Hau da dagoen ardo guztia: ezin da ezer isuri edo upategitik ekarri.",
         "levels": "Anfora bakoitzak dio zenbat duen barruan, eta zenbat sartzen zaion beteta dagoenean."
       },
       "natron": {
         "moves": "Altxatu ontzi bat, eta gero aukeratu beste bat natroia hartara isurtzeko. Isurtzea gelditzen da lehena hustu edo bigarrena tapara arte bete denean.",
-        "contents": "Hau da dagoen natroi guztia: ontzi bat beteta hasten da, eta ezin da ezer kendu edo ekarri.",
+        "contents": "Hau da dagoen natroi guztia: ezin da ezer kendu edo ekarri.",
         "levels": "Ontzi bakoitzak dio zenbat duen barruan, eta zenbat sartzen zaion tapara arte beteta."
       },
       "ink": {
         "moves": "Altxatu pote bat, eta gero aukeratu beste bat hartara isurtzeko. Isurtzea gelditzen da lehena hustu edo bigarrena bete denean.",
-        "contents": "Hau da dagoen tinta guztia: pote bat beteta hasten da, eta ezin da ezer bota edo berria egin.",
+        "contents": "Hau da dagoen tinta guztia: ezin da ezer bota edo berria egin.",
         "levels": "Pote bakoitzak dio zenbat duen barruan, eta zenbat sartzen zaion beteta dagoenean."
       }
     },

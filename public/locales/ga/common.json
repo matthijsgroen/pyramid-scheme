@@ -1722,32 +1722,32 @@
       "legs": "Ansin an chéad mhéid eile, tomhaiste ó cibé rud atá fágtha sna soithí.",
       "default": {
         "moves": "Pioc suas canstán, ansin roghnaigh ceann eile le doirteadh isteach ann. Stopann an doirteadh nuair a bhíonn an chéad cheann folamh nó an dara ceann lán.",
-        "contents": "Seo an t-uisce ar fad atá ann — tosaíonn canstán amháin lán, agus ní féidir aon cheann a chaitheamh amach ná a fháil.",
+        "contents": "Seo an t-uisce ar fad atá ann — ní féidir aon rud a chaitheamh amach ná a fháil.",
         "levels": "Insíonn gach canstán cé mhéad atá ann, i gcomparáid le cé mhéad a choinníonn sé nuair atá sé lán."
       },
       "grain": {
         "moves": "Ardaigh miosúr, ansin roghnaigh ceann eile leis an ngrán a dhoirteadh isteach. Stopann an doirteadh nuair a bhíonn an chéad cheann folamh nó an dara ceann lán go béal.",
-        "contents": "Seo an grán ar fad atá ann — tosaíonn miosúr amháin lán, agus ní féidir aon cheann a scuabadh ar shiúl ná a fháil ón ngráinseach.",
+        "contents": "Seo an grán ar fad atá ann — ní féidir aon rud a scuabadh ar shiúl ná a fháil ón ngráinseach.",
         "levels": "Insíonn gach miosúr cé mhéad atá ann, i gcomparáid le cé mhéad a choinníonn sé nuair atá sé lán go béal."
       },
       "oil": {
         "moves": "Ardaigh próca, ansin roghnaigh ceann eile le doirteadh isteach ann. Stopann an doirteadh nuair a bhíonn an chéad cheann folamh nó an dara ceann lán.",
-        "contents": "Seo an ola ar fad atá ann — tosaíonn próca amháin lán, agus ní féidir aon cheann a dhoirteadh ar shiúl ná a fháil.",
+        "contents": "Seo an ola ar fad atá ann — ní féidir aon rud a dhoirteadh ar shiúl ná a fháil.",
         "levels": "Insíonn gach próca cé mhéad atá ann, i gcomparáid le cé mhéad a choinníonn sé nuair atá sé lán."
       },
       "wine": {
         "moves": "Ardaigh amfóra, ansin roghnaigh ceann eile le doirteadh isteach ann. Stopann an doirteadh nuair a bhíonn an chéad cheann folamh nó an dara ceann lán.",
-        "contents": "Seo an fíon ar fad atá ann — tosaíonn amfóra amháin lán, agus ní féidir aon cheann a dhoirteadh amach ná a fháil ón siléar.",
+        "contents": "Seo an fíon ar fad atá ann — ní féidir aon rud a dhoirteadh amach ná a fháil ón siléar.",
         "levels": "Insíonn gach amfóra cé mhéad atá inti, i gcomparáid le cé mhéad a choinníonn sí nuair atá sí lán."
       },
       "natron": {
         "moves": "Ardaigh próca, ansin roghnaigh ceann eile leis an natrón a dhoirteadh isteach. Stopann an doirteadh nuair a bhíonn an chéad cheann folamh nó an dara ceann lán go dtí an clúdach.",
-        "contents": "Seo an natrón ar fad atá ann — tosaíonn próca amháin lán, agus ní féidir aon cheann a scuabadh ar shiúl ná a fháil.",
+        "contents": "Seo an natrón ar fad atá ann — ní féidir aon rud a scuabadh ar shiúl ná a fháil.",
         "levels": "Insíonn gach próca cé mhéad atá ann, i gcomparáid le cé mhéad a choinníonn sé nuair atá sé lán go dtí an clúdach."
       },
       "ink": {
         "moves": "Ardaigh pota, ansin roghnaigh ceann eile le doirteadh isteach ann. Stopann an doirteadh nuair a bhíonn an chéad cheann folamh nó an dara ceann lán.",
-        "contents": "Seo an dúch ar fad atá ann — tosaíonn pota amháin lán, agus ní féidir aon cheann a dhoirteadh amach ná dúch úr a mheilt.",
+        "contents": "Seo an dúch ar fad atá ann — ní féidir aon rud a dhoirteadh amach ná dúch úr a mheilt.",
         "levels": "Insíonn gach pota cé mhéad atá ann, i gcomparáid le cé mhéad a choinníonn sé nuair atá sé lán."
       }
     },

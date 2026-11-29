@@ -1482,32 +1482,32 @@
       "legs": "Puis la quantité suivante, mesurée avec ce qui reste dans les récipients.",
       "default": {
         "moves": "Prends une jarre, puis choisis-en une autre pour verser dedans. On arrête de verser quand la première est vide ou la deuxième pleine.",
-        "contents": "C’est toute l’eau qu’il y a : une jarre commence pleine, et on ne peut rien jeter ni rien ajouter.",
+        "contents": "C’est toute l’eau qu’il y a : on ne peut rien jeter ni rien ajouter.",
         "levels": "Chaque jarre dit combien elle contient, et combien elle peut contenir quand elle est pleine."
       },
       "grain": {
         "moves": "Soulève une mesure, puis choisis-en une autre pour y verser le grain. On arrête quand la première est vide ou la deuxième remplie jusqu’au bord.",
-        "contents": "C’est tout le grain qu’il y a : une mesure commence pleine, et on ne peut rien jeter ni rien ajouter du grenier.",
+        "contents": "C’est tout le grain qu’il y a : on ne peut rien jeter ni rien ajouter du grenier.",
         "levels": "Chaque mesure dit combien elle contient, et combien elle peut contenir jusqu’au bord."
       },
       "oil": {
         "moves": "Soulève une jarre, puis choisis-en une autre pour verser dedans. On arrête de verser quand la première est vide ou la deuxième pleine.",
-        "contents": "C’est toute l’huile qu’il y a : une jarre commence pleine, et on ne peut rien jeter ni rien ajouter.",
+        "contents": "C’est toute l’huile qu’il y a : on ne peut rien jeter ni rien ajouter.",
         "levels": "Chaque jarre dit combien elle contient, et combien elle peut contenir quand elle est pleine."
       },
       "wine": {
         "moves": "Soulève une amphore, puis choisis-en une autre pour verser dedans. On arrête de verser quand la première est vide ou la deuxième pleine.",
-        "contents": "C’est tout le vin qu’il y a : une amphore commence pleine, et on ne peut rien renverser ni rien ajouter de la cave.",
+        "contents": "C’est tout le vin qu’il y a : on ne peut rien renverser ni rien ajouter de la cave.",
         "levels": "Chaque amphore dit combien elle contient, et combien elle peut contenir quand elle est pleine."
       },
       "natron": {
         "moves": "Soulève un vase, puis choisis-en un autre pour y verser le natron. On arrête quand le premier est vide ou le deuxième rempli jusqu’au couvercle.",
-        "contents": "C’est tout le natron qu’il y a : un vase commence plein, et on ne peut rien jeter ni rien ajouter.",
+        "contents": "C’est tout le natron qu’il y a : on ne peut rien jeter ni rien ajouter.",
         "levels": "Chaque vase dit combien il contient, et combien il peut contenir jusqu’au couvercle."
       },
       "ink": {
         "moves": "Soulève un pot, puis choisis-en un autre pour verser dedans. On arrête de verser quand le premier est vide ou le deuxième plein.",
-        "contents": "C’est toute l’encre qu’il y a : un pot commence plein, et on ne peut rien jeter ni en préparer d’autre.",
+        "contents": "C’est toute l’encre qu’il y a : on ne peut rien jeter ni en préparer d’autre.",
         "levels": "Chaque pot dit combien il contient, et combien il peut contenir quand il est plein."
       }
     },

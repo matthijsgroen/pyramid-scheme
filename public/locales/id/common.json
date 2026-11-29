@@ -1242,32 +1242,32 @@
       "legs": "Lalu jumlah berikutnya, ditakar dari apa yang tersisa di wadah-wadah.",
       "default": {
         "moves": "Angkat sebuah tabung, lalu pilih tabung lain untuk menuang ke dalamnya. Tuangan berhenti kalau yang pertama kosong atau yang kedua penuh.",
-        "contents": "Hanya ini air yang ada. Satu tabung mulai dalam keadaan penuh, dan tidak ada yang bisa dibuang atau diambil lagi.",
+        "contents": "Hanya ini air yang ada. Tidak ada yang bisa dibuang atau diambil lagi.",
         "levels": "Setiap tabung menunjukkan berapa isinya, dibanding berapa isinya kalau penuh."
       },
       "grain": {
         "moves": "Angkat sebuah takaran, lalu pilih takaran lain untuk menuang gandumnya. Tuangan berhenti kalau yang pertama kosong atau yang kedua sudah rata dengan bibirnya.",
-        "contents": "Hanya ini gandum yang ada. Satu takaran mulai dalam keadaan penuh, dan tidak ada yang bisa disapu atau diambil dari lumbung.",
+        "contents": "Hanya ini gandum yang ada. Tidak ada yang bisa disapu atau diambil dari lumbung.",
         "levels": "Setiap takaran menunjukkan berapa isinya, dibanding berapa isinya kalau rata dengan bibirnya."
       },
       "oil": {
         "moves": "Angkat sebuah kendi, lalu pilih kendi lain untuk menuang ke dalamnya. Tuangan berhenti kalau yang pertama kosong atau yang kedua penuh.",
-        "contents": "Hanya ini minyak yang ada. Satu kendi mulai dalam keadaan penuh, dan tidak ada yang bisa dibuang atau diambil lagi.",
+        "contents": "Hanya ini minyak yang ada. Tidak ada yang bisa dibuang atau diambil lagi.",
         "levels": "Setiap kendi menunjukkan berapa isinya, dibanding berapa isinya kalau penuh."
       },
       "wine": {
         "moves": "Angkat sebuah amfora, lalu pilih amfora lain untuk menuang ke dalamnya. Tuangan berhenti kalau yang pertama kosong atau yang kedua penuh.",
-        "contents": "Hanya ini anggur yang ada. Satu amfora mulai dalam keadaan penuh, dan tidak ada yang bisa tumpah atau diambil dari gudang.",
+        "contents": "Hanya ini anggur yang ada. Tidak ada yang bisa tumpah atau diambil dari gudang.",
         "levels": "Setiap amfora menunjukkan berapa isinya, dibanding berapa isinya kalau penuh."
       },
       "natron": {
         "moves": "Angkat sebuah guci, lalu pilih guci lain untuk menuang natronnya. Tuangan berhenti kalau yang pertama kosong atau yang kedua terisi sampai tutupnya.",
-        "contents": "Hanya ini natron yang ada. Satu guci mulai dalam keadaan penuh, dan tidak ada yang bisa disapu atau diambil lagi.",
+        "contents": "Hanya ini natron yang ada. Tidak ada yang bisa disapu atau diambil lagi.",
         "levels": "Setiap guci menunjukkan berapa isinya, dibanding berapa isinya kalau terisi sampai tutupnya."
       },
       "ink": {
         "moves": "Angkat sebuah pot, lalu pilih pot lain untuk menuang ke dalamnya. Tuangan berhenti kalau yang pertama kosong atau yang kedua penuh.",
-        "contents": "Hanya ini tinta yang ada. Satu pot mulai dalam keadaan penuh, dan tidak ada yang bisa dibuang atau dibuat baru.",
+        "contents": "Hanya ini tinta yang ada. Tidak ada yang bisa dibuang atau dibuat baru.",
         "levels": "Setiap pot menunjukkan berapa isinya, dibanding berapa isinya kalau penuh."
       }
     },

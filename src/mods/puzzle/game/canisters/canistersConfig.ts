@@ -27,7 +27,18 @@ import type { CanistersOptions } from "./generateCanisters"
 export const CANISTERS_CONFIG: Record<Difficulty, CanistersOptions> = {
   starter: { legs: 1, canisters: 3, maxCapacity: 8, minLine: 2, maxLine: 2, minForks: 1, slack: 1 },
   // Two or three pours, and the whole board is one idea: what stays behind when you fill another canister.
-  junior: { legs: 1, canisters: 3, maxCapacity: 9, minLine: 2, maxLine: 3, minForks: 1, slack: 1 },
+  // Half the boards open the other way round and half start split, or every board is the same round.
+  junior: {
+    legs: 1,
+    canisters: 3,
+    maxCapacity: 9,
+    minLine: 2,
+    maxLine: 3,
+    minForks: 1,
+    slack: 1,
+    eitherWay: true,
+    splitStart: true,
+  },
   // Long enough that a leftover has to be parked in the third canister and picked up again.
   expert: { legs: 1, canisters: 3, maxCapacity: 12, minLine: 4, maxLine: 6, minForks: 2, slack: 1 },
   // The longest line on the ladder, on the widest capacities three canisters get.

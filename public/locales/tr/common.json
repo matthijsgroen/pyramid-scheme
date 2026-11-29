@@ -1362,32 +1362,32 @@
       "legs": "Sonra sıradaki miktar gelir. Kaplarda ne kaldıysa ondan ölçülür.",
       "default": {
         "moves": "Bir kabı al, sonra içine dökmek için başka birini seç. Döküş, ilki boşalınca ya da ikincisi dolunca durur.",
-        "contents": "Bütün su bu kadar. Bir kap dolu başlar. Hiçbiri dökülüp atılamaz ya da yeniden doldurulamaz.",
+        "contents": "Bütün su bu kadar. Ne dökülüp atılabilir ne de yenisi getirilebilir.",
         "levels": "Her kap içinde ne kadar olduğunu ve dolunca ne kadar aldığını gösterir."
       },
       "grain": {
         "moves": "Bir ölçeği kaldır, sonra buğdayı içine boşaltmak için başka birini seç. Boşaltma, ilki boşalınca ya da ikincisi ağzına kadar dolunca durur.",
-        "contents": "Bütün buğday bu kadar. Bir ölçek dolu başlar. Hiçbiri süpürülüp atılamaz ya da ambardan yeniden doldurulamaz.",
+        "contents": "Bütün buğday bu kadar. Ne süpürülüp atılabilir ne de ambardan yenisi getirilebilir.",
         "levels": "Her ölçek içinde ne kadar olduğunu ve ağzına kadar dolunca ne kadar aldığını gösterir."
       },
       "oil": {
         "moves": "Bir testiyi kaldır, sonra içine dökmek için başka birini seç. Döküş, ilki boşalınca ya da ikincisi dolunca durur.",
-        "contents": "Bütün yağ bu kadar. Bir testi dolu başlar. Hiçbiri dökülüp atılamaz ya da yeniden doldurulamaz.",
+        "contents": "Bütün yağ bu kadar. Ne dökülüp atılabilir ne de yenisi getirilebilir.",
         "levels": "Her testi içinde ne kadar olduğunu ve dolunca ne kadar aldığını gösterir."
       },
       "wine": {
         "moves": "Bir amforayı kaldır, sonra içine aktarmak için başka birini seç. Aktarma, ilki boşalınca ya da ikincisi dolunca durur.",
-        "contents": "Bütün şarap bu kadar. Bir amfora dolu başlar. Hiçbiri dökülemez ya da kilerden yeniden doldurulamaz.",
+        "contents": "Bütün şarap bu kadar. Ne dökülebilir ne de kilerden yenisi getirilebilir.",
         "levels": "Her amfora içinde ne kadar olduğunu ve dolunca ne kadar aldığını gösterir."
       },
       "natron": {
         "moves": "Bir kavanozu kaldır, sonra natronu içine boşaltmak için başka birini seç. Boşaltma, ilki boşalınca ya da ikincisi kapağına kadar dolunca durur.",
-        "contents": "Bütün natron bu kadar. Bir kavanoz dolu başlar. Hiçbiri süpürülüp atılamaz ya da yeniden doldurulamaz.",
+        "contents": "Bütün natron bu kadar. Ne süpürülüp atılabilir ne de yenisi getirilebilir.",
         "levels": "Her kavanoz içinde ne kadar olduğunu ve kapağına kadar dolunca ne kadar aldığını gösterir."
       },
       "ink": {
         "moves": "Bir hokkayı kaldır, sonra içine dökmek için başka birini seç. Döküş, ilki boşalınca ya da ikincisi dolunca durur.",
-        "contents": "Bütün mürekkep bu kadar. Bir hokka dolu başlar. Hiçbiri boşaltılıp atılamaz ya da yeniden yapılamaz.",
+        "contents": "Bütün mürekkep bu kadar. Ne boşaltılıp atılabilir ne de yenisi yapılabilir.",
         "levels": "Her hokka içinde ne kadar olduğunu ve dolunca ne kadar aldığını gösterir."
       }
     },

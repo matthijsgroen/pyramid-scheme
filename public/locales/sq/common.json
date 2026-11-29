@@ -1362,32 +1362,32 @@
       "legs": "Pastaj sasia tjetër, e matur nga çfarë kanë mbetur në enët.",
       "default": {
         "moves": "Ngri një enë, pastaj zgjidh një tjetër për të derdhur në të. Derdhja ndalon kur e para zbrazet ose e dyta mbushet.",
-        "contents": "Ky është gjithë uji që ka. Një enë fillon plot, dhe asnjë nuk mund të hidhet ose të merret nga diku tjetër.",
+        "contents": "Ky është gjithë uji që ka. Asgjë nuk mund të hidhet ose të merret nga diku tjetër.",
         "levels": "Çdo enë tregon sa ka brenda, dhe sa nxë kur është plot."
       },
       "grain": {
         "moves": "Ngri një masë, pastaj zgjidh një tjetër për të hedhur grurin në të. Hedhja ndalon kur e para zbrazet ose e dyta mbushet deri në buzë.",
-        "contents": "Ky është gjithë gruri që ka. Një masë fillon plot, dhe asnjë nuk mund të fshihet ose të merret nga hambari.",
+        "contents": "Ky është gjithë gruri që ka. Asgjë nuk mund të fshihet ose të merret nga hambari.",
         "levels": "Çdo masë tregon sa ka brenda, dhe sa nxë kur është plot deri në buzë."
       },
       "oil": {
         "moves": "Ngri një shtambë, pastaj zgjidh një tjetër për të derdhur në të. Derdhja ndalon kur e para zbrazet ose e dyta mbushet.",
-        "contents": "Ky është gjithë vaji që ka. Një shtambë fillon plot, dhe asnjë nuk mund të derdhet jashtë ose të merret nga diku tjetër.",
+        "contents": "Ky është gjithë vaji që ka. Asgjë nuk mund të derdhet jashtë ose të merret nga diku tjetër.",
         "levels": "Çdo shtambë tregon sa ka brenda, dhe sa nxë kur është plot."
       },
       "wine": {
         "moves": "Ngri një amforë, pastaj zgjidh një tjetër për të derdhur në të. Derdhja ndalon kur e para zbrazet ose e dyta mbushet.",
-        "contents": "Kjo është gjithë vera që ka. Një amforë fillon plot, dhe asnjë nuk mund të derdhet përdhe ose të merret nga bodrumi.",
+        "contents": "Kjo është gjithë vera që ka. Asgjë nuk mund të derdhet përdhe ose të merret nga bodrumi.",
         "levels": "Çdo amforë tregon sa ka brenda, dhe sa nxë kur është plot."
       },
       "natron": {
         "moves": "Ngri një kavanoz, pastaj zgjidh një tjetër për të hedhur natronin në të. Hedhja ndalon kur i pari zbrazet ose i dyti mbushet deri te kapaku.",
-        "contents": "Ky është gjithë natroni që ka. Një kavanoz fillon plot, dhe asnjë nuk mund të fshihet ose të merret nga diku tjetër.",
+        "contents": "Ky është gjithë natroni që ka. Asgjë nuk mund të fshihet ose të merret nga diku tjetër.",
         "levels": "Çdo kavanoz tregon sa ka brenda, dhe sa nxë kur është plot deri te kapaku."
       },
       "ink": {
         "moves": "Ngri një poç, pastaj zgjidh një tjetër për të derdhur në të. Derdhja ndalon kur i pari zbrazet ose i dyti mbushet.",
-        "contents": "Kjo është gjithë boja që ka. Një poç fillon plot, dhe asnjë nuk mund të derdhet jashtë ose të bëhet e re.",
+        "contents": "Kjo është gjithë boja që ka. Asgjë nuk mund të derdhet jashtë ose të bëhet e re.",
         "levels": "Çdo poç tregon sa ka brenda, dhe sa nxë kur është plot."
       }
     },

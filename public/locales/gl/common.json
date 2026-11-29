@@ -1362,32 +1362,32 @@
       "legs": "Despois a seguinte cantidade, medida co que quede nos recipientes.",
       "default": {
         "moves": "Colle un recipiente, e despois escolle outro para botar nel. Deixas de botar cando o primeiro queda baleiro ou o segundo está cheo.",
-        "contents": "Esta é toda a auga que hai: un recipiente empeza cheo, e non se pode tirar nin traer máis.",
+        "contents": "Esta é toda a auga que hai: non se pode tirar nin traer máis.",
         "levels": "Cada recipiente di canto ten dentro, e canto lle cabe cando está cheo."
       },
       "grain": {
         "moves": "Levanta unha medida, e despois escolle outra para botarlle o gran. Deixas de botar cando a primeira queda baleira ou a segunda está rasa ata o bordo.",
-        "contents": "Este é todo o gran que hai: unha medida empeza chea, e non se pode varrer nin traer máis do hórreo.",
+        "contents": "Este é todo o gran que hai: non se pode varrer nin traer máis do hórreo.",
         "levels": "Cada medida di canto ten dentro, e canto lle cabe rasa ata o bordo."
       },
       "oil": {
         "moves": "Levanta unha xerra, e despois escolle outra para botar nela. Deixas de botar cando a primeira queda baleira ou a segunda está chea.",
-        "contents": "Este é todo o aceite que hai: unha xerra empeza chea, e non se pode tirar nin sacar máis.",
+        "contents": "Este é todo o aceite que hai: non se pode tirar nin sacar máis.",
         "levels": "Cada xerra di canto ten dentro, e canto lle cabe cando está chea."
       },
       "wine": {
         "moves": "Levanta unha ánfora, e despois escolle outra para pasar o viño. Deixas de botar cando a primeira queda baleira ou a segunda está chea.",
-        "contents": "Este é todo o viño que hai: unha ánfora empeza chea, e non se pode derramar nin traer máis da adega.",
+        "contents": "Este é todo o viño que hai: non se pode derramar nin traer máis da adega.",
         "levels": "Cada ánfora di canto ten dentro, e canto lle cabe cando está chea."
       },
       "natron": {
         "moves": "Levanta un vaso, e despois escolle outro para botarlle o natrón. Deixas de botar cando o primeiro queda baleiro ou o segundo está cheo ata a tapa.",
-        "contents": "Este é todo o natrón que hai: un vaso empeza cheo, e non se pode varrer nin traer máis.",
+        "contents": "Este é todo o natrón que hai: non se pode varrer nin traer máis.",
         "levels": "Cada vaso di canto ten dentro, e canto lle cabe cheo ata a tapa."
       },
       "ink": {
         "moves": "Levanta un tinteiro, e despois escolle outro para botar nel. Deixas de botar cando o primeiro queda baleiro ou o segundo está cheo.",
-        "contents": "Esta é toda a tinta que hai: un tinteiro empeza cheo, e non se pode tirar nin moer máis.",
+        "contents": "Esta é toda a tinta que hai: non se pode tirar nin moer máis.",
         "levels": "Cada tinteiro di canto ten dentro, e canto lle cabe cando está cheo."
       }
     },

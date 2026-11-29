@@ -1482,32 +1482,32 @@
       "legs": "Després ve la quantitat següent, mesurada amb el que hagi quedat als recipients.",
       "default": {
         "moves": "Agafa un recipient, i després tria'n un altre per abocar-hi. S'atura quan el primer queda buit o el segon queda ple.",
-        "contents": "Aquesta és tota l'aigua que hi ha: un recipient comença ple, i no se'n pot llençar ni anar a buscar més.",
+        "contents": "Aquesta és tota l'aigua que hi ha: no se'n pot llençar ni anar a buscar més.",
         "levels": "Cada recipient diu quant en té, i quant n'hi cap quan és ple."
       },
       "grain": {
         "moves": "Aixeca una mesura, i després tria'n una altra per tirar-hi el gra. S'atura quan la primera queda buida o la segona queda plena fins a dalt.",
-        "contents": "Aquest és tot el gra que hi ha: una mesura comença plena, i no se'n pot escombrar ni anar a buscar més al graner.",
+        "contents": "Aquest és tot el gra que hi ha: no se'n pot escombrar ni anar a buscar més al graner.",
         "levels": "Cada mesura diu quant en té, i quant n'hi cap quan és plena fins a dalt."
       },
       "oil": {
         "moves": "Aixeca una gerra, i després tria'n una altra per abocar-hi. S'atura quan la primera queda buida o la segona queda plena.",
-        "contents": "Aquest és tot l'oli que hi ha: una gerra comença plena, i no se'n pot llençar ni anar a buscar més.",
+        "contents": "Aquest és tot l'oli que hi ha: no se'n pot llençar ni anar a buscar més.",
         "levels": "Cada gerra diu quant en té, i quant n'hi cap quan és plena."
       },
       "wine": {
         "moves": "Aixeca una àmfora, i després tria'n una altra per abocar-hi. S'atura quan la primera queda buida o la segona queda plena.",
-        "contents": "Aquest és tot el vi que hi ha: una àmfora comença plena, i no se'n pot vessar ni anar a buscar més al celler.",
+        "contents": "Aquest és tot el vi que hi ha: no se'n pot vessar ni anar a buscar més al celler.",
         "levels": "Cada àmfora diu quant en té, i quant n'hi cap quan és plena."
       },
       "natron": {
         "moves": "Aixeca un vas, i després tria'n un altre per tirar-hi el natró. S'atura quan el primer queda buit o el segon queda ple fins a la tapa.",
-        "contents": "Aquest és tot el natró que hi ha: un vas comença ple, i no se'n pot escombrar ni anar a buscar més.",
+        "contents": "Aquest és tot el natró que hi ha: no se'n pot escombrar ni anar a buscar més.",
         "levels": "Cada vas diu quant en té, i quant n'hi cap quan és ple fins a la tapa."
       },
       "ink": {
         "moves": "Aixeca un pot, i després tria'n un altre per abocar-hi. S'atura quan el primer queda buit o el segon queda ple.",
-        "contents": "Aquesta és tota la tinta que hi ha: un pot comença ple, i no se'n pot llençar ni fer-ne de nova.",
+        "contents": "Aquesta és tota la tinta que hi ha: no se'n pot llençar ni fer-ne de nova.",
         "levels": "Cada pot diu quant en té, i quant n'hi cap quan és ple."
       }
     },

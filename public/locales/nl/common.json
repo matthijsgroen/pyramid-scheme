@@ -1366,32 +1366,32 @@
       "legs": "Daarna de volgende hoeveelheid, gemeten vanuit wat er nog in de vaten staat.",
       "default": {
         "moves": "Pak een kruik op en kies dan een andere om over te gieten. Het gieten stopt zodra de eerste leeg is of de tweede vol.",
-        "contents": "Dit is al het water dat er is — één kruik begint vol, en er kan niets weg en niets bij.",
+        "contents": "Dit is al het water dat er is — er kan niets weg en niets bij.",
         "levels": "Op elke kruik staat hoeveel erin zit, en hoeveel er vol in gaat."
       },
       "grain": {
         "moves": "Til een maat op en kies dan een andere om het graan erin te storten. Het storten stopt zodra de eerste leeg is of de tweede tot de rand staat.",
-        "contents": "Dit is al het graan dat er is — één maat begint vol, en er kan niets weg en niets bij uit de schuur.",
+        "contents": "Dit is al het graan dat er is — er kan niets weg en niets bij uit de schuur.",
         "levels": "Op elke maat staat hoeveel erin zit, en hoeveel er tot de rand in gaat."
       },
       "oil": {
         "moves": "Til een kruik op en kies dan een andere om over te gieten. Het gieten stopt zodra de eerste leeg is of de tweede vol.",
-        "contents": "Dit is alle olie die er is — één kruik begint vol, en er kan niets weg en niets bij.",
+        "contents": "Dit is alle olie die er is — er kan niets weg en niets bij.",
         "levels": "Op elke kruik staat hoeveel erin zit, en hoeveel er vol in gaat."
       },
       "wine": {
         "moves": "Til een amfoor op en kies dan een andere om over te schenken. Het schenken stopt zodra de eerste leeg is of de tweede vol.",
-        "contents": "Dit is alle wijn die er is — één amfoor begint vol, en er kan niets weg en niets bij uit de kelder.",
+        "contents": "Dit is alle wijn die er is — er kan niets weg en niets bij uit de kelder.",
         "levels": "Op elke amfoor staat hoeveel erin zit, en hoeveel er vol in gaat."
       },
       "natron": {
         "moves": "Til een canope op en kies dan een andere om het natron erin te storten. Het storten stopt zodra de eerste leeg is of de tweede tot het deksel staat.",
-        "contents": "Dit is al het natron dat er is — één canope begint vol, en er kan niets weg en niets bij.",
+        "contents": "Dit is al het natron dat er is — er kan niets weg en niets bij.",
         "levels": "Op elke canope staat hoeveel erin zit, en hoeveel er tot de deksel in gaat."
       },
       "ink": {
         "moves": "Til een pot op en kies dan een andere om over te gieten. Het gieten stopt zodra de eerste leeg is of de tweede vol.",
-        "contents": "Dit is alle inkt die er is — één pot begint vol, en er kan niets weg en niets bij gewreven.",
+        "contents": "Dit is alle inkt die er is — er kan niets weg en niets bij gewreven.",
         "levels": "Op elke pot staat hoeveel erin zit, en hoeveel er vol in gaat."
       }
     },

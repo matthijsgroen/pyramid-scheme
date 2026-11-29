@@ -1482,32 +1482,32 @@
       "legs": "Tad nākamais daudzums, ko mēra no tā, kas traukos palicis.",
       "default": {
         "moves": "Pacel trauku un tad izvēlies citu, lai ielietu tajā. Liešana apstājas, kad pirmais ir tukšs vai otrais pilns.",
-        "contents": "Tas ir viss ūdens, kas ir — viens trauks sākumā ir pilns, un neko nevar izliet vai atnest klāt.",
+        "contents": "Tas ir viss ūdens, kas ir — neko nevar izliet vai atnest klāt.",
         "levels": "Katrs trauks rāda, cik tajā ir, un cik tajā ietilpst, kad tas ir pilns."
       },
       "grain": {
         "moves": "Pacel mēru un tad izvēlies citu, lai iebērtu tajā graudus. Beršana apstājas, kad pirmais ir tukšs vai otrais pilns līdz malām.",
-        "contents": "Tie ir visi graudi, kas ir — viens mērs sākumā ir pilns, un neko nevar noslaucīt vai atnest no klēts.",
+        "contents": "Tie ir visi graudi, kas ir — neko nevar noslaucīt vai atnest no klēts.",
         "levels": "Katrs mērs rāda, cik tajā ir, un cik tajā ietilpst, kad tas ir pilns līdz malām."
       },
       "oil": {
         "moves": "Pacel krūku un tad izvēlies citu, lai ielietu tajā. Liešana apstājas, kad pirmā ir tukša vai otrā pilna.",
-        "contents": "Tā ir visa eļļa, kas ir — viena krūka sākumā ir pilna, un neko nevar izliet vai atnest klāt.",
+        "contents": "Tā ir visa eļļa, kas ir — neko nevar izliet vai atnest klāt.",
         "levels": "Katra krūka rāda, cik tajā ir, un cik tajā ietilpst, kad tā ir pilna."
       },
       "wine": {
         "moves": "Pacel amforu un tad izvēlies citu, lai pārlietu tajā. Pārliešana apstājas, kad pirmā ir tukša vai otrā pilna.",
-        "contents": "Tas ir viss vīns, kas ir — viena amfora sākumā ir pilna, un neko nevar izšļakstīt vai atnest no pagraba.",
+        "contents": "Tas ir viss vīns, kas ir — neko nevar izšļakstīt vai atnest no pagraba.",
         "levels": "Katra amfora rāda, cik tajā ir, un cik tajā ietilpst, kad tā ir pilna."
       },
       "natron": {
         "moves": "Pacel trauku un tad izvēlies citu, lai iebērtu tajā natronu. Beršana apstājas, kad pirmais ir tukšs vai otrais pilns līdz vākam.",
-        "contents": "Tas ir viss natrons, kas ir — viens trauks sākumā ir pilns, un neko nevar noslaucīt vai atnest klāt.",
+        "contents": "Tas ir viss natrons, kas ir — neko nevar noslaucīt vai atnest klāt.",
         "levels": "Katrs trauks rāda, cik tajā ir, un cik tajā ietilpst, kad tas ir pilns līdz vākam."
       },
       "ink": {
         "moves": "Pacel podiņu un tad izvēlies citu, lai ielietu tajā. Liešana apstājas, kad pirmais ir tukšs vai otrais pilns.",
-        "contents": "Tā ir visa tinte, kas ir — viens podiņš sākumā ir pilns, un neko nevar izliet vai saberzt no jauna.",
+        "contents": "Tā ir visa tinte, kas ir — neko nevar izliet vai saberzt no jauna.",
         "levels": "Katrs podiņš rāda, cik tajā ir, un cik tajā ietilpst, kad tas ir pilns."
       }
     },

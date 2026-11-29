@@ -1362,32 +1362,32 @@
       "legs": "Siis tuleb järgmine kogus, mõõdetud sellest, mis anumatesse järele jäi.",
       "default": {
         "moves": "Võta anum üles ja vali siis teine, et sinna valada. Valamine lõpeb, kui esimene saab tühjaks või teine täis.",
-        "contents": "See on kogu vesi, mis on — üks anum on alguses täis ja midagi ei saa ära visata ega juurde tuua.",
+        "contents": "See on kogu vesi, mis on — midagi ei saa ära visata ega juurde tuua.",
         "levels": "Iga anum näitab, kui palju selles on ja kui palju sinna täis olles mahub."
       },
       "grain": {
         "moves": "Tõsta mõõt üles ja vali siis teine, et vili sinna kallata. Kallamine lõpeb, kui esimene on tühi või teine on ääreni täis.",
-        "contents": "See on kogu vili, mis on — üks mõõt on alguses täis ja midagi ei saa ära pühkida ega aidast juurde tuua.",
+        "contents": "See on kogu vili, mis on — midagi ei saa ära pühkida ega aidast juurde tuua.",
         "levels": "Iga mõõt näitab, kui palju selles on ja kui palju sinna ääreni täis olles mahub."
       },
       "oil": {
         "moves": "Tõsta kann üles ja vali siis teine, et sinna valada. Valamine lõpeb, kui esimene saab tühjaks või teine täis.",
-        "contents": "See on kogu õli, mis on — üks kann on alguses täis ja midagi ei saa ära valada ega juurde võtta.",
+        "contents": "See on kogu õli, mis on — midagi ei saa ära valada ega juurde võtta.",
         "levels": "Iga kann näitab, kui palju selles on ja kui palju sinna täis olles mahub."
       },
       "wine": {
         "moves": "Tõsta amfora üles ja vali siis teine, et sinna valada. Valamine lõpeb, kui esimene saab tühjaks või teine täis.",
-        "contents": "See on kogu vein, mis on — üks amfora on alguses täis ja midagi ei saa maha loksutada ega keldrist juurde tuua.",
+        "contents": "See on kogu vein, mis on — midagi ei saa maha loksutada ega keldrist juurde tuua.",
         "levels": "Iga amfora näitab, kui palju selles on ja kui palju sinna täis olles mahub."
       },
       "natron": {
         "moves": "Tõsta kann üles ja vali siis teine, et natron sinna kallata. Kallamine lõpeb, kui esimene on tühi või teine on kaaneni täis.",
-        "contents": "See on kogu natron, mis on — üks kann on alguses täis ja midagi ei saa ära pühkida ega juurde tuua.",
+        "contents": "See on kogu natron, mis on — midagi ei saa ära pühkida ega juurde tuua.",
         "levels": "Iga kann näitab, kui palju selles on ja kui palju sinna kaaneni täis olles mahub."
       },
       "ink": {
         "moves": "Tõsta pott üles ja vali siis teine, et sinna valada. Valamine lõpeb, kui esimene saab tühjaks või teine täis.",
-        "contents": "See on kogu tint, mis on — üks pott on alguses täis ja midagi ei saa välja kallata ega uut juurde hõõruda.",
+        "contents": "See on kogu tint, mis on — midagi ei saa välja kallata ega uut juurde hõõruda.",
         "levels": "Iga pott näitab, kui palju selles on ja kui palju sinna täis olles mahub."
       }
     },
