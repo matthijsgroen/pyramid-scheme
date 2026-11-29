@@ -174,9 +174,9 @@ export const juniorRules: Rule[] = [
   journey("junior_4").pyramid("1-5", { encounter: ["light", "sky"], theme: "night" }),
 
   // **The ibis migration is a marsh and a flood, so it draws only from water.** The one journey in the game
-  // that can be restricted outright rather than merely preferred: the `water` pool is five families and
-  // every one of them dresses for it, and seventeen sections over five is 3.4 turns each — inside the 5.7
-  // the least varied journey already ships (docs/game-design/journeys.md).
+  // that can be restricted outright rather than merely preferred: the `water` pool is eleven families. Rush
+  // hour, balance scale and the bare-number boards (`EVERY_THEME`) joined for variety and wear their default
+  // face (docs/game-design/journeys.md).
   //
   // Restricting rather than preferring is the whole point here. `["water", "puzzle"]` would re-admit every
   // family and leave three rooms in five undressed; a marsh should not have a room in it that is not wet.

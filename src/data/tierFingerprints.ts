@@ -19,11 +19,29 @@ export const stableStringify = (value: unknown): string => {
   return JSON.stringify(value) ?? "null"
 }
 
-// A carved floor's identity: its whole grid, every `Set` (a cell's `dirs`) written as a sorted array
-// because `stableStringify` would write a `Set` as `{}`. sha256, first 16 hex characters.
+// Which board a room deals, and nothing else: a released tier may change its puzzle families, never its walls,
+// corridors or loot. `legacySectionHash` is here because it covered the encounter; no live save predates it.
+const CELL_FAMILY_KEYS: ReadonlySet<string> = new Set([
+  "family",
+  "tags",
+  "familyOrdinal",
+  "boardIndex",
+  "legacySectionHash",
+])
+
+// A carved floor's identity: its whole grid minus the family fields, every `Set` (a cell's `dirs`) written as a
+// sorted array because `stableStringify` would write a `Set` as `{}`. sha256, first 16 hex characters.
 export const carvedFloorDigest = (grid: FloorGrid): string =>
   createHash("sha256")
-    .update(stableStringify(JSON.parse(JSON.stringify(grid, (_key, v) => (v instanceof Set ? [...v].sort() : v)))))
+    .update(
+      stableStringify(
+        JSON.parse(
+          JSON.stringify(grid, (key, v) =>
+            CELL_FAMILY_KEYS.has(key) ? undefined : v instanceof Set ? [...v].sort() : v
+          )
+        )
+      )
+    )
     .digest("hex")
     .slice(0, 16)
 

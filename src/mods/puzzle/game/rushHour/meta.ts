@@ -18,9 +18,10 @@ export const RUSH_HOUR_META: FamilyMeta = {
   // lanes, which is no place at all. It is painted (`art-pipeline.md`: rush hour pieces), so the claim is
   // honest, and `trade` was the pool one member short of the floor a journey needs to restrict to it
   // (`journeys.md`: the gaps).
-  tags: ["puzzle", "trade"],
+  tags: ["puzzle", "trade", "water"],
   faces: {
     trade: ["market"],
+    water: ["default"],
   },
   // A site never names a skin, it names a role (`puzzle-screens.md`) — this list is what the puzzle
   // lab's picker reads, which is the only place a face is chosen by name.

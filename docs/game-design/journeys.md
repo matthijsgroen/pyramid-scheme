@@ -75,8 +75,12 @@ and that a family named lightbeam can serve `light`.
 
 Four readings of that table before authoring anything:
 
-- **`water`, `agriculture` and `scribe` are fully dressed.** Every family in those pools has a face of its
-  own, so one authored word changes every room it reaches.
+- **`agriculture` and `scribe` are fully dressed.** Every family in those pools has a face of its own, so
+  one authored word changes every room it reaches. `water` is too, except rush hour and balance scale: they
+  joined it so the ibis journey (`junior_1`) is not six families over three pyramids, and wear their default.
+- **Bare-number boards belong to every theme.** Sudoku, futoshiki and sumplete read as no place in
+  particular, so they carry every themed role (`EVERY_THEME` in `familyMeta.ts`) and no themed journey runs
+  short of variety. They wear their default face wherever they have no face of their own.
 - **But a pool has to clear four members before a journey may restrict to it** (`rolePools.verify.ts`), and
   two sit one short: `scribe` and `light` are at three. `trade` was the third and procession closed it at
   four. The short pools can still be PREFERRED — the `["<role>", "puzzle"]` form of §10 skips the floor by
@@ -198,9 +202,8 @@ ask for the role by name.
 themed pyramid reads as an accident. A lighthouse is a light in the sky, so it asks for both places.
 
 **The list widens the pool, and that is the point of the second word.** `light` is not a subset of `sky`:
-canisters carries `light` and not `sky`, so `["light", "sky"]` draws from six families where `sky` alone
-draws from five. Twenty-eight sections over six is 4.7 turns each, comfortably inside the bar (§10), so the
-widening costs no variety.
+canisters carries `light` and not `sky`, so `["light", "sky"]` draws from nine families where `sky` alone
+draws from eight, the bare-number boards included.
 
 `light` is written FIRST because the resolver takes the first role that offers a face of its own, and every
 family here answers `sky` with its default (§10). Canisters is the one with a `light` face — oil measured

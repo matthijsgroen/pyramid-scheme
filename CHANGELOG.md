@@ -18,6 +18,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Themed expeditions mix in more puzzle types: sudoku, futoshiki and sumplete can turn up in any of them, rush hour and balance scale in the ibis marsh.
 - Junior canister boards vary: some open the other way round, some start with the water split over two.
 - In the Lighthouse of Alexandria, the torch in pyramids 2 and 5 goes out under water, like every torch.
 - A built camp structure that stands on one not built yet says what it waits for.

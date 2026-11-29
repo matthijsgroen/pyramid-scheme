@@ -4,6 +4,22 @@ import type { ForkShape } from "@/game/forkShape"
 // Ctx shape matches src/game/siteAssembler.ts's ResolveKeyRequirements (minus the familyId
 // dispatch param, already implied by which FamilyMeta this sits on) — kept as a local,
 // self-contained type rather than importing it, so this file stays dependency-free.
+/**
+ * Every themed role a journey can ask for. A board of bare numbers reads as no place in particular, so it
+ * belongs in every one of them: such a family carries all of these.
+ */
+export const EVERY_THEME = [
+  "agriculture",
+  "cosmos",
+  "funerary",
+  "judgement",
+  "light",
+  "scribe",
+  "sky",
+  "trade",
+  "water",
+]
+
 export type FamilyKeyRequirementResolverCtx = {
   journeyId: string
   floorIndex: number

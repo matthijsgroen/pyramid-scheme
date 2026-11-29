@@ -1,11 +1,11 @@
-import { seedable, type FamilyMeta } from "@/game/families/familyMeta"
+import { EVERY_THEME, seedable, type FamilyMeta } from "@/game/families/familyMeta"
 import { generateSumplete, gradeSumplete } from "./generateSumplete"
 import { resolveSumpleteOptions } from "./sumpleteConfig"
 
 export const SUMPLETE_META: FamilyMeta = {
   id: "sumplete",
   ownerMod: "puzzle",
-  tags: ["puzzle"],
+  tags: ["puzzle", ...EVERY_THEME],
   minTier: "junior",
   icon: "🔢",
   color: "blue",
