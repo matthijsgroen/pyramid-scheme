@@ -1875,6 +1875,7 @@
       "goal": {
         "leftover": "Gweithio 'nôl: {{amount}} yw {{content}} gyda {{space}} wedi'i dynnu — can gyda {{content}} ynddo wedi'i dywallt i un gyda lle i {{space}}.",
         "full": "Gweithio 'nôl: {{amount}} yw maint can, ac mae {{a}} a {{b}} gyda'i gilydd yn union hynny.",
+        "size": "Gweithio 'nôl: {{amount}} yw maint can. Arllwys iddo nes ei fod yn llawn.",
         "sum": "Gweithio 'nôl: {{amount}} yw {{a}} a {{b}} gyda'i gilydd."
       },
       "claim": "Un tywalltiad i ffwrdd yw hynna. Yna gweithia mas pa gan sy'n ei ddal.",

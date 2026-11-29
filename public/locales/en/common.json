@@ -1399,6 +1399,7 @@
       "goal": {
         "leftover": "Working back: {{amount}} is {{content}} with {{space}} taken off it — a canister holding {{content}} poured into one with room for {{space}}.",
         "full": "Working back: {{amount}} is a canister's size, and {{a}} and {{b}} put together are exactly it.",
+        "size": "Working back: {{amount}} is a canister's size. Pour into it until it is full.",
         "sum": "Working back: {{amount}} is {{a}} and {{b}} put together."
       },
       "claim": "That is one pour away. Then work out which canister holds it.",

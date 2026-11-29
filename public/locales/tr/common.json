@@ -1395,6 +1395,7 @@
       "goal": {
         "leftover": "Geriye doğru düşün: {{amount}}, {{content}} eksi {{space}} eder. Yani içinde {{content}} olan bir kap, {{space}} boş yeri olan bir kaba dökülür.",
         "full": "Geriye doğru düşün: {{amount}} bir kabın büyüklüğü. {{a}} ile {{b}} toplanınca tam o kadar eder.",
+        "size": "Geriye doğru düşün: {{amount}} bir kabın büyüklüğü. Dolana kadar içine dök.",
         "sum": "Geriye doğru düşün: {{amount}}, {{a}} ile {{b}} toplamıdır."
       },
       "claim": "Bir döküş kaldı. Sonra hangi kabın onu tuttuğunu bul.",

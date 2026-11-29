@@ -1515,6 +1515,7 @@
       "goal": {
         "leftover": "De trás para frente: {{amount}} é {{content}} menos {{space}}. Uma vasilha com {{content}} despejada numa que tem espaço para {{space}}.",
         "full": "De trás para frente: {{amount}} é o tamanho de uma vasilha, e {{a}} mais {{b}} dá exatamente isso.",
+        "size": "De trás para frente: {{amount}} é o tamanho de uma vasilha. Despeje nela até encher.",
         "sum": "De trás para frente: {{amount}} é {{a}} mais {{b}}."
       },
       "claim": "Falta só despejar uma vez. Depois descubra qual vasilha está com a quantidade.",

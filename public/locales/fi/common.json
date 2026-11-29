@@ -1395,6 +1395,7 @@
       "goal": {
         "leftover": "Taaksepäin mietittynä: {{amount}} on {{content}}, josta on otettu pois {{space}}. Siis astia, jossa on {{content}}, kaadetaan astiaan, johon mahtuu vielä {{space}}.",
         "full": "Taaksepäin mietittynä: {{amount}} on astian koko, ja {{a}} ja {{b}} yhteensä ovat juuri sen verran.",
+        "size": "Taaksepäin mietittynä: {{amount}} on astian koko. Kaada siihen, kunnes se on täynnä.",
         "sum": "Taaksepäin mietittynä: {{amount}} on {{a}} ja {{b}} yhteensä."
       },
       "claim": "Siihen on yksi kaato. Mieti sitten, missä astiassa se on.",

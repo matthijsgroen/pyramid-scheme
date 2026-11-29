@@ -1515,6 +1515,7 @@
       "goal": {
         "leftover": "Ejot atpakaļ: {{amount}} ir {{content}} mīnus {{space}} — trauks, kurā ir {{content}}, ielejot traukā, kurā ir vieta {{space}}.",
         "full": "Ejot atpakaļ: {{amount}} ir trauka lielums, un {{a}} plus {{b}} ir tieši tik.",
+        "size": "Ejot atpakaļ: {{amount}} ir trauka lielums. Lej tajā, līdz tas ir pilns.",
         "sum": "Ejot atpakaļ: {{amount}} ir {{a}} plus {{b}}."
       },
       "claim": "Līdz tam ir tikai viena liešana. Tad izdomā, kurā traukā tas ir.",

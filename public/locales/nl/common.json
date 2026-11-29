@@ -1399,6 +1399,7 @@
       "goal": {
         "leftover": "Terugwerkend: {{amount}} is {{content}} met {{space}} eraf — een kruik met {{content}} erin, gegoten in een kruik waar nog {{space}} bij kan.",
         "full": "Terugwerkend: {{amount}} is de maat van een kruik, en {{a}} en {{b}} samen zijn precies dat.",
+        "size": "Terugwerkend: {{amount}} is de maat van een kruik. Giet erin tot hij vol is.",
         "sum": "Terugwerkend: {{amount}} is {{a}} en {{b}} bij elkaar."
       },
       "claim": "Dat is nog één gieting. Zoek daarna uit welke kruik het heeft.",

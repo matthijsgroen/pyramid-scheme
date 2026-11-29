@@ -1275,6 +1275,7 @@
       "goal": {
         "leftover": "Hitung mundur: {{amount}} adalah {{content}} dikurangi {{space}}. Tabung berisi {{content}} dituang ke tabung yang masih muat {{space}}.",
         "full": "Hitung mundur: {{amount}} adalah ukuran sebuah tabung, dan {{a}} ditambah {{b}} pas sama dengan itu.",
+        "size": "Hitung mundur: {{amount}} adalah ukuran sebuah tabung. Tuang ke dalamnya sampai penuh.",
         "sum": "Hitung mundur: {{amount}} adalah {{a}} ditambah {{b}}."
       },
       "claim": "Tinggal satu tuangan lagi. Lalu cari tahu tabung mana yang berisi jumlah itu.",

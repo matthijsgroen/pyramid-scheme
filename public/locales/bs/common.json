@@ -1515,6 +1515,7 @@
       "goal": {
         "leftover": "Idemo unazad: {{amount}} je {{content}} kad se oduzme {{space}} — posuda sa {{content}} sipana u posudu koja ima mjesta za {{space}}.",
         "full": "Idemo unazad: {{amount}} je veličina jedne posude, a {{a}} i {{b}} zajedno daju tačno toliko.",
+        "size": "Idemo unazad: {{amount}} je veličina jedne posude. Sipaj u nju dok se ne napuni.",
         "sum": "Idemo unazad: {{amount}} je {{a}} i {{b}} zajedno."
       },
       "claim": "Do toga je samo jedno sipanje. Onda shvati u kojoj je posudi.",

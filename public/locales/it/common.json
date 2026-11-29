@@ -1515,6 +1515,7 @@
       "goal": {
         "leftover": "All'indietro: {{amount}} è {{content}} meno {{space}}. Un recipiente con dentro {{content}} versato in uno che ha spazio per {{space}}.",
         "full": "All'indietro: {{amount}} è quanto tiene un recipiente, e {{a}} più {{b}} fanno proprio quello.",
+        "size": "All'indietro: {{amount}} è quanto tiene un recipiente. Versaci dentro finché è pieno.",
         "sum": "All'indietro: {{amount}} è {{a}} più {{b}}."
       },
       "claim": "Manca solo una versata. Poi scopri quale recipiente la contiene.",

@@ -1395,6 +1395,7 @@
       "goal": {
         "leftover": "Baklänges: {{amount}} är {{content}} minus {{space}} – en behållare med {{content}} hälld i en som har plats för {{space}}.",
         "full": "Baklänges: {{amount}} är en behållares storlek, och {{a}} och {{b}} tillsammans blir precis det.",
+        "size": "Baklänges: {{amount}} är en behållares storlek. Häll i den tills den är full.",
         "sum": "Baklänges: {{amount}} är {{a}} och {{b}} tillsammans."
       },
       "claim": "Det är en hällning bort. Räkna sen ut vilken behållare som har det.",

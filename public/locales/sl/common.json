@@ -1635,6 +1635,7 @@
       "goal": {
         "leftover": "Pojdi nazaj: {{amount}} je {{content}}, od česar odšteješ {{space}} – posodo, v kateri je {{content}}, preliješ v posodo, ki ima prostora za {{space}}.",
         "full": "Pojdi nazaj: {{amount}} je velikost ene posode, {{a}} in {{b}} skupaj pa dasta točno to.",
+        "size": "Pojdi nazaj: {{amount}} je velikost ene posode. Nalivaj vanjo, dokler ni polna.",
         "sum": "Pojdi nazaj: {{amount}} je {{a}} in {{b}} skupaj."
       },
       "claim": "Do tega je samo še eno prelivanje. Potem ugotovi, v kateri posodi je.",

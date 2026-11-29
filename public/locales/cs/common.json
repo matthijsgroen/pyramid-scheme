@@ -1635,6 +1635,7 @@
       "goal": {
         "leftover": "Pozpátku: {{amount}} je {{content}} bez {{space}} – nádoba, ve které je {{content}}, přelitá do nádoby, kde je místo na {{space}}.",
         "full": "Pozpátku: {{amount}} je velikost jedné nádoby a {{a}} a {{b}} dohromady dají přesně tolik.",
+        "size": "Pozpátku: {{amount}} je velikost jedné nádoby. Lij do ní, dokud není plná.",
         "sum": "Pozpátku: {{amount}} je {{a}} a {{b}} dohromady."
       },
       "claim": "To je jedno přelití daleko. Pak zjisti, ve které nádobě to je.",
