@@ -1556,7 +1556,7 @@
   "torch": {
     "name": "Facklan",
     "invitation": "Tänd facklan",
-    "goal": "En otänd fackla. När den väl brinner går den inte att släcka igen.",
+    "goal": "En otänd fackla. Du kan inte släcka den själv, men vatten kan.",
     "lit": "Facklan brinner."
   },
   "gateFace": {

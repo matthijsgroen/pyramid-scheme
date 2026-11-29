@@ -1707,7 +1707,7 @@
   "torch": {
     "name": "La torxa",
     "invitation": "Encén la torxa",
-    "goal": "Una torxa apagada. Un cop encesa, ja no es pot tornar a apagar.",
+    "goal": "Una torxa apagada. Tu no la pots apagar, però l'aigua sí.",
     "lit": "La torxa crema."
   },
   "gateFace": {

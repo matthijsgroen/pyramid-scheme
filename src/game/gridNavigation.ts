@@ -9,6 +9,7 @@ import type {
   RoomCell,
 } from "./siteTypes"
 import { prefabRoomAt, prefabRoomCells, roomDoors, roomPlaceOf } from "./roomShape"
+import { OBSTACLE_KEY_PREFIX } from "./cellSlot"
 
 const MOVES: Record<Direction, [number, number]> = { n: [-1, 0], s: [1, 0], e: [0, 1], w: [0, -1] }
 const opposite: Record<Direction, Direction> = { n: "s", s: "n", e: "w", w: "e" }
@@ -269,6 +270,66 @@ export const completeCell = (grid: FloorGrid, row: number, col: number): FloorGr
 export const mayStepOnto = (neighbor: GridCell | undefined): neighbor is GridCell =>
   neighbor !== undefined && neighbor.type !== "empty" && neighbor.state !== "fogged" && !isSealedWayOut(neighbor)
 
+/** For every cell, the cell you came FROM walking out of the floor's entrance. Every gate in the world is a CUT —
+ * nothing behind one is reachable another way — so the cell past a gate is the one approached THROUGH it: that is
+ * the side its bars face (`SiteMapView`) and the side a shut one holds (`crossesShutDoor`). */
+export const approachCells = (grid: FloorGrid): Map<string, readonly [number, number]> => {
+  const from = new Map<string, readonly [number, number]>()
+  const seen = new Set([`${grid.entrancePos[0]},${grid.entrancePos[1]}`])
+  const queue: Array<readonly [number, number]> = [grid.entrancePos]
+  for (let i = 0; i < queue.length; i++) {
+    const [r, c] = queue[i]
+    const cell = grid.cells[r]?.[c]
+    if (!cell || cell.type === "empty") continue
+    for (const dir of cell.dirs) {
+      const [dr, dc] = MOVES[dir]
+      const next = [r + dr, c + dc] as const
+      const key = `${next[0]},${next[1]}`
+      if (seen.has(key)) continue
+      seen.add(key)
+      from.set(key, [r, c])
+      queue.push(next)
+    }
+  }
+  return from
+}
+
+/** A lock's door its owners hold shut: stood on to read what it waits for, never passed. Open, it is a corridor
+ * again (`openWaysOut`). */
+const isShutLockDoor = (cell: GridCell | undefined): boolean =>
+  cell?.type === "room" &&
+  cell.family !== undefined &&
+  (cell.tags?.includes("gate") ?? false) &&
+  (cell.requiredKeyId?.startsWith(OBSTACLE_KEY_PREFIX) ?? false)
+
+const shutSeamsOf = new WeakMap<FloorGrid, ReadonlySet<string>>()
+/** The seams a shut lock door holds, as "r,c>r,c" both ways: between the door and the cell approached through it. */
+const shutSeams = (grid: FloorGrid): ReadonlySet<string> => {
+  const known = shutSeamsOf.get(grid)
+  if (known) return known
+  const seams = new Set<string>()
+  let approach: Map<string, readonly [number, number]> | undefined
+  for (let r = 0; r < grid.rows; r++)
+    for (let c = 0; c < grid.cols; c++) {
+      const cell = grid.cells[r][c]
+      if (!isShutLockDoor(cell) || cell.type === "empty") continue
+      approach ??= approachCells(grid)
+      for (const dir of cell.dirs) {
+        const [nr, nc] = [r + MOVES[dir][0], c + MOVES[dir][1]]
+        const through = approach.get(`${nr},${nc}`)
+        if (through?.[0] !== r || through?.[1] !== c) continue
+        seams.add(`${r},${c}>${nr},${nc}`).add(`${nr},${nc}>${r},${c}`)
+      }
+    }
+  shutSeamsOf.set(grid, seams)
+  return seams
+}
+
+/** Whether the step from (r,c) to (nr,nc) crosses the bars of a shut lock door, either way. The far side may
+ * have been walked while the door stood open, so the fog alone does not hold it. */
+const crossesShutDoor = (grid: FloorGrid, r: number, c: number, nr: number, nc: number): boolean =>
+  shutSeams(grid).has(`${r},${c}>${nr},${nc}`)
+
 export const findPath = (
   grid: FloorGrid,
   from: readonly [number, number],
@@ -298,7 +359,7 @@ export const findPath = (
       // Restricting to non-fogged cells keeps the animated path on ground the player has
       // genuinely seen, even if that means a longer route than the absolute shortest one.
       // A shut way out is a wall, so no route ends on it and none runs through it.
-      if (!mayStepOnto(neighbor)) continue
+      if (!mayStepOnto(neighbor) || crossesShutDoor(grid, r, c, nr, nc)) continue
       parent.set(nk, key(r, c))
       if (nr === tr && nc === tc) break outer
       queue.push([nr, nc])
@@ -343,7 +404,7 @@ export const walkableFrom = (grid: FloorGrid, from: readonly [number, number]): 
       const key = `${nr},${nc}`
       if (seen.has(key)) continue
       const neighbor = grid.cells[nr]?.[nc]
-      if (!mayStepOnto(neighbor)) continue
+      if (!mayStepOnto(neighbor) || crossesShutDoor(grid, r, c, nr, nc)) continue
       seen.add(key)
       queue.push([nr, nc])
     }

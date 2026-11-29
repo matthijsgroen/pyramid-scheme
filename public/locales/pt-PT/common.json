@@ -1700,7 +1700,7 @@
   "torch": {
     "name": "A tocha",
     "invitation": "Acender a tocha",
-    "goal": "Uma tocha apagada. Depois de acesa, nunca mais se apaga.",
+    "goal": "Uma tocha apagada. Tu não a consegues apagar, mas a água consegue.",
     "lit": "A tocha está acesa."
   },
   "gateFace": {

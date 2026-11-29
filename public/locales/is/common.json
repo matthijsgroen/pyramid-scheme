@@ -1549,7 +1549,7 @@
   "torch": {
     "name": "Kyndillinn",
     "invitation": "Kveikja á kyndlinum",
-    "goal": "Kyndill sem logar ekki. Þegar hann logar er ekki hægt að slökkva á honum aftur.",
+    "goal": "Kyndill sem logar ekki. Þú getur ekki slökkt á honum sjálfur, en vatn getur það.",
     "lit": "Kyndillinn logar."
   },
   "gateFace": {

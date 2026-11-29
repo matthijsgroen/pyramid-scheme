@@ -1447,7 +1447,7 @@
   "torch": {
     "name": "Obor",
     "invitation": "Nyalakan obor",
-    "goal": "Obor yang belum menyala. Sekali menyala, obor ini tidak bisa dipadamkan lagi.",
+    "goal": "Obor yang belum menyala. Kamu tidak bisa memadamkannya sendiri, tetapi air bisa.",
     "lit": "Obornya menyala."
   },
   "gateFace": {

@@ -1816,7 +1816,7 @@
   "torch": {
     "name": "Deglas",
     "invitation": "Uždegti deglą",
-    "goal": "Neuždegtas deglas. Kai jis įsidegs, jo nebeužgesinsi.",
+    "goal": "Neuždegtas deglas. Pats jo neužgesinsi, bet vanduo gali.",
     "lit": "Deglas dega."
   },
   "gateFace": {

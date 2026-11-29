@@ -1707,7 +1707,7 @@
   "torch": {
     "name": "La torcia",
     "invitation": "Accendi la torcia",
-    "goal": "Una torcia spenta. Una volta accesa, non si può più spegnere.",
+    "goal": "Una torcia spenta. Tu non puoi spegnerla, ma l'acqua sì.",
     "lit": "La torcia è accesa."
   },
   "gateFace": {

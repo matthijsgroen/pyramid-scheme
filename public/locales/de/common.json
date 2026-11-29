@@ -1584,7 +1584,7 @@
   "torch": {
     "name": "Die Fackel",
     "invitation": "Die Fackel anzünden",
-    "goal": "Eine Fackel, die nicht brennt. Wenn sie einmal brennt, kann man sie nicht mehr löschen.",
+    "goal": "Eine Fackel, die nicht brennt. Selbst löschen kannst du sie nicht, Wasser schon.",
     "lit": "Die Fackel brennt."
   },
   "gateFace": {

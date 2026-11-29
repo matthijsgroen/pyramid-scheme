@@ -1707,7 +1707,7 @@
   "torch": {
     "name": "La torche",
     "invitation": "Allumer la torche",
-    "goal": "Une torche éteinte. Une fois allumée, on ne peut plus l’éteindre.",
+    "goal": "Une torche éteinte. Tu ne peux pas l’éteindre toi-même, mais l’eau le peut.",
     "lit": "La torche brûle."
   },
   "gateFace": {

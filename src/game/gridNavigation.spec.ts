@@ -763,3 +763,31 @@ describe("a room whose anchor holds an unfinished encounter", () => {
     expect(walkable.has("2,1")).toBe(false)
   })
 })
+
+describe("a lock's shut door", () => {
+  // in ── hall ── door ── beyond ── far, every cell already seen: the door's far side was walked once, when it stood open.
+  const door = {
+    type: "room",
+    roomType: "encounter",
+    family: "gateFace",
+    tags: ["gate"],
+    requiredKeyId: "obstacle:j#0#0:hub-out",
+    dirs: new Set(["e", "w"]),
+    state: "visible",
+  } as unknown as GridCell
+  const grid = gridOf([[corridor(["e"]), corridor(["e", "w"]), door, corridor(["e", "w"]), corridor(["w"])]])
+  const row = (...cols: number[]) => new Set(cols.map(c => `0,${c}`))
+
+  it("is walked up to and stood on, but not past, over ground already seen", () => {
+    expect(walkableFrom(grid, [0, 0])).toEqual(row(0, 1, 2))
+  })
+
+  it("standing on it, offers only the way back", () => {
+    expect(walkableFrom(grid, [0, 2])).toEqual(row(0, 1, 2))
+    expect(findPath(grid, [0, 2], [0, 3])).toEqual([])
+  })
+
+  it("holds from its far side too", () => {
+    expect(walkableFrom(grid, [0, 4])).toEqual(row(3, 4))
+  })
+})
