@@ -294,11 +294,10 @@ export const approachCells = (grid: FloorGrid): Map<string, readonly [number, nu
   return from
 }
 
-/** A lock's door its owners hold shut: stood on to read what it waits for, never passed. Open, it is a corridor
- * again (`openWaysOut`). */
-const isShutLockDoor = (cell: GridCell | undefined): boolean =>
+/** A lock's door, standing shut: its owners decide it, and open it is a corridor again (`openWaysOut`), so a cell
+ * that is still this room is shut. Never passed by a walk, nor by the fog restore's guess past it (`applyExplored`). */
+export const isShutLockDoor = (cell: GridCell | undefined): cell is RoomCell & { requiredKeyId: string } =>
   cell?.type === "room" &&
-  cell.family !== undefined &&
   (cell.tags?.includes("gate") ?? false) &&
   (cell.requiredKeyId?.startsWith(OBSTACLE_KEY_PREFIX) ?? false)
 
@@ -312,7 +311,7 @@ const shutSeams = (grid: FloorGrid): ReadonlySet<string> => {
   for (let r = 0; r < grid.rows; r++)
     for (let c = 0; c < grid.cols; c++) {
       const cell = grid.cells[r][c]
-      if (!isShutLockDoor(cell) || cell.type === "empty") continue
+      if (!isShutLockDoor(cell)) continue
       approach ??= approachCells(grid)
       for (const dir of cell.dirs) {
         const [nr, nc] = [r + MOVES[dir][0], c + MOVES[dir][1]]

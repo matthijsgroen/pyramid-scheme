@@ -26,7 +26,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Pinch-zooming the camp on iPhone no longer crashes the browser.
 - A shut door can no longer be walked through when the ground behind it was explored before.
-- A torch's text no longer says it can never be put out: water puts it out.
 
 ## 0.48.4 - 2026-11-23
 
