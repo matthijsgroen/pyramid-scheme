@@ -39,7 +39,8 @@ export type CanistersOptions = {
    */
   eitherWay?: boolean
   /**
-   * The water starts in two canisters instead of one full one: no fixed round to start from.
+   * Half the boards start with the water in two canisters instead of one full one: no fixed round to start from,
+   * and the full start stays common enough that a board does not read as a new family.
    */
   splitStart?: boolean
 }
@@ -85,6 +86,7 @@ export const generateCanisters = (seed: number, options: CanistersOptions): Cani
   const { legs, canisters, maxCapacity, minLine, maxLine, minForks, slack = 0, eitherWay, splitStart } = options
   // Which way round this board opens, decided once so a board is not redrawn into the commoner way.
   const smallestFirst = eitherWay === true && random() < 0.5
+  const split = splitStart === true && random() < 0.5
   const sets = setsFor(canisters, maxCapacity)
 
   let nearest: CanistersPuzzle | undefined
@@ -92,7 +94,7 @@ export const generateCanisters = (seed: number, options: CanistersOptions): Cani
 
   for (let attempt = 0; attempt < MAX_ATTEMPTS; attempt++) {
     const capacities = sets[Math.floor(random() * sets.length)]
-    const start: Volumes = splitStart
+    const start: Volumes = split
       ? splitWater(capacities, random)
       : capacities.map((each, index) => (index === 0 ? each : 0))
     const total = totalOf(start)
