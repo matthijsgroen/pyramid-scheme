@@ -633,6 +633,52 @@ shared tail gives 10:15. Three hour-crossings out of four clues, and every step 
 - **Risk:** the family collapses to §4.5 the moment a board has one chain, or two chains that never meet.
   Generation has to refuse those, not merely avoid them. Overlap with §4.34 is the other probe (see there).
 
+### 4.36 Trios (sorting the amulets) — _(proposed, from expert; knowing how many is what makes it deduction)_
+
+A tray of amulet cards and a row of empty boxes: every trio hidden in the tray has a box, and the tray
+holds exactly as many trios as there are boxes. The card game Set, turned from a race into a puzzle.
+
+- **The trio rule:** every card has four features — **count** (1, 2, 3), **colour**, **shape** and **fill**
+  (open, hatched, solid), each with three values. Three cards are a trio when every feature is either the
+  same on all three or different on all three. Any two cards name exactly one third card that completes
+  them, which is the fact every rung below leans on.
+- **Operates:** 9 cards dealt face up (12 at wizard) and one empty row per trio on the table. The player
+  taps three cards into a row; a row that is not a trio, or one already found, refuses them. **A card may
+  sit in more than one trio** — the trios overlap, and that is half of what makes the last one hard.
+- **Why the count makes it more than a race:** finding A trio on a table is a visual search, and its only
+  hint is the answer (P1, P6). Knowing how many there are turns the last one into a hunt with a method:
+  every pair names one third card, so 36 pairs at 9 cards is a finite check, and a card's pairs can be
+  ruled out one at a time. The race version, one trio and a clock, lives on as a trap
+  (`TRAP_FAMILIES.md` §5.6).
+- **Ladder:** same (a trio where most features are shared — seen at a glance) → mixed (half shared, half
+  different) → **all different** (no feature shared: the trio the eye never groups, and the one players
+  miss) → overlap (a trio that reuses a card already boxed, which players stop looking at). Four rungs,
+  read off the trios the deal holds.
+- **Knobs:** feature count (3 at its debut — colour fixed — so 27 kinds of card; 4 after, 81) · cards
+  dealt (9, 12) · trios on the table · how many trios are all-different · how many share a card.
+- **Scaling:** by WHICH trios, not by how many cards. The deal decides the rungs: a junior-feel board is
+  three trios that each share two features; a hard one is a nine-card deal whose last trio shares
+  nothing and reuses a boxed card. **It debuts at expert** (T3), at the bottom of its own scale (P4):
+  three features, two or three trios, at most one all-different. Master four features with the
+  all-different and overlap rungs, wizard 12 cards.
+- **Generation:** deal, then test every one of the C(9,3) = 84 triples (220 at 12) and keep the board
+  when its trios match the tier's recipe — count, all-different share, overlap. Nothing deeper to verify:
+  the trios a deal holds are a fact of the deal.
+- **UI:** easy. Cards are drawn shapes (glyph-like, SVG), the rows are tap-to-fill strips, three cards wide.
+  No new input atom.
+- **A trio found twice lights its row.** Picking a trio already boxed does not just refuse it: the row
+  that holds it lights up. Late in a board most of the hunt is re-finding trios already found, and that
+  is checking, not reasoning; the light ends it at once without saying anything about the trios still
+  missing.
+- **Hint affordance (P6):** a card, never the trio. "The green hatched circle is in a trio you have not
+  boxed" names one card and leaves the pair to the player — the pair check is the method, and a second
+  hint can name a partner.
+- **Risk:** **colour is a feature, so a colour-blind player loses a quarter of the rule.** The three
+  colours must differ in lightness as well as hue (never red against green), and colour is the feature
+  its debut leaves out. Second risk is the last trio as a wall: a nine-card deal with an all-different
+  overlapping trio is genuinely hard (a playtester found two of three), so that rung waits for master.
+- **Theme:** open. The amulet framing suggests `funerary`; a merchant's crates suggest `trade`.
+
 ## 4.99 Considered and dropped
 
 **These are not a backlog.** Each was in §4 and was taken out, and the reason is recorded so the idea is
@@ -815,6 +861,7 @@ Legend: **◐** introduce (gentle, at the bottom of the family's _own_ scale) ·
 | Eye of Horus fractions | unit fractions        |     —      |    —     |    ◐     |    ●     | ★ (general) |
 | Sumplete               | add + elimination     |     —      |    —     |  ◐ 5×5   |  ● 7×7   |    ★ 9×9    |
 | Hidato / beehive       | number line + path    |  ◐ 14 hex  | ● 19 hex |   ● 26   | ● 37 hex |  ★ 61 hex   |
+| Trios                  | matching by features  |     —      |    —     |   ◐ 9    | ● 9 + 4  |    ★ 12     |
 
 Three placement rules make the table behave:
 
