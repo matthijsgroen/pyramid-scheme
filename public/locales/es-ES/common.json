@@ -1515,6 +1515,7 @@
       "goal": {
         "leftover": "Hacia atrás: {{amount}} es {{content}} menos {{space}}. Un recipiente con {{content}} que echas en uno con espacio para {{space}}.",
         "full": "Hacia atrás: {{amount}} es el tamaño de un recipiente, y {{a}} más {{b}} dan justo eso.",
+        "size": "Hacia atrás: {{amount}} es el tamaño de un recipiente. Vierte en él hasta que esté lleno.",
         "sum": "Hacia atrás: {{amount}} es {{a}} más {{b}}."
       },
       "claim": "Eso está a una echada. Luego averigua qué recipiente lo tiene.",

@@ -1395,6 +1395,7 @@
       "goal": {
         "leftover": "Werom rekkene: {{amount}} is {{content}} mei {{space}} der ôf — in krûk mei {{content}} deryn, getten yn in krûk dêr't noch {{space}} by kin.",
         "full": "Werom rekkene: {{amount}} is de maat fan in krûk, en {{a}} en {{b}} tegearre binne krekt dat.",
+        "size": "Werom rekkene: {{amount}} is de maat fan in krûk. Jit der yn oant er fol is.",
         "sum": "Werom rekkene: {{amount}} is {{a}} en {{b}} byinoar."
       },
       "claim": "Dat is noch ien kear jitten. Sykje dêrnei út hokker krûk it hat.",

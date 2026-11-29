@@ -1515,6 +1515,7 @@
       "goal": {
         "leftover": "Unatrag: {{amount}} je {{content}} kad se oduzme {{space}} — posuda s {{content}} prelivena u posudu s mjesta za {{space}}.",
         "full": "Unatrag: {{amount}} je veličina jedne posude, a {{a}} i {{b}} zajedno daju točno toliko.",
+        "size": "Unatrag: {{amount}} je veličina jedne posude. Lijevaj u nju dok se ne napuni.",
         "sum": "Unatrag: {{amount}} je {{a}} i {{b}} zajedno."
       },
       "claim": "Još samo jedno prelijevanje. Onda otkrij u kojoj je posudi.",

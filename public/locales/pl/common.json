@@ -1635,6 +1635,7 @@
       "goal": {
         "leftover": "Licząc od końca: {{amount}} to {{content}} minus {{space}} — dzban, w którym jest {{content}}, przelany do takiego, w którym zmieści się jeszcze {{space}}.",
         "full": "Licząc od końca: {{amount}} to wielkość dzbana, a {{a}} i {{b}} razem dają dokładnie tyle.",
+        "size": "Licząc od końca: {{amount}} to wielkość dzbana. Wlewaj do niego, aż będzie pełny.",
         "sum": "Licząc od końca: {{amount}} to {{a}} i {{b}} razem."
       },
       "claim": "To już tylko jedno przelanie. Potem znajdź, w którym dzbanie to jest.",

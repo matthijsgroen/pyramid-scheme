@@ -1395,6 +1395,7 @@
       "goal": {
         "leftover": "Duke punuar mbrapsht: {{amount}} është {{content}} pa {{space}}. Një enë me {{content}} e derdhur në një që ka vend për {{space}}.",
         "full": "Duke punuar mbrapsht: {{amount}} është sa nxë një enë, dhe {{a}} plus {{b}} bëjnë saktësisht kaq.",
+        "size": "Duke punuar mbrapsht: {{amount}} është sa nxë një enë. Hidh në të derisa të mbushet.",
         "sum": "Duke punuar mbrapsht: {{amount}} është {{a}} plus {{b}}."
       },
       "claim": "Kjo është vetëm një derdhje larg. Pastaj gjej cila enë e ka.",

@@ -1395,6 +1395,7 @@
       "goal": {
         "leftover": "Rückwärts gerechnet: {{amount}} ist {{content}} minus {{space}} – ein Kanister mit {{content}} drin, gegossen in einen mit Platz für {{space}}.",
         "full": "Rückwärts gerechnet: {{amount}} ist so groß wie ein Kanister, und {{a}} und {{b}} zusammen sind genau das.",
+        "size": "Rückwärts gerechnet: {{amount}} ist so groß wie ein Kanister. Gieß hinein, bis er voll ist.",
         "sum": "Rückwärts gerechnet: {{amount}} ist {{a}} und {{b}} zusammen."
       },
       "claim": "Das ist nur noch einmal Gießen entfernt. Dann überleg, in welchem Kanister es ist.",

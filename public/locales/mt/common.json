@@ -1755,6 +1755,7 @@
       "goal": {
         "leftover": "Aħdem lura: {{amount}} huwa {{content}} bi {{space}} imneħħija — kontenitur b'{{content}} fih imferra' f'wieħed b'post għal {{space}}.",
         "full": "Aħdem lura: {{amount}} huwa d-daqs ta' kontenitur, u {{a}} u {{b}} flimkien jagħmluh eżatt.",
+        "size": "Aħdem lura: {{amount}} huwa d-daqs ta' kontenitur. Ferra' fih sakemm jimtela.",
         "sum": "Aħdem lura: {{amount}} huwa {{a}} u {{b}} flimkien."
       },
       "claim": "Dak hu tferrigħa waħda 'l bogħod. Imbagħad aħdem liema kontenitur għandu.",

@@ -2751,6 +2751,17 @@ describe("a way a switch shut wears no node marker", () => {
     const { container } = render(<SiteMapView grid={gridWith(floorKeyDoor(["w", "e"]))} revealAllCells />)
     expect(markerAt(container, 0, 1)).toBe("1")
   })
+
+  it("stands solid behind the explorer on its own square when it hangs beside him", () => {
+    const { container } = render(
+      <SiteMapView grid={gridWith(floorKeyDoor(["w", "e"]))} explorerPos={[0, 1]} revealAllCells />
+    )
+    const bars = spriteMatching(container, "/gate")[0]
+    expect(bars, "the door drew no bars at all").toBeDefined()
+    expect(bars.style.opacity).not.toBe(`${OCCLUDER_FADE}`)
+    const explorer = container.querySelector("[data-explorer]")!
+    expect(bars.compareDocumentPosition(explorer) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+  })
 })
 
 // An arch is painted last, over everything, because that is what standing under one looks like. The bars

@@ -1515,6 +1515,7 @@
       "goal": {
         "leftover": "En remontant : {{amount}}, c’est {{content}} moins {{space}}. Une jarre avec {{content}} dedans, versée dans une jarre où il reste de la place pour {{space}}.",
         "full": "En remontant : {{amount}}, c’est la taille d’une jarre, et {{a}} plus {{b}} font exactement ça.",
+        "size": "En remontant : {{amount}}, c’est la taille d’une jarre. Verse dedans jusqu’à ce qu’elle soit pleine.",
         "sum": "En remontant : {{amount}}, c’est {{a}} plus {{b}}."
       },
       "claim": "Encore un seul versement. Ensuite, trouve quelle jarre la contient.",

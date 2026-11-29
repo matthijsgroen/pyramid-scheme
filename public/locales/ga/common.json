@@ -1755,6 +1755,7 @@
       "goal": {
         "leftover": "Ag obair siar: is é {{amount}} ná {{content}} lúide {{space}} — canstán ina bhfuil {{content}} doirte isteach i gceann a bhfuil spás do {{space}} ann.",
         "full": "Ag obair siar: is é {{amount}} méid canstáin, agus is é {{a}} agus {{b}} le chéile díreach é.",
+        "size": "Ag obair siar: is é {{amount}} méid canstáin. Doirt isteach ann go mbeidh sé lán.",
         "sum": "Ag obair siar: is é {{amount}} ná {{a}} agus {{b}} le chéile."
       },
       "claim": "Níl ach doirteadh amháin uait. Ansin oibrigh amach cén canstán ina bhfuil sé.",

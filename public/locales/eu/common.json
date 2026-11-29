@@ -1395,6 +1395,7 @@
       "goal": {
         "leftover": "Atzera eginez: {{amount}} = {{content}} ken {{space}}. Hau da, {{content}} duen ontzi bat {{space}} lekua duen beste batera isurita.",
         "full": "Atzera eginez: {{amount}} ontzi baten tamaina da, eta {{a}} gehi {{b}} zehazki hori da.",
+        "size": "Atzera eginez: {{amount}} ontzi baten tamaina da. Isuri barrura bete arte.",
         "sum": "Atzera eginez: {{amount}} = {{a}} gehi {{b}}."
       },
       "claim": "Isurketa bakar bat falta da. Gero, asmatu zein ontzitan dagoen.",

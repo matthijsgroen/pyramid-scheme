@@ -1395,6 +1395,7 @@
       "goal": {
         "leftover": "Visszafelé számolva: {{amount}} = {{content}}, ebből levonva {{space}} – egy {{content}} tartalmú kannát öntesz egy olyanba, amiben {{space}} hely van.",
         "full": "Visszafelé számolva: {{amount}} egy kanna mérete, és {{a}} meg {{b}} együtt pont ennyi.",
+        "size": "Visszafelé számolva: {{amount}} egy kanna mérete. Önts bele, amíg meg nem telik.",
         "sum": "Visszafelé számolva: {{amount}} = {{a}} és {{b}} együtt."
       },
       "claim": "Ez már csak egy öntésnyire van. Aztán találd ki, melyik kannában van.",
