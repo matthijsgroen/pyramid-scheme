@@ -117,6 +117,7 @@ const FLOORS_WITH_DROPS = [
   "junior_4 level 4 floor 0",
   "expert_2 level 1 floor 0",
   "expert_2 level 2 floor 0",
+  "expert_3 level 1 floor 0",
   "expert_3 level 2 floor 0",
   "expert_3 level 5 floor 0",
   "expert_4 level 4 floor 0",
