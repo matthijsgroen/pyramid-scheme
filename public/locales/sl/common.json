@@ -1602,32 +1602,32 @@
       "legs": "Potem pride naslednja količina, odmerjena iz tega, kar je ostalo v posodah.",
       "default": {
         "moves": "Dvigni posodo, nato izberi drugo, da preliješ vanjo. Prelivanje se ustavi, ko je prva prazna ali druga polna.",
-        "contents": "To je vsa voda, kar je je – ena posoda je na začetku polna, nobene ne moreš izliti ali prinesti nove.",
+        "contents": "To je vsa voda, kar je je – nobene ne moreš izliti ali prinesti nove.",
         "levels": "Na vsaki posodi piše, koliko je v njej in koliko drži, ko je polna."
       },
       "grain": {
         "moves": "Dvigni mero, nato izberi drugo, da vanjo streseš žito. Stresanje se ustavi, ko je prva prazna ali je druga polna do roba.",
-        "contents": "To je vse žito, kar ga je – ena mera je na začetku polna, nobenega ne moreš pomesti stran ali prinesti iz kašče.",
+        "contents": "To je vse žito, kar ga je – nobenega ne moreš pomesti stran ali prinesti iz kašče.",
         "levels": "Na vsaki meri piše, koliko je v njej in koliko drži, ko je polna do roba."
       },
       "oil": {
         "moves": "Dvigni vrč, nato izberi drugega, da preliješ vanj. Prelivanje se ustavi, ko je prvi prazen ali drugi poln.",
-        "contents": "To je vse olje, kar ga je – en vrč je na začetku poln, nobenega ne moreš izliti ali natočiti novega.",
+        "contents": "To je vse olje, kar ga je – nobenega ne moreš izliti ali natočiti novega.",
         "levels": "Na vsakem vrču piše, koliko je v njem in koliko drži, ko je poln."
       },
       "wine": {
         "moves": "Dvigni amforo, nato izberi drugo, da preliješ vanjo. Prelivanje se ustavi, ko je prva prazna ali druga polna.",
-        "contents": "To je vse vino, kar ga je – ena amfora je na začetku polna, nobenega ne moreš politi ali prinesti iz kleti.",
+        "contents": "To je vse vino, kar ga je – nobenega ne moreš politi ali prinesti iz kleti.",
         "levels": "Na vsaki amfori piše, koliko je v njej in koliko drži, ko je polna."
       },
       "natron": {
         "moves": "Dvigni vrč, nato izberi drugega, da vanj streseš natron. Stresanje se ustavi, ko je prvi prazen ali drugi poln do pokrova.",
-        "contents": "To je ves natron, kar ga je – en vrč je na začetku poln, nobenega ne moreš pomesti stran ali prinesti novega.",
+        "contents": "To je ves natron, kar ga je – nobenega ne moreš pomesti stran ali prinesti novega.",
         "levels": "Na vsakem vrču piše, koliko je v njem in koliko drži, ko je poln do pokrova."
       },
       "ink": {
         "moves": "Dvigni lonček, nato izberi drugega, da preliješ vanj. Prelivanje se ustavi, ko je prvi prazen ali drugi poln.",
-        "contents": "To je vse črnilo, kar ga je – en lonček je na začetku poln, nobenega ne moreš izliti ali zmleti novega.",
+        "contents": "To je vse črnilo, kar ga je – nobenega ne moreš izliti ali zmleti novega.",
         "levels": "Na vsakem lončku piše, koliko je v njem in koliko drži, ko je poln."
       }
     },

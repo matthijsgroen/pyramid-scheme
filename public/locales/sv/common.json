@@ -1362,32 +1362,32 @@
       "legs": "Sen nästa mängd, mätt från det som finns kvar i kärlen.",
       "default": {
         "moves": "Lyft en behållare, och välj sen en annan för att hälla i den. Det slutar hälla när den första är tom eller den andra är full.",
-        "contents": "Det här är allt vatten som finns – en behållare börjar full, och inget kan hällas bort eller hämtas.",
+        "contents": "Det här är allt vatten som finns – inget kan hällas bort eller hämtas.",
         "levels": "Varje behållare visar hur mycket som finns i den, och hur mycket den rymmer när den är full."
       },
       "grain": {
         "moves": "Lyft ett mått, och välj sen ett annat för att tömma säden i det. Det slutar när det första är tomt eller det andra är fullt till kanten.",
-        "contents": "Det här är all säd som finns – ett mått börjar fullt, och inget kan sopas bort eller hämtas från sädesboden.",
+        "contents": "Det här är all säd som finns – inget kan sopas bort eller hämtas från sädesboden.",
         "levels": "Varje mått visar hur mycket som finns i det, och hur mycket det rymmer när det är fullt till kanten."
       },
       "oil": {
         "moves": "Lyft en kruka, och välj sen en annan för att hälla i den. Det slutar hälla när den första är tom eller den andra är full.",
-        "contents": "Det här är all olja som finns – en kruka börjar full, och inget kan hällas bort eller hämtas.",
+        "contents": "Det här är all olja som finns – inget kan hällas bort eller hämtas.",
         "levels": "Varje kruka visar hur mycket som finns i den, och hur mycket den rymmer när den är full."
       },
       "wine": {
         "moves": "Lyft en amfora, och välj sen en annan för att hälla över i den. Det slutar hälla när den första är tom eller den andra är full.",
-        "contents": "Det här är allt vin som finns – en amfora börjar full, och inget kan spillas eller hämtas från källaren.",
+        "contents": "Det här är allt vin som finns – inget kan spillas eller hämtas från källaren.",
         "levels": "Varje amfora visar hur mycket som finns i den, och hur mycket den rymmer när den är full."
       },
       "natron": {
         "moves": "Lyft en kruka, och välj sen en annan för att tömma natronet i den. Det slutar när den första är tom eller den andra är full upp till locket.",
-        "contents": "Det här är allt natron som finns – en kruka börjar full, och inget kan sopas bort eller hämtas.",
+        "contents": "Det här är allt natron som finns – inget kan sopas bort eller hämtas.",
         "levels": "Varje kruka visar hur mycket som finns i den, och hur mycket den rymmer när den är full upp till locket."
       },
       "ink": {
         "moves": "Lyft en burk, och välj sen en annan för att hälla i den. Det slutar hälla när den första är tom eller den andra är full.",
-        "contents": "Det här är allt bläck som finns – en burk börjar full, och inget kan hällas ut eller rivas fram nytt.",
+        "contents": "Det här är allt bläck som finns – inget kan hällas ut eller rivas fram nytt.",
         "levels": "Varje burk visar hur mycket som finns i den, och hur mycket den rymmer när den är full."
       }
     },

@@ -1362,32 +1362,32 @@
       "legs": "Aztán jön a következő mennyiség, abból mérve, ami az edényekben maradt.",
       "default": {
         "moves": "Emelj fel egy kannát, aztán válassz egy másikat, hogy beletölts. A töltés megáll, ha az első kiürül, vagy a második megtelik.",
-        "contents": "Ennyi víz van összesen – az egyik kanna tele van az elején, és egyiket sem lehet kiönteni vagy újratölteni.",
+        "contents": "Ennyi víz van összesen – semmit sem lehet kiönteni vagy újat hozni.",
         "levels": "Minden kannán látszik, mennyi van benne, és mennyi fér bele, ha tele van."
       },
       "grain": {
         "moves": "Emelj fel egy mércét, aztán válassz egy másikat, hogy beleszórd a gabonát. A szórás megáll, ha az első kiürül, vagy a második színültig megtelik.",
-        "contents": "Ennyi gabona van összesen – az egyik mérce tele van az elején, és semmit sem lehet kisöpörni vagy a magtárból hozni.",
+        "contents": "Ennyi gabona van összesen – semmit sem lehet kisöpörni vagy a magtárból hozni.",
         "levels": "Minden mércén látszik, mennyi van benne, és mennyi fér bele színültig."
       },
       "oil": {
         "moves": "Emelj fel egy korsót, aztán válassz egy másikat, hogy beletölts. A töltés megáll, ha az első kiürül, vagy a második megtelik.",
-        "contents": "Ennyi olaj van összesen – az egyik korsó tele van az elején, és semmit sem lehet kiönteni vagy újat meríteni.",
+        "contents": "Ennyi olaj van összesen – semmit sem lehet kiönteni vagy újat meríteni.",
         "levels": "Minden korsón látszik, mennyi van benne, és mennyi fér bele, ha tele van."
       },
       "wine": {
         "moves": "Emelj fel egy amforát, aztán válassz egy másikat, hogy átöntsd. Az átöntés megáll, ha az első kiürül, vagy a második megtelik.",
-        "contents": "Ennyi bor van összesen – az egyik amfora tele van az elején, és semmit sem lehet kiönteni vagy a pincéből hozni.",
+        "contents": "Ennyi bor van összesen – semmit sem lehet kiönteni vagy a pincéből hozni.",
         "levels": "Minden amforán látszik, mennyi van benne, és mennyi fér bele, ha tele van."
       },
       "natron": {
         "moves": "Emelj fel egy korsót, aztán válassz egy másikat, hogy beleszórd a nátront. A szórás megáll, ha az első kiürül, vagy a második a fedeléig megtelik.",
-        "contents": "Ennyi nátron van összesen – az egyik korsó tele van az elején, és semmit sem lehet kisöpörni vagy újat hozni.",
+        "contents": "Ennyi nátron van összesen – semmit sem lehet kisöpörni vagy újat hozni.",
         "levels": "Minden korsón látszik, mennyi van benne, és mennyi fér bele a fedeléig."
       },
       "ink": {
         "moves": "Emelj fel egy tégelyt, aztán válassz egy másikat, hogy beletölts. A töltés megáll, ha az első kiürül, vagy a második megtelik.",
-        "contents": "Ennyi tinta van összesen – az egyik tégely tele van az elején, és semmit sem lehet kiönteni vagy újat keverni.",
+        "contents": "Ennyi tinta van összesen – semmit sem lehet kiönteni vagy újat keverni.",
         "levels": "Minden tégelyen látszik, mennyi van benne, és mennyi fér bele, ha tele van."
       }
     },

@@ -1482,32 +1482,32 @@
       "legs": "Poi la quantità successiva, misurata partendo da quello che è rimasto nei recipienti.",
       "default": {
         "moves": "Prendi un recipiente, poi scegline un altro per versarci dentro. Smetti di versare quando il primo è vuoto o il secondo è pieno.",
-        "contents": "Questa è tutta l'acqua che c'è: un recipiente parte pieno, e non se ne può buttare né prendere altra.",
+        "contents": "Questa è tutta l'acqua che c'è: non se ne può buttare né prendere altra.",
         "levels": "Ogni recipiente dice quanto c'è dentro, e quanto tiene quando è pieno."
       },
       "grain": {
         "moves": "Solleva una misura, poi scegline un'altra per versarci il grano. Smetti di versare quando la prima è vuota o la seconda è piena fino all'orlo.",
-        "contents": "Questo è tutto il grano che c'è: una misura parte piena, e non se ne può buttare né prendere altro dal granaio.",
+        "contents": "Questo è tutto il grano che c'è: non se ne può buttare né prendere altro dal granaio.",
         "levels": "Ogni misura dice quanto c'è dentro, e quanto tiene quando è piena fino all'orlo."
       },
       "oil": {
         "moves": "Solleva una brocca, poi scegline un'altra per versarci dentro. Smetti di versare quando la prima è vuota o la seconda è piena.",
-        "contents": "Questo è tutto l'olio che c'è: una brocca parte piena, e non se ne può buttare né prendere altro.",
+        "contents": "Questo è tutto l'olio che c'è: non se ne può buttare né prendere altro.",
         "levels": "Ogni brocca dice quanto c'è dentro, e quanto tiene quando è piena."
       },
       "wine": {
         "moves": "Solleva un'anfora, poi scegline un'altra per travasarci il vino. Smetti di travasare quando la prima è vuota o la seconda è piena.",
-        "contents": "Questo è tutto il vino che c'è: un'anfora parte piena, e non se ne può rovesciare né prendere altro dalla cantina.",
+        "contents": "Questo è tutto il vino che c'è: non se ne può rovesciare né prendere altro dalla cantina.",
         "levels": "Ogni anfora dice quanto c'è dentro, e quanto tiene quando è piena."
       },
       "natron": {
         "moves": "Solleva un vaso, poi scegline un altro per versarci il natron. Smetti di versare quando il primo è vuoto o il secondo è pieno fino al coperchio.",
-        "contents": "Questo è tutto il natron che c'è: un vaso parte pieno, e non se ne può buttare né prendere altro.",
+        "contents": "Questo è tutto il natron che c'è: non se ne può buttare né prendere altro.",
         "levels": "Ogni vaso dice quanto c'è dentro, e quanto tiene quando è pieno fino al coperchio."
       },
       "ink": {
         "moves": "Solleva un vasetto, poi scegline un altro per versarci dentro. Smetti di versare quando il primo è vuoto o il secondo è pieno.",
-        "contents": "Questo è tutto l'inchiostro che c'è: un vasetto parte pieno, e non se ne può rovesciare né prepararne di nuovo.",
+        "contents": "Questo è tutto l'inchiostro che c'è: non se ne può rovesciare né prepararne di nuovo.",
         "levels": "Ogni vasetto dice quanto c'è dentro, e quanto tiene quando è pieno."
       }
     },

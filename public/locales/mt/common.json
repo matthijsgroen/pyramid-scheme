@@ -1722,32 +1722,32 @@
       "legs": "Imbagħad l-ammont li jmiss, imkejjel minn dak li jibqa' fir-reċipjenti.",
       "default": {
         "moves": "Erfa' kontenitur, imbagħad agħżel ieħor biex tferra' fih. It-tferrigħ jieqaf meta l-ewwel wieħed jitbattal jew it-tieni jimtela.",
-        "contents": "Dan hu l-ilma kollu li hemm — kontenitur wieħed jibda mimli, u ma tistax tarmi jew iġġib aktar.",
+        "contents": "Dan hu l-ilma kollu li hemm — ma tistax tarmi jew iġġib aktar.",
         "levels": "Kull kontenitur jgħid kemm fih, u kemm jesa' meta jkun mimli."
       },
       "grain": {
         "moves": "Erfa' miżura, imbagħad agħżel oħra biex tqalleb il-qamħ fiha. It-tqallib jieqaf meta l-ewwel waħda titbattal jew it-tieni tasal sax-xifer.",
-        "contents": "Dan hu l-qamħ kollu li hemm — miżura waħda tibda mimlija, u ma tistax tkanslu jew iġġib aktar mill-maħżen.",
+        "contents": "Dan hu l-qamħ kollu li hemm — ma tistax tkanslu jew iġġib aktar mill-maħżen.",
         "levels": "Kull miżura tgħid kemm fiha, u kemm tesa' meta tkun mimlija sax-xifer."
       },
       "oil": {
         "moves": "Erfa' ġarra, imbagħad agħżel oħra biex tferra' fiha. It-tferrigħ jieqaf meta l-ewwel waħda titbattal jew it-tieni timtela.",
-        "contents": "Dan hu ż-żejt kollu li hemm — ġarra waħda tibda mimlija, u ma tistax tarmih jew iġġib aktar.",
+        "contents": "Dan hu ż-żejt kollu li hemm — ma tistax tarmih jew iġġib aktar.",
         "levels": "Kull ġarra tgħid kemm fiha, u kemm tesa' meta tkun mimlija."
       },
       "wine": {
         "moves": "Erfa' amfora, imbagħad agħżel oħra biex tferra' fiha. It-tferrigħ jieqaf meta l-ewwel waħda titbattal jew it-tieni timtela.",
-        "contents": "Dan hu l-inbid kollu li hemm — amfora waħda tibda mimlija, u ma tistax xxerrdu jew iġġib aktar mill-kantina.",
+        "contents": "Dan hu l-inbid kollu li hemm — ma tistax xxerrdu jew iġġib aktar mill-kantina.",
         "levels": "Kull amfora tgħid kemm fiha, u kemm tesa' meta tkun mimlija."
       },
       "natron": {
         "moves": "Erfa' ġarra, imbagħad agħżel oħra biex tqalleb in-natron fiha. It-tqallib jieqaf meta l-ewwel waħda titbattal jew it-tieni timtela sal-għatu.",
-        "contents": "Dan hu n-natron kollu li hemm — ġarra waħda tibda mimlija, u ma tistax tkanslu jew iġġib aktar.",
+        "contents": "Dan hu n-natron kollu li hemm — ma tistax tkanslu jew iġġib aktar.",
         "levels": "Kull ġarra tgħid kemm fiha, u kemm tesa' meta tkun mimlija sal-għatu."
       },
       "ink": {
         "moves": "Erfa' borma, imbagħad agħżel oħra biex tferra' fiha. It-tferrigħ jieqaf meta l-ewwel waħda titbattal jew it-tieni timtela.",
-        "contents": "Dan hu l-linka kollha li hemm — borma waħda tibda mimlija, u ma tistax tarmiha jew tagħmel aktar.",
+        "contents": "Dan hu l-linka kollha li hemm — ma tistax tarmiha jew tagħmel aktar.",
         "levels": "Kull borma tgħid kemm fiha, u kemm tesa' meta tkun mimlija."
       }
     },

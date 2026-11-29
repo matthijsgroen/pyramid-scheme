@@ -27,6 +27,7 @@ import type { CanistersOptions } from "./generateCanisters"
 export const CANISTERS_CONFIG: Record<Difficulty, CanistersOptions> = {
   starter: { legs: 1, canisters: 3, maxCapacity: 8, minLine: 2, maxLine: 2, minForks: 1, slack: 1 },
   // Two or three pours, and the whole board is one idea: what stays behind when you fill another canister.
+  // Half the boards open the other way round and half start split, or every board is the same round.
   junior: {
     legs: 1,
     canisters: 3,

@@ -1602,32 +1602,32 @@
       "legs": "Potem następna ilość, odmierzana z tego, co zostało w naczyniach.",
       "default": {
         "moves": "Podnieś dzban, a potem wybierz inny, żeby do niego przelać. Przelewanie się kończy, kiedy pierwszy jest pusty albo drugi pełny.",
-        "contents": "To cała woda, jaka jest. Jeden dzban na początku jest pełny i niczego nie można wylać ani dolać.",
+        "contents": "To cała woda, jaka jest. Niczego nie można wylać ani dolać.",
         "levels": "Na każdym dzbanie jest napisane, ile w nim jest i ile się mieści, gdy jest pełny."
       },
       "grain": {
         "moves": "Podnieś miarkę, a potem wybierz inną, żeby wsypać do niej zboże. Sypanie się kończy, kiedy pierwsza jest pusta albo druga pełna po brzegi.",
-        "contents": "To całe zboże, jakie jest. Jedna miarka na początku jest pełna i niczego nie można wymieść ani przynieść ze spichlerza.",
+        "contents": "To całe zboże, jakie jest. Niczego nie można wymieść ani przynieść ze spichlerza.",
         "levels": "Na każdej miarce jest napisane, ile w niej jest i ile się mieści po brzegi."
       },
       "oil": {
         "moves": "Podnieś dzban, a potem wybierz inny, żeby do niego przelać. Przelewanie się kończy, kiedy pierwszy jest pusty albo drugi pełny.",
-        "contents": "To cała oliwa, jaka jest. Jeden dzban na początku jest pełny i niczego nie można wylać ani dolać.",
+        "contents": "To cała oliwa, jaka jest. Niczego nie można wylać ani dolać.",
         "levels": "Na każdym dzbanie jest napisane, ile w nim jest i ile się mieści, gdy jest pełny."
       },
       "wine": {
         "moves": "Podnieś amforę, a potem wybierz inną, żeby do niej przelać. Przelewanie się kończy, kiedy pierwsza jest pusta albo druga pełna.",
-        "contents": "To całe wino, jakie jest. Jedna amfora na początku jest pełna i niczego nie można rozlać ani przynieść z piwnicy.",
+        "contents": "To całe wino, jakie jest. Niczego nie można rozlać ani przynieść z piwnicy.",
         "levels": "Na każdej amforze jest napisane, ile w niej jest i ile się mieści, gdy jest pełna."
       },
       "natron": {
         "moves": "Podnieś urnę, a potem wybierz inną, żeby wsypać do niej natron. Sypanie się kończy, kiedy pierwsza jest pusta albo druga pełna aż po pokrywkę.",
-        "contents": "To cały natron, jaki jest. Jedna urna na początku jest pełna i niczego nie można wymieść ani dosypać.",
+        "contents": "To cały natron, jaki jest. Niczego nie można wymieść ani dosypać.",
         "levels": "Na każdej urnie jest napisane, ile w niej jest i ile się mieści aż po pokrywkę."
       },
       "ink": {
         "moves": "Podnieś kałamarz, a potem wybierz inny, żeby do niego przelać. Przelewanie się kończy, kiedy pierwszy jest pusty albo drugi pełny.",
-        "contents": "To cały atrament, jaki jest. Jeden kałamarz na początku jest pełny i niczego nie można wylać ani utrzeć nowego.",
+        "contents": "To cały atrament, jaki jest. Niczego nie można wylać ani utrzeć nowego.",
         "levels": "Na każdym kałamarzu jest napisane, ile w nim jest i ile się mieści, gdy jest pełny."
       }
     },

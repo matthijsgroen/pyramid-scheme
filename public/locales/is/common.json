@@ -1362,32 +1362,32 @@
       "legs": "Svo kemur næsta magn, mælt út frá því sem er eftir í ílátunum.",
       "default": {
         "moves": "Taktu upp brúsa og veldu svo annan til að hella í hann. Það hættir að renna þegar sá fyrri tæmist eða sá seinni fyllist.",
-        "contents": "Þetta er allt vatnið sem til er. Einn brúsi byrjar fullur, og það má hvorki hella neinu niður né sækja meira.",
+        "contents": "Þetta er allt vatnið sem til er. Það má hvorki hella neinu niður né sækja meira.",
         "levels": "Á hverjum brúsa stendur hve mikið er í honum og hve mikið hann tekur fullur."
       },
       "grain": {
         "moves": "Lyftu máli og veldu svo annað til að hella korninu í það. Það hættir þegar það fyrra tæmist eða það seinna er orðið fullt upp á brún.",
-        "contents": "Þetta er allt kornið sem til er. Eitt mál byrjar fullt, og það má hvorki sópa neinu burt né sækja meira í kornhlöðuna.",
+        "contents": "Þetta er allt kornið sem til er. Það má hvorki sópa neinu burt né sækja meira í kornhlöðuna.",
         "levels": "Á hverju máli stendur hve mikið er í því og hve mikið það tekur fullt upp á brún."
       },
       "oil": {
         "moves": "Lyftu krukku og veldu svo aðra til að hella í hana. Það hættir að renna þegar sú fyrri tæmist eða sú seinni fyllist.",
-        "contents": "Þetta er öll olían sem til er. Ein krukka byrjar full, og það má hvorki hella neinu niður né sækja meira.",
+        "contents": "Þetta er öll olían sem til er. Það má hvorki hella neinu niður né sækja meira.",
         "levels": "Á hverri krukku stendur hve mikið er í henni og hve mikið hún tekur full."
       },
       "wine": {
         "moves": "Lyftu leirkönnu og veldu svo aðra til að hella í hana. Það hættir að renna þegar sú fyrri tæmist eða sú seinni fyllist.",
-        "contents": "Þetta er allt vínið sem til er. Ein leirkanna byrjar full, og það má hvorki sulla neinu niður né sækja meira í kjallarann.",
+        "contents": "Þetta er allt vínið sem til er. Það má hvorki sulla neinu niður né sækja meira í kjallarann.",
         "levels": "Á hverri leirkönnu stendur hve mikið er í henni og hve mikið hún tekur full."
       },
       "natron": {
         "moves": "Lyftu krukku og veldu svo aðra til að hella natróninu í hana. Það hættir þegar sú fyrri tæmist eða sú seinni er orðin full upp að loki.",
-        "contents": "Þetta er allt natrónið sem til er. Ein krukka byrjar full, og það má hvorki sópa neinu burt né sækja meira.",
+        "contents": "Þetta er allt natrónið sem til er. Það má hvorki sópa neinu burt né sækja meira.",
         "levels": "Á hverri krukku stendur hve mikið er í henni og hve mikið hún tekur full upp að loki."
       },
       "ink": {
         "moves": "Lyftu krús og veldu svo aðra til að hella í hana. Það hættir að renna þegar sú fyrri tæmist eða sú seinni fyllist.",
-        "contents": "Þetta er allt blekið sem til er. Ein krús byrjar full, og það má hvorki hella neinu niður né mala nýtt.",
+        "contents": "Þetta er allt blekið sem til er. Það má hvorki hella neinu niður né mala nýtt.",
         "levels": "Á hverri krús stendur hve mikið er í henni og hve mikið hún tekur full."
       }
     },

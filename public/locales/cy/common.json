@@ -1842,32 +1842,32 @@
       "legs": "Yna'r swm nesaf, wedi'i fesur o beth bynnag sydd ar ôl yn y llestri.",
       "default": {
         "moves": "Coda gan, yna dewisa un arall i dywallt iddo. Mae'r tywallt yn stopio pan mae'r cyntaf yn wag neu'r ail yn llawn.",
-        "contents": "Dyma'r holl ddŵr sydd — mae un can yn dechrau'n llawn, a does dim modd taflu dim i ffwrdd na nôl mwy.",
+        "contents": "Dyma'r holl ddŵr sydd — does dim modd taflu dim i ffwrdd na nôl mwy.",
         "levels": "Mae pob can yn dweud faint sydd ynddo, a faint mae'n ei ddal pan mae'n llawn."
       },
       "grain": {
         "moves": "Coda fesur, yna dewisa un arall i dywallt y grawn iddo. Mae'n stopio pan mae'r cyntaf yn wag neu'r ail yn llawn at yr ymyl.",
-        "contents": "Dyma'r holl rawn sydd — mae un mesur yn dechrau'n llawn, a does dim modd ysgubo dim i ffwrdd na nôl mwy o'r ysgubor.",
+        "contents": "Dyma'r holl rawn sydd — does dim modd ysgubo dim i ffwrdd na nôl mwy o'r ysgubor.",
         "levels": "Mae pob mesur yn dweud faint sydd ynddo, a faint mae'n ei ddal pan mae'n llawn at yr ymyl."
       },
       "oil": {
         "moves": "Coda jar, yna dewisa un arall i dywallt iddi. Mae'r tywallt yn stopio pan mae'r gyntaf yn wag neu'r ail yn llawn.",
-        "contents": "Dyma'r holl olew sydd — mae un jar yn dechrau'n llawn, a does dim modd tywallt dim i ffwrdd na nôl mwy.",
+        "contents": "Dyma'r holl olew sydd — does dim modd tywallt dim i ffwrdd na nôl mwy.",
         "levels": "Mae pob jar yn dweud faint sydd ynddi, a faint mae'n ei ddal pan mae'n llawn."
       },
       "wine": {
         "moves": "Coda amffora, yna dewisa un arall i dywallt iddi. Mae'r tywallt yn stopio pan mae'r gyntaf yn wag neu'r ail yn llawn.",
-        "contents": "Dyma'r holl win sydd — mae un amffora'n dechrau'n llawn, a does dim modd colli dim na nôl mwy o'r seler.",
+        "contents": "Dyma'r holl win sydd — does dim modd colli dim na nôl mwy o'r seler.",
         "levels": "Mae pob amffora'n dweud faint sydd ynddi, a faint mae'n ei ddal pan mae'n llawn."
       },
       "natron": {
         "moves": "Coda jar, yna dewisa un arall i dywallt y natron iddi. Mae'n stopio pan mae'r gyntaf yn wag neu'r ail yn llawn at y caead.",
-        "contents": "Dyma'r holl natron sydd — mae un jar yn dechrau'n llawn, a does dim modd ysgubo dim i ffwrdd na nôl mwy.",
+        "contents": "Dyma'r holl natron sydd — does dim modd ysgubo dim i ffwrdd na nôl mwy.",
         "levels": "Mae pob jar yn dweud faint sydd ynddi, a faint mae'n ei ddal pan mae'n llawn at y caead."
       },
       "ink": {
         "moves": "Coda bot, yna dewisa un arall i dywallt iddo. Mae'r tywallt yn stopio pan mae'r cyntaf yn wag neu'r ail yn llawn.",
-        "contents": "Dyma'r holl inc sydd — mae un pot yn dechrau'n llawn, a does dim modd tywallt dim allan na gwneud inc newydd.",
+        "contents": "Dyma'r holl inc sydd — does dim modd tywallt dim allan na gwneud inc newydd.",
         "levels": "Mae pob pot yn dweud faint sydd ynddo, a faint mae'n ei ddal pan mae'n llawn."
       }
     },

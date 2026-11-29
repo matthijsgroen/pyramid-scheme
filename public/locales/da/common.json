@@ -1362,32 +1362,32 @@
       "legs": "Så den næste mængde, målt ud fra det, der er tilbage i krukkerne.",
       "default": {
         "moves": "Tag en krukke op, og vælg så en anden for at hælde over i den. Du stopper med at hælde, når den første er tom, eller den anden er fuld.",
-        "contents": "Det her er alt det vand, der er — én krukke starter fuld, og du kan hverken hælde noget ud eller hente mere.",
+        "contents": "Det her er alt det vand, der er — du kan hverken hælde noget ud eller hente mere.",
         "levels": "På hver krukke står, hvor meget der er i den, og hvor meget der kan være i den, når den er fuld."
       },
       "grain": {
         "moves": "Løft et mål, og vælg så et andet for at hælde kornet i. Du stopper med at hælde, når det første er tomt, eller det andet er fyldt til kanten.",
-        "contents": "Det her er alt det korn, der er — ét mål starter fuldt, og du kan hverken feje noget væk eller hente mere fra kornkammeret.",
+        "contents": "Det her er alt det korn, der er — du kan hverken feje noget væk eller hente mere fra kornkammeret.",
         "levels": "På hvert mål står, hvor meget der er i det, og hvor meget der kan være i det, når det er fyldt til kanten."
       },
       "oil": {
         "moves": "Løft en krukke, og vælg så en anden for at hælde over i den. Du stopper med at hælde, når den første er tom, eller den anden er fuld.",
-        "contents": "Det her er al den olie, der er — én krukke starter fuld, og du kan hverken hælde noget ud eller hente mere.",
+        "contents": "Det her er al den olie, der er — du kan hverken hælde noget ud eller hente mere.",
         "levels": "På hver krukke står, hvor meget der er i den, og hvor meget der kan være i den, når den er fuld."
       },
       "wine": {
         "moves": "Løft en amfora, og vælg så en anden for at hælde over i den. Du stopper med at hælde, når den første er tom, eller den anden er fuld.",
-        "contents": "Det her er al den vin, der er — én amfora starter fuld, og du kan hverken spilde noget eller hente mere fra kælderen.",
+        "contents": "Det her er al den vin, der er — du kan hverken spilde noget eller hente mere fra kælderen.",
         "levels": "På hver amfora står, hvor meget der er i den, og hvor meget der kan være i den, når den er fuld."
       },
       "natron": {
         "moves": "Løft en krukke, og vælg så en anden for at hælde natronet i. Du stopper med at hælde, når den første er tom, eller den anden er fyldt op til låget.",
-        "contents": "Det her er alt det natron, der er — én krukke starter fuld, og du kan hverken feje noget væk eller hente mere.",
+        "contents": "Det her er alt det natron, der er — du kan hverken feje noget væk eller hente mere.",
         "levels": "På hver krukke står, hvor meget der er i den, og hvor meget der kan være i den, når den er fyldt op til låget."
       },
       "ink": {
         "moves": "Løft en krukke, og vælg så en anden for at hælde over i den. Du stopper med at hælde, når den første er tom, eller den anden er fuld.",
-        "contents": "Det her er alt det blæk, der er — én krukke starter fuld, og du kan hverken hælde noget ud eller lave nyt.",
+        "contents": "Det her er alt det blæk, der er — du kan hverken hælde noget ud eller lave nyt.",
         "levels": "På hver krukke står, hvor meget der er i den, og hvor meget der kan være i den, når den er fuld."
       }
     },

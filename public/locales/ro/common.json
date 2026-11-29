@@ -1482,32 +1482,32 @@
       "legs": "Apoi urmează cantitatea următoare, măsurată din ce a rămas în vase.",
       "default": {
         "moves": "Ridică un vas, apoi alege altul ca să torni în el. Torni până se golește primul sau se umple al doilea.",
-        "contents": "Asta e toată apa — un vas e plin la început, și nu poți arunca sau aduce apă.",
+        "contents": "Asta e toată apa — nu poți arunca sau aduce apă.",
         "levels": "Fiecare vas arată cât are în el și cât încape în el când e plin."
       },
       "grain": {
         "moves": "Ridică o măsură, apoi alege alta ca să torni grânele în ea. Torni până se golește prima sau a doua e plină până la buză.",
-        "contents": "Astea sunt toate grânele — o măsură e plină la început, și nu poți mătura sau aduce grâne din hambar.",
+        "contents": "Astea sunt toate grânele — nu poți mătura sau aduce grâne din hambar.",
         "levels": "Fiecare măsură arată cât are în ea și cât încape în ea când e plină până la buză."
       },
       "oil": {
         "moves": "Ridică un ulcior, apoi alege altul ca să torni în el. Torni până se golește primul sau se umple al doilea.",
-        "contents": "Ăsta e tot uleiul — un ulcior e plin la început, și nu poți vărsa sau aduce ulei.",
+        "contents": "Ăsta e tot uleiul — nu poți vărsa sau aduce ulei.",
         "levels": "Fiecare ulcior arată cât are în el și cât încape în el când e plin."
       },
       "wine": {
         "moves": "Ridică o amforă, apoi alege alta ca să torni în ea. Torni până se golește prima sau se umple a doua.",
-        "contents": "Ăsta e tot vinul — o amforă e plină la început, și nu poți vărsa sau aduce vin din pivniță.",
+        "contents": "Ăsta e tot vinul — nu poți vărsa sau aduce vin din pivniță.",
         "levels": "Fiecare amforă arată cât are în ea și cât încape în ea când e plină."
       },
       "natron": {
         "moves": "Ridică un vas, apoi alege altul ca să torni natronul în el. Torni până se golește primul sau al doilea e plin până la capac.",
-        "contents": "Ăsta e tot natronul — un vas e plin la început, și nu poți mătura sau aduce natron.",
+        "contents": "Ăsta e tot natronul — nu poți mătura sau aduce natron.",
         "levels": "Fiecare vas arată cât are în el și cât încape în el când e plin până la capac."
       },
       "ink": {
         "moves": "Ridică o călimară, apoi alege alta ca să torni în ea. Torni până se golește prima sau se umple a doua.",
-        "contents": "Asta e toată cerneala — o călimară e plină la început, și nu poți vărsa sau face cerneală nouă.",
+        "contents": "Asta e toată cerneala — nu poți vărsa sau face cerneală nouă.",
         "levels": "Fiecare călimară arată cât are în ea și cât încape în ea când e plină."
       }
     },

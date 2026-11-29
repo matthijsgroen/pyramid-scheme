@@ -1482,32 +1482,32 @@
       "legs": "Depois vem a quantidade seguinte, medida a partir do que ficou nas vasilhas.",
       "default": {
         "moves": "Pega numa vasilha e depois escolhe outra para despejares lá para dentro. Paras de despejar quando a primeira fica vazia ou a segunda fica cheia.",
-        "contents": "Esta é toda a água que há: uma vasilha começa cheia, e não se pode deitar fora nem ir buscar mais.",
+        "contents": "Esta é toda a água que há: não se pode deitar fora nem ir buscar mais.",
         "levels": "Cada vasilha diz quanto tem lá dentro, e quanto leva quando está cheia."
       },
       "grain": {
         "moves": "Levanta uma medida e depois escolhe outra para despejares o cereal lá para dentro. Paras quando a primeira fica vazia ou a segunda fica cheia até à borda.",
-        "contents": "Este é todo o cereal que há: uma medida começa cheia, e não se pode varrer nem ir buscar mais ao celeiro.",
+        "contents": "Este é todo o cereal que há: não se pode varrer nem ir buscar mais ao celeiro.",
         "levels": "Cada medida diz quanto tem lá dentro, e quanto leva quando está cheia até à borda."
       },
       "oil": {
         "moves": "Levanta um jarro e depois escolhe outro para despejares lá para dentro. Paras de despejar quando o primeiro fica vazio ou o segundo fica cheio.",
-        "contents": "Este é todo o azeite que há: um jarro começa cheio, e não se pode deitar fora nem ir buscar mais.",
+        "contents": "Este é todo o azeite que há: não se pode deitar fora nem ir buscar mais.",
         "levels": "Cada jarro diz quanto tem lá dentro, e quanto leva quando está cheio."
       },
       "wine": {
         "moves": "Levanta uma ânfora e depois escolhe outra para despejares lá para dentro. Paras de despejar quando a primeira fica vazia ou a segunda fica cheia.",
-        "contents": "Este é todo o vinho que há: uma ânfora começa cheia, e não se pode entornar nem ir buscar mais à adega.",
+        "contents": "Este é todo o vinho que há: não se pode entornar nem ir buscar mais à adega.",
         "levels": "Cada ânfora diz quanto tem lá dentro, e quanto leva quando está cheia."
       },
       "natron": {
         "moves": "Levanta um vaso e depois escolhe outro para despejares o natrão lá para dentro. Paras quando o primeiro fica vazio ou o segundo fica cheio até à tampa.",
-        "contents": "Este é todo o natrão que há: um vaso começa cheio, e não se pode varrer nem ir buscar mais.",
+        "contents": "Este é todo o natrão que há: não se pode varrer nem ir buscar mais.",
         "levels": "Cada vaso diz quanto tem lá dentro, e quanto leva quando está cheio até à tampa."
       },
       "ink": {
         "moves": "Levanta um tinteiro e depois escolhe outro para despejares lá para dentro. Paras de despejar quando o primeiro fica vazio ou o segundo fica cheio.",
-        "contents": "Esta é toda a tinta que há: um tinteiro começa cheio, e não se pode deitar fora nem fazer tinta nova.",
+        "contents": "Esta é toda a tinta que há: não se pode deitar fora nem fazer tinta nova.",
         "levels": "Cada tinteiro diz quanto tem lá dentro, e quanto leva quando está cheio."
       }
     },

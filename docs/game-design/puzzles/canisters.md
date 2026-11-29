@@ -1,12 +1,12 @@
 # Canisters — measuring a volume by pouring
 
-Three or four canisters of known size stand on a bench, one of them full. Measure out an exact volume by
+Three or four canisters of known size stand on a bench, holding one canister's worth of water. Measure out an exact volume by
 pouring between them, and nothing else — the water in front of the player is all the water there is. The
 classical decanting problem (Tartaglia, Poisson), cut to the shape this catalogue asks of a family.
 
 ## 1. Rules
 
-- Three or four canisters, each with its capacity written on it. One starts full; the rest are empty.
+- Three or four canisters, each with its capacity written on it. One starts full and the rest empty, or (junior) the water starts split over two.
 - **One move: pour** one canister into another, until the source is empty or the destination is full.
   There is nowhere to fill from and nowhere to throw water away, so every amount has to come from
   somewhere and nothing can be discarded to start over. That conservation is the puzzle.
@@ -45,8 +45,8 @@ tap on a fourteen-pour line. **And the budget is enforced** — pours stop when 
 
 ## 3. Generation — draw a set, then a volume it can reach
 
-Draw-and-measure, not carve-and-hide. A board is a set of capacities with the largest full, a run of
-targets, and a budget.
+Draw-and-measure, not carve-and-hide. A board is a set of capacities with the largest one's worth of water in
+it, a run of targets, and a budget.
 
 **A set has to be worth pouring between.** The others must hold the biggest one between them, or the water
 has nowhere to go and the board is over in a pour. That single condition is what makes a set playable, and
@@ -190,6 +190,12 @@ volume measured from the first's leftovers doubles the board and asks the same q
 playtesting says the first one is already the hard part. A player who can measure one can measure two, and
 is only being kept at it longer.
 
+**Junior varies the opening, because with three canisters the shortest line is the round the water makes.**
+With the big one full nearly every junior board went big into middle, middle into small. So per board, from
+its seed: half open the other way round (`eitherWay`), and half start with the water split over the big one
+and one other (`splitStart`), so there is no fixed round to start from. The budget is still the shortest
+line from that start.
+
 The unreachable-target rung (§4.1) is designed and **not built**: refusing a board is a screen affordance
 no other family has.
 
@@ -208,7 +214,7 @@ to 5.6; a fifth makes the shortest line stop being unique, and a line that is no
   nothing says why, and the player is two taps from where they were.
 - The budget is shown as remaining moves. **Undo takes back a pour** and gives the move back — the
   arithmetic is the puzzle, and making the player re-tap a line they already reasoned out is not.
-- Reset puts the water back in the canister it started in.
+- Reset puts the water back where it started.
 
 ## 7. Drawing
 

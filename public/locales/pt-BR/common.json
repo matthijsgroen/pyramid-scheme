@@ -1482,32 +1482,32 @@
       "legs": "Depois vem a próxima quantidade, medida a partir do que sobrou nas vasilhas.",
       "default": {
         "moves": "Pegue uma vasilha e depois escolha outra para despejar nela. Para de despejar quando a primeira esvazia ou a segunda enche.",
-        "contents": "Esta é toda a água que existe: uma vasilha começa cheia, e não dá para jogar fora nem buscar mais.",
+        "contents": "Esta é toda a água que existe: não dá para jogar fora nem buscar mais.",
         "levels": "Cada vasilha mostra quanto tem dentro e quanto cabe quando está cheia."
       },
       "grain": {
         "moves": "Levante uma medida e depois escolha outra para virar os grãos nela. Para de virar quando a primeira esvazia ou a segunda fica cheia até a borda.",
-        "contents": "Estes são todos os grãos que existem: uma medida começa cheia, e não dá para varrer nem buscar mais no celeiro.",
+        "contents": "Estes são todos os grãos que existem: não dá para varrer nem buscar mais no celeiro.",
         "levels": "Cada medida mostra quanto tem dentro e quanto cabe quando está cheia até a borda."
       },
       "oil": {
         "moves": "Levante um jarro e depois escolha outro para despejar nele. Para de despejar quando o primeiro esvazia ou o segundo enche.",
-        "contents": "Este é todo o óleo que existe: um jarro começa cheio, e não dá para jogar fora nem buscar mais.",
+        "contents": "Este é todo o óleo que existe: não dá para jogar fora nem buscar mais.",
         "levels": "Cada jarro mostra quanto tem dentro e quanto cabe quando está cheio."
       },
       "wine": {
         "moves": "Levante uma ânfora e depois escolha outra para passar o vinho para ela. Para quando a primeira esvazia ou a segunda enche.",
-        "contents": "Este é todo o vinho que existe: uma ânfora começa cheia, e não dá para derramar nem buscar mais no porão.",
+        "contents": "Este é todo o vinho que existe: não dá para derramar nem buscar mais no porão.",
         "levels": "Cada ânfora mostra quanto tem dentro e quanto cabe quando está cheia."
       },
       "natron": {
         "moves": "Levante um vaso e depois escolha outro para virar o natrão nele. Para de virar quando o primeiro esvazia ou o segundo fica cheio até a tampa.",
-        "contents": "Este é todo o natrão que existe: um vaso começa cheio, e não dá para varrer nem buscar mais.",
+        "contents": "Este é todo o natrão que existe: não dá para varrer nem buscar mais.",
         "levels": "Cada vaso mostra quanto tem dentro e quanto cabe quando está cheio até a tampa."
       },
       "ink": {
         "moves": "Levante um pote e depois escolha outro para despejar nele. Para de despejar quando o primeiro esvazia ou o segundo enche.",
-        "contents": "Esta é toda a tinta que existe: um pote começa cheio, e não dá para jogar fora nem fazer mais.",
+        "contents": "Esta é toda a tinta que existe: não dá para jogar fora nem fazer mais.",
         "levels": "Cada pote mostra quanto tem dentro e quanto cabe quando está cheio."
       }
     },

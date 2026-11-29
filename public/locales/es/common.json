@@ -1482,32 +1482,32 @@
       "legs": "Luego la siguiente cantidad, medida con lo que les quedó a los recipientes.",
       "default": {
         "moves": "Levanta un recipiente, y luego elige otro para echarle. Se deja de echar cuando el primero se vacía o el segundo se llena.",
-        "contents": "Esta es toda el agua que hay: un recipiente empieza lleno, y no se puede tirar ni traer más.",
+        "contents": "Esta es toda el agua que hay: no se puede tirar ni traer más.",
         "levels": "Cada recipiente dice cuánto tiene, y cuánto le cabe cuando está lleno."
       },
       "grain": {
         "moves": "Levanta una medida, y luego elige otra para echarle el trigo. Se deja de echar cuando la primera se vacía o la segunda llega al borde.",
-        "contents": "Este es todo el trigo que hay: una medida empieza llena, y no se puede barrer ni traer más del granero.",
+        "contents": "Este es todo el trigo que hay: no se puede barrer ni traer más del granero.",
         "levels": "Cada medida dice cuánto tiene, y cuánto le cabe cuando llega al borde."
       },
       "oil": {
         "moves": "Levanta un cántaro, y luego elige otro para echarle. Se deja de echar cuando el primero se vacía o el segundo se llena.",
-        "contents": "Este es todo el aceite que hay: un cántaro empieza lleno, y no se puede tirar ni sacar más.",
+        "contents": "Este es todo el aceite que hay: no se puede tirar ni sacar más.",
         "levels": "Cada cántaro dice cuánto tiene, y cuánto le cabe cuando está lleno."
       },
       "wine": {
         "moves": "Levanta un ánfora, y luego elige otra para pasarle el vino. Se deja de pasar cuando la primera se vacía o la segunda se llena.",
-        "contents": "Este es todo el vino que hay: un ánfora empieza llena, y no se puede tirar ni traer más de la bodega.",
+        "contents": "Este es todo el vino que hay: no se puede tirar ni traer más de la bodega.",
         "levels": "Cada ánfora dice cuánto tiene, y cuánto le cabe cuando está llena."
       },
       "natron": {
         "moves": "Levanta un vaso, y luego elige otro para echarle el natrón. Se deja de echar cuando el primero se vacía o el segundo llega a la tapa.",
-        "contents": "Este es todo el natrón que hay: un vaso empieza lleno, y no se puede barrer ni traer más.",
+        "contents": "Este es todo el natrón que hay: no se puede barrer ni traer más.",
         "levels": "Cada vaso dice cuánto tiene, y cuánto le cabe cuando llega a la tapa."
       },
       "ink": {
         "moves": "Levanta un tintero, y luego elige otro para echarle. Se deja de echar cuando el primero se vacía o el segundo se llena.",
-        "contents": "Esta es toda la tinta que hay: un tintero empieza lleno, y no se puede tirar ni hacer más.",
+        "contents": "Esta es toda la tinta que hay: no se puede tirar ni hacer más.",
         "levels": "Cada tintero dice cuánto tiene, y cuánto le cabe cuando está lleno."
       }
     },

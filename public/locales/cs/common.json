@@ -1602,32 +1602,32 @@
       "legs": "Pak přijde další množství a měříš z toho, co v nádobách zůstalo.",
       "default": {
         "moves": "Zvedni nádobu a pak vyber jinou a přelij do ní. Lití se zastaví, když je první prázdná nebo druhá plná.",
-        "contents": "Víc vody není – jedna nádoba je na začátku plná a nic se nedá vylít ani donést.",
+        "contents": "Víc vody není – nic se nedá vylít ani donést.",
         "levels": "Každá nádoba ukazuje, kolik v ní je a kolik se do ní vejde, když je plná."
       },
       "grain": {
         "moves": "Zvedni míru a pak vyber jinou a nasyp do ní obilí. Sypání se zastaví, když je první prázdná nebo druhá plná až po okraj.",
-        "contents": "Víc obilí není – jedna míra je na začátku plná a nic se nedá smést ani donést ze sýpky.",
+        "contents": "Víc obilí není – nic se nedá smést ani donést ze sýpky.",
         "levels": "Každá míra ukazuje, kolik v ní je a kolik se do ní vejde, když je plná až po okraj."
       },
       "oil": {
         "moves": "Zvedni džbán a pak vyber jiný a přelij do něj. Lití se zastaví, když je první prázdný nebo druhý plný.",
-        "contents": "Víc oleje není – jeden džbán je na začátku plný a nic se nedá vylít ani nabrat.",
+        "contents": "Víc oleje není – nic se nedá vylít ani nabrat.",
         "levels": "Každý džbán ukazuje, kolik v něm je a kolik se do něj vejde, když je plný."
       },
       "wine": {
         "moves": "Zvedni amforu a pak vyber jinou a přelij do ní. Lití se zastaví, když je první prázdná nebo druhá plná.",
-        "contents": "Víc vína není – jedna amfora je na začátku plná a nic se nedá rozlít ani donést ze sklepa.",
+        "contents": "Víc vína není – nic se nedá rozlít ani donést ze sklepa.",
         "levels": "Každá amfora ukazuje, kolik v ní je a kolik se do ní vejde, když je plná."
       },
       "natron": {
         "moves": "Zvedni džbán a pak vyber jiný a nasyp do něj natron. Sypání se zastaví, když je první prázdný nebo druhý plný až po víčko.",
-        "contents": "Víc natronu není – jeden džbán je na začátku plný a nic se nedá smést ani donést.",
+        "contents": "Víc natronu není – nic se nedá smést ani donést.",
         "levels": "Každý džbán ukazuje, kolik v něm je a kolik se do něj vejde, když je plný až po víčko."
       },
       "ink": {
         "moves": "Zvedni kalamář a pak vyber jiný a přelij do něj. Lití se zastaví, když je první prázdný nebo druhý plný.",
-        "contents": "Víc inkoustu není – jeden kalamář je na začátku plný a nic se nedá vylít ani nově utřít.",
+        "contents": "Víc inkoustu není – nic se nedá vylít ani nově utřít.",
         "levels": "Každý kalamář ukazuje, kolik v něm je a kolik se do něj vejde, když je plný."
       }
     },

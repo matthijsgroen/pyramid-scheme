@@ -1482,32 +1482,32 @@
       "legs": "Onda sljedeća količina, mjerena od onoga što je ostalo u posudama.",
       "default": {
         "moves": "Podigni posudu, pa izaberi drugu da sipaš u nju. Sipanje stane kad se prva isprazni ili se druga napuni.",
-        "contents": "Ovo je sva voda koja postoji — jedna posuda je na početku puna, i nijedna se ne može prosuti ni dopuniti.",
+        "contents": "Ovo je sva voda koja postoji — ništa se ne može prosuti ni dopuniti.",
         "levels": "Na svakoj posudi piše koliko je u njoj i koliko stane kad je puna."
       },
       "grain": {
         "moves": "Podigni mjericu, pa izaberi drugu da u nju sasipaš žito. Sipanje stane kad se prva isprazni ili je druga puna do vrha.",
-        "contents": "Ovo je sve žito koje postoji — jedna mjerica je na početku puna, i nijedna se ne može pomesti ni dopuniti iz ambara.",
+        "contents": "Ovo je sve žito koje postoji — ništa se ne može pomesti ni dopuniti iz ambara.",
         "levels": "Na svakoj mjerici piše koliko je u njoj i koliko stane kad je puna do vrha."
       },
       "oil": {
         "moves": "Podigni ćup, pa izaberi drugi da sipaš u njega. Sipanje stane kad se prvi isprazni ili se drugi napuni.",
-        "contents": "Ovo je sve ulje koje postoji — jedan ćup je na početku pun, i nijedan se ne može prosuti ni dopuniti.",
+        "contents": "Ovo je sve ulje koje postoji — ništa se ne može prosuti ni dopuniti.",
         "levels": "Na svakom ćupu piše koliko je u njemu i koliko stane kad je pun."
       },
       "wine": {
         "moves": "Podigni amforu, pa izaberi drugu da preliješ u nju. Prelijevanje stane kad se prva isprazni ili se druga napuni.",
-        "contents": "Ovo je sve vino koje postoji — jedna amfora je na početku puna, i nijedna se ne može prosuti ni dopuniti iz podruma.",
+        "contents": "Ovo je sve vino koje postoji — ništa se ne može prosuti ni dopuniti iz podruma.",
         "levels": "Na svakoj amfori piše koliko je u njoj i koliko stane kad je puna."
       },
       "natron": {
         "moves": "Podigni posudu, pa izaberi drugu da u nju sasipaš natron. Sipanje stane kad se prva isprazni ili je druga puna do poklopca.",
-        "contents": "Ovo je sav natron koji postoji — jedna posuda je na početku puna, i nijedna se ne može pomesti ni dopuniti.",
+        "contents": "Ovo je sav natron koji postoji — ništa se ne može pomesti ni dopuniti.",
         "levels": "Na svakoj posudi piše koliko je u njoj i koliko stane kad je puna do poklopca."
       },
       "ink": {
         "moves": "Podigni posudicu, pa izaberi drugu da sipaš u nju. Sipanje stane kad se prva isprazni ili se druga napuni.",
-        "contents": "Ovo je sve mastilo koje postoji — jedna posudica je na početku puna, i nijedna se ne može izliti ni napraviti nova.",
+        "contents": "Ovo je sve mastilo koje postoji — ništa se ne može izliti ni napraviti novo.",
         "levels": "Na svakoj posudici piše koliko je u njoj i koliko stane kad je puna."
       }
     },

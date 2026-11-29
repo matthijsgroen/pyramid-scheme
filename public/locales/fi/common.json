@@ -1362,32 +1362,32 @@
       "legs": "Sitten seuraava määrä, mitattuna siitä, mitä astioihin jäi.",
       "default": {
         "moves": "Nosta astia ja valitse sitten toinen kaataaksesi siihen. Kaataminen loppuu, kun ensimmäinen tyhjenee tai toinen on täynnä.",
-        "contents": "Tässä on kaikki vesi, mitä on. Yksi astia on aluksi täynnä, eikä vettä voi heittää pois tai hakea lisää.",
+        "contents": "Tässä on kaikki vesi, mitä on. Vettä ei voi heittää pois tai hakea lisää.",
         "levels": "Jokaisessa astiassa lukee, paljonko siinä on ja paljonko siihen mahtuu täytenä."
       },
       "grain": {
         "moves": "Nosta mitta ja valitse sitten toinen kaataaksesi viljan siihen. Kaataminen loppuu, kun ensimmäinen on tyhjä tai toinen on täynnä reunaan asti.",
-        "contents": "Tässä on kaikki vilja, mitä on. Yksi mitta on aluksi täynnä, eikä viljaa voi lakaista pois tai hakea lisää aitasta.",
+        "contents": "Tässä on kaikki vilja, mitä on. Viljaa ei voi lakaista pois tai hakea lisää aitasta.",
         "levels": "Jokaisessa mitassa lukee, paljonko siinä on ja paljonko siihen mahtuu reunaan asti."
       },
       "oil": {
         "moves": "Nosta ruukku ja valitse sitten toinen kaataaksesi siihen. Kaataminen loppuu, kun ensimmäinen tyhjenee tai toinen on täynnä.",
-        "contents": "Tässä on kaikki öljy, mitä on. Yksi ruukku on aluksi täynnä, eikä öljyä voi kaataa pois tai hakea lisää.",
+        "contents": "Tässä on kaikki öljy, mitä on. Öljyä ei voi kaataa pois tai hakea lisää.",
         "levels": "Jokaisessa ruukussa lukee, paljonko siinä on ja paljonko siihen mahtuu täytenä."
       },
       "wine": {
         "moves": "Nosta amfora ja valitse sitten toinen kaataaksesi siihen. Kaataminen loppuu, kun ensimmäinen tyhjenee tai toinen on täynnä.",
-        "contents": "Tässä on kaikki viini, mitä on. Yksi amfora on aluksi täynnä, eikä viiniä voi läikyttää tai hakea lisää kellarista.",
+        "contents": "Tässä on kaikki viini, mitä on. Viiniä ei voi läikyttää tai hakea lisää kellarista.",
         "levels": "Jokaisessa amforassa lukee, paljonko siinä on ja paljonko siihen mahtuu täytenä."
       },
       "natron": {
         "moves": "Nosta ruukku ja valitse sitten toinen kaataaksesi natronin siihen. Kaataminen loppuu, kun ensimmäinen on tyhjä tai toinen on täynnä kanteen asti.",
-        "contents": "Tässä on kaikki natron, mitä on. Yksi ruukku on aluksi täynnä, eikä natronia voi lakaista pois tai hakea lisää.",
+        "contents": "Tässä on kaikki natron, mitä on. Natronia ei voi lakaista pois tai hakea lisää.",
         "levels": "Jokaisessa ruukussa lukee, paljonko siinä on ja paljonko siihen mahtuu kanteen asti."
       },
       "ink": {
         "moves": "Nosta purkki ja valitse sitten toinen kaataaksesi siihen. Kaataminen loppuu, kun ensimmäinen tyhjenee tai toinen on täynnä.",
-        "contents": "Tässä on kaikki muste, mitä on. Yksi purkki on aluksi täynnä, eikä mustetta voi kaataa pois tai tehdä lisää.",
+        "contents": "Tässä on kaikki muste, mitä on. Mustetta ei voi kaataa pois tai tehdä lisää.",
         "levels": "Jokaisessa purkissa lukee, paljonko siinä on ja paljonko siihen mahtuu täytenä."
       }
     },

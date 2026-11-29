@@ -1602,32 +1602,32 @@
       "legs": "Potom ďalšie množstvo, odmerané z toho, čo v nádobách ostalo.",
       "default": {
         "moves": "Zdvihni nádobu, potom vyber inú a prelej do nej. Lievanie skončí, keď je prvá prázdna alebo druhá plná.",
-        "contents": "Toto je všetka voda – jedna nádoba je na začiatku plná a žiadnu nemôžeš vyliať ani doniesť novú.",
+        "contents": "Toto je všetka voda – žiadnu nemôžeš vyliať ani doniesť novú.",
         "levels": "Na každej nádobe je napísané, koľko je v nej a koľko sa do nej zmestí, keď je plná."
       },
       "grain": {
         "moves": "Zdvihni mieru, potom vyber inú a nasyp do nej obilie. Sypanie skončí, keď je prvá prázdna alebo druhá plná po okraj.",
-        "contents": "Toto je všetko obilie – jedna miera je na začiatku plná a žiadne nemôžeš zmiesť ani doniesť zo sýpky.",
+        "contents": "Toto je všetko obilie – žiadne nemôžeš zmiesť ani doniesť zo sýpky.",
         "levels": "Na každej miere je napísané, koľko je v nej a koľko sa do nej zmestí po okraj."
       },
       "oil": {
         "moves": "Zdvihni džbán, potom vyber iný a prelej doň. Lievanie skončí, keď je prvý prázdny alebo druhý plný.",
-        "contents": "Toto je všetok olej – jeden džbán je na začiatku plný a žiadny olej nemôžeš vyliať ani načerpať nový.",
+        "contents": "Toto je všetok olej – žiadny olej nemôžeš vyliať ani načerpať nový.",
         "levels": "Na každom džbáne je napísané, koľko je v ňom a koľko sa doň zmestí, keď je plný."
       },
       "wine": {
         "moves": "Zdvihni amforu, potom vyber inú a prelej do nej. Prelievanie skončí, keď je prvá prázdna alebo druhá plná.",
-        "contents": "Toto je všetko víno – jedna amfora je na začiatku plná a žiadne víno nemôžeš rozliať ani doniesť z pivnice.",
+        "contents": "Toto je všetko víno – žiadne víno nemôžeš rozliať ani doniesť z pivnice.",
         "levels": "Na každej amfore je napísané, koľko je v nej a koľko sa do nej zmestí, keď je plná."
       },
       "natron": {
         "moves": "Zdvihni džbán, potom vyber iný a nasyp doň natrón. Sypanie skončí, keď je prvý prázdny alebo druhý plný po viečko.",
-        "contents": "Toto je všetok natrón – jeden džbán je na začiatku plný a žiadny natrón nemôžeš zmiesť ani doniesť nový.",
+        "contents": "Toto je všetok natrón – žiadny natrón nemôžeš zmiesť ani doniesť nový.",
         "levels": "Na každom džbáne je napísané, koľko je v ňom a koľko sa doň zmestí po viečko."
       },
       "ink": {
         "moves": "Zdvihni kalamár, potom vyber iný a prelej doň. Lievanie skončí, keď je prvý prázdny alebo druhý plný.",
-        "contents": "Toto je všetok atrament – jeden kalamár je na začiatku plný a žiadny atrament nemôžeš vyliať ani namiešať nový.",
+        "contents": "Toto je všetok atrament – žiadny atrament nemôžeš vyliať ani namiešať nový.",
         "levels": "Na každom kalamári je napísané, koľko je v ňom a koľko sa doň zmestí, keď je plný."
       }
     },
