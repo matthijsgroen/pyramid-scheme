@@ -633,7 +633,7 @@ shared tail gives 10:15. Three hour-crossings out of four clues, and every step 
 - **Risk:** the family collapses to §4.5 the moment a board has one chain, or two chains that never meet.
   Generation has to refuse those, not merely avoid them. Overlap with §4.34 is the other probe (see there).
 
-### 4.36 Trios (sorting the amulets) — _(proposed; the partition is what makes it deduction)_
+### 4.36 Trios (sorting the amulets) — _(proposed, from expert; the partition is what makes it deduction)_
 
 A tray of amulet cards to be packed away three to a box, and only one way to pack them all. The card
 game Set, turned from a race into a puzzle.
@@ -652,12 +652,12 @@ game Set, turned from a race into a puzzle.
 - **Ladder:** complete (two placed cards name the third — is it on the table?) → **only home** (a card
   belongs to exactly one trio that can still be made) → **stranding** (taking this trio leaves a card with
   no trio, so it is wrong) → case split (two homes, follow one until a card strands). Four rungs.
-- **Knobs:** feature count (3 at starter — colour fixed — so 27 kinds of card; 4 from junior, 81) · cards
+- **Knobs:** feature count (3 at its debut — colour fixed — so 27 kinds of card; 4 after, 81) · cards
   dealt (6, 9, 12) · decoy trios (trios on the table that are NOT in the answer) · required rung.
 - **Scaling:** by decoys, not by board. A board with no decoy trios is read out (every trio found is a
   box); each decoy is a trio that fits and is wrong, and that is where stranding and the case split
-  start. Starter 6 cards with three features and no decoy, junior 9 with one, expert 9 with several,
-  master and wizard 12.
+  start. **It debuts at expert** (T3), at the bottom of its own scale (P4): 6 cards, three features, no
+  decoy at first, then 9 with one. Master 9 cards with four features and several decoys, wizard 12.
 - **Generation:** draw the boxes, deal their cards, then count every partition of the deal; keep the board
   when exactly one exists and the technique solver reaches it under the tier's rung cap. Small enough to
   enumerate outright: C(12,3) is 220 trios to test.
@@ -667,7 +667,7 @@ game Set, turned from a race into a puzzle.
   reason and leaves the pair to the player; stranding explains itself the same way.
 - **Risk:** **colour is a feature, so a colour-blind player loses a quarter of the rule.** The three
   colours must differ in lightness as well as hue (never red against green), and colour is the feature
-  starter leaves out. Second risk is a decoy-free board reading as search again; generation must count
+  its debut leaves out. Second risk is a decoy-free board reading as search again; generation must count
   decoys as part of the tier, not leave them to chance.
 - **Theme:** open. The amulet framing suggests `funerary`; a merchant's crates suggest `trade`.
 
@@ -853,6 +853,7 @@ Legend: **◐** introduce (gentle, at the bottom of the family's _own_ scale) ·
 | Eye of Horus fractions | unit fractions        |     —      |    —     |    ◐     |    ●     | ★ (general) |
 | Sumplete               | add + elimination     |     —      |    —     |  ◐ 5×5   |  ● 7×7   |    ★ 9×9    |
 | Hidato / beehive       | number line + path    |  ◐ 14 hex  | ● 19 hex |   ● 26   | ● 37 hex |  ★ 61 hex   |
+| Trios                  | partition by features |     —      |    —     |  ◐ 6–9   | ● 9 + 4  |    ★ 12     |
 
 Three placement rules make the table behave:
 

@@ -166,10 +166,10 @@ Trap insight upgrades from tomb treasures add `TRAP_TIME_EXTENSION_PER_UPGRADE_S
 - **Skill:** the trio rule of `PUZZLE_FAMILIES.md` §4.36 run once, fast: each feature is all the same or all different.
 - **Operates:** two cards are shown with an empty third place. The player picks the card that completes the trio from 3–4 options. Any two cards name exactly one third card, so there is one answer by construction (T3).
 - **Knobs:** `features` (3 or 4) · `options` (3–4) · `distractorProximity` (a distractor differs from the answer in one feature, or in two).
-- **Scaling:** modest — three features with far distractors at T2–T3, four features with distractors one feature off at T4–T5.
+- **Scaling:** modest — three features with far distractors at T3, four features with distractors one feature off at T4–T5.
 - **Generation:** trivial — draw two distinct cards, compute the third, draw distractors at the chosen distance.
 - **UI:** low cost — shares the card renderer with the puzzle family.
-- **Tiers:** T2–T5.
+- **Tiers:** T3–T5, from expert like the puzzle family.
 - **Status:** proposed; build with or after the puzzle family, which owns the cards.
 
 ---
