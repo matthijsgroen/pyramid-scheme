@@ -1635,6 +1635,7 @@
       "goal": {
         "leftover": "Späť od cieľa: {{amount}} je {{content}} mínus {{space}} – nádoba s {{content}} preliata do nádoby, kde je miesto pre {{space}}.",
         "full": "Späť od cieľa: {{amount}} je veľkosť jednej nádoby a {{a}} plus {{b}} je presne toľko.",
+        "size": "Späť od cieľa: {{amount}} je veľkosť jednej nádoby. Lej do nej, kým nie je plná.",
         "sum": "Späť od cieľa: {{amount}} je {{a}} plus {{b}}."
       },
       "claim": "To je len jedno preliatie. Potom zisti, ktorá nádoba to má.",

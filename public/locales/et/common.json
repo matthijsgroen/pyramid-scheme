@@ -1395,6 +1395,7 @@
       "goal": {
         "leftover": "Mõtle tagasi: {{amount}} on {{content}}, millest on ära võetud {{space}} — anum, milles on {{content}}, valatakse anumasse, kuhu mahub veel {{space}}.",
         "full": "Mõtle tagasi: {{amount}} on ühe anuma suurus, ja {{a}} ja {{b}} kokku on täpselt nii palju.",
+        "size": "Mõtle tagasi: {{amount}} on ühe anuma suurus. Vala sinna, kuni see on täis.",
         "sum": "Mõtle tagasi: {{amount}} on {{a}} ja {{b}} kokku."
       },
       "claim": "Selleni on üks valamine. Siis mõtle välja, millises anumas see on.",

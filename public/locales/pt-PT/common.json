@@ -1515,6 +1515,7 @@
       "goal": {
         "leftover": "Ao contrário: {{amount}} é {{content}} menos {{space}}. Uma vasilha com {{content}} despejada para outra que tem espaço para {{space}}.",
         "full": "Ao contrário: {{amount}} é o tamanho de uma vasilha, e {{a}} mais {{b}} dá exatamente isso.",
+        "size": "Ao contrário: {{amount}} é o tamanho de uma vasilha. Despeja nela até encher.",
         "sum": "Ao contrário: {{amount}} é {{a}} mais {{b}}."
       },
       "claim": "Está a uma despejadela de distância. Depois descobre que vasilha o tem.",

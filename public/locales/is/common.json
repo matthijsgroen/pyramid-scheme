@@ -1395,6 +1395,7 @@
       "goal": {
         "leftover": "Til baka: {{amount}} er {{content}} mínus {{space}}. Ílát með {{content}} er hellt í ílát sem hefur pláss fyrir {{space}}.",
         "full": "Til baka: {{amount}} er stærð íláts, og {{a}} og {{b}} saman eru nákvæmlega það.",
+        "size": "Til baka: {{amount}} er stærð íláts. Helltu í það þar til það er fullt.",
         "sum": "Til baka: {{amount}} er {{a}} og {{b}} saman."
       },
       "claim": "Það er bara ein hella í burtu. Finndu svo út hvaða ílát er með það.",

@@ -1635,6 +1635,7 @@
       "goal": {
         "leftover": "Einame atgal: {{amount}} yra {{content}} atėmus {{space}} — talpykla su {{content}} supilama į tą, kurioje liko {{space}} vietos.",
         "full": "Einame atgal: {{amount}} yra talpyklos dydis, o {{a}} ir {{b}} kartu sudaro lygiai tiek.",
+        "size": "Einame atgal: {{amount}} yra talpyklos dydis. Pilk į ją, kol prisipildys.",
         "sum": "Einame atgal: {{amount}} yra {{a}} ir {{b}} kartu."
       },
       "claim": "Iki to liko vienas pylimas. Tada išsiaiškink, kurioje talpykloje jis yra.",

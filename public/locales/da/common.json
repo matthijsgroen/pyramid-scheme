@@ -1395,6 +1395,7 @@
       "goal": {
         "leftover": "Baglæns: {{amount}} er {{content}} minus {{space}} — en krukke med {{content}} i, hældt over i en krukke med plads til {{space}}.",
         "full": "Baglæns: {{amount}} er en krukkes størrelse, og {{a}} og {{b}} lagt sammen giver præcis det.",
+        "size": "Baglæns: {{amount}} er en krukkes størrelse. Hæld i den, til den er fuld.",
         "sum": "Baglæns: {{amount}} er {{a}} og {{b}} lagt sammen."
       },
       "claim": "Der mangler kun én hældning. Find så ud af, hvilken krukke det er i.",

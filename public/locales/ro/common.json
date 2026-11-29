@@ -1515,6 +1515,7 @@
       "goal": {
         "leftover": "Mergând înapoi: {{amount}} înseamnă {{content}} minus {{space}} — un vas cu {{content}} turnat într-unul care mai are loc de {{space}}.",
         "full": "Mergând înapoi: {{amount}} e mărimea unui vas, iar {{a}} și {{b}} puse împreună fac exact atât.",
+        "size": "Mergând înapoi: {{amount}} e mărimea unui vas. Toarnă în el până se umple.",
         "sum": "Mergând înapoi: {{amount}} înseamnă {{a}} și {{b}} puse împreună."
       },
       "claim": "Mai e o singură turnare. Apoi află care vas o are.",

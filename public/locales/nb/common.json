@@ -1395,6 +1395,7 @@
       "goal": {
         "leftover": "Bakover: {{amount}} er {{content}} minus {{space}} – en beholder med {{content}} helt over i en som har plass til {{space}}.",
         "full": "Bakover: {{amount}} er hvor mye en beholder rommer, og {{a}} og {{b}} lagt sammen er akkurat det.",
+        "size": "Bakover: {{amount}} er hvor mye en beholder rommer. Hell i den til den er full.",
         "sum": "Bakover: {{amount}} er {{a}} og {{b}} lagt sammen."
       },
       "claim": "Det er én helling unna. Finn så ut hvilken beholder som har det.",

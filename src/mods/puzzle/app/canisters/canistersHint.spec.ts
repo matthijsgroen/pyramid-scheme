@@ -91,3 +91,17 @@ describe("what the hint says", () => {
     expect(buildCanistersHint(board, board.start, 0, 4).key).toBe("overBudget")
   })
 })
+
+describe("when the volume asked for is a canister's own size", () => {
+  const split: CanistersPuzzle = { capacities: [9, 6, 4], start: [5, 4, 0], targets: [6], budget: 4 }
+
+  it("reads it as the size when the pour that fills it leaves water behind", () => {
+    const hint = buildCanistersHint(split, split.start, 4, 6)
+    expect(hint).toMatchObject({ key: "line", goal: { key: "size", params: { amount: 6 } } })
+  })
+
+  it("reads it as two amounts that fill it exactly", () => {
+    const hint = buildCanistersHint(split, split.start, 4, 9)
+    expect(hint).toMatchObject({ key: "line", goal: { key: "full", params: { amount: 9, a: 4, b: 5 } } })
+  })
+})

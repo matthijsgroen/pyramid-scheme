@@ -1395,6 +1395,7 @@
       "goal": {
         "leftover": "Pensando cara atrás: {{amount}} é {{content}} menos {{space}}. Un recipiente con {{content}} botado noutro con sitio para {{space}}.",
         "full": "Pensando cara atrás: {{amount}} é o tamaño dun recipiente, e {{a}} máis {{b}} dan xusto iso.",
+        "size": "Pensando cara atrás: {{amount}} é o tamaño dun recipiente. Verte nel ata que estea cheo.",
         "sum": "Pensando cara atrás: {{amount}} é {{a}} máis {{b}}."
       },
       "claim": "Xa só falta botar unha vez. Despois descobre que recipiente o ten.",

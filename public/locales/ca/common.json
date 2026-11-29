@@ -1515,6 +1515,7 @@
       "goal": {
         "leftover": "Anant enrere: {{amount}} és {{content}} menys {{space}}. Un recipient amb {{content}} abocat dins d'un que té lloc per a {{space}}.",
         "full": "Anant enrere: {{amount}} és la mida d'un recipient, i {{a}} més {{b}} fan exactament això.",
+        "size": "Anant enrere: {{amount}} és la mida d'un recipient. Aboca-hi aigua fins que sigui ple.",
         "sum": "Anant enrere: {{amount}} és {{a}} més {{b}}."
       },
       "claim": "Només falta abocar un cop. Després pensa quin recipient ho té.",

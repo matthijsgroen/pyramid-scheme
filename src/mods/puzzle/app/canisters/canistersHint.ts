@@ -1,5 +1,6 @@
 import {
   applyMove,
+  playLine,
   shortestLine,
   type Capacities,
   type CanistersPuzzle,
@@ -16,6 +17,7 @@ export type CanistersReading =
   | { key: "leftover"; params: { amount: number; content: number; space: number } }
   | { key: "full"; params: { amount: number; a: number; b: number } }
   | { key: "sum"; params: { amount: number; a: number; b: number } }
+  | { key: "size"; params: { amount: number } }
 
 export type CanistersHint =
   | { key: "stuck"; params: { target: number } }
@@ -102,6 +104,24 @@ const readingOf = (fact: Fact): CanistersReading => {
     : { key: "leftover", params: { amount: fact.amount, content: fact.content.amount, space } }
 }
 
+/**
+ * The volume asked for is a canister’s own size: the line ends by filling it, and a full canister is a given, not
+ * a fact. The last pour says how — two amounts that make the size exactly, or water poured until it brims.
+ */
+const sizeReading = (
+  capacities: Capacities,
+  volumes: Volumes,
+  target: number,
+  line: readonly { from: number; to: number }[]
+): CanistersReading => {
+  const last = line[line.length - 1]
+  const before = playLine(capacities, volumes, line.slice(0, -1))
+  const [a, b] = [before[last.from], before[last.to]]
+  return a + b === target
+    ? { key: "full", params: { amount: target, a, b } }
+    : { key: "size", params: { amount: target } }
+}
+
 export const buildCanistersHint = (
   puzzle: CanistersPuzzle,
   volumes: Volumes,
@@ -118,11 +138,12 @@ export const buildCanistersHint = (
   const facts = chainTo(puzzle.capacities, volumes, target, line)
   // Working back from the amount asked for is how-to-play's second bullet, and this is that sentence for
   // this board: the last fact in the chain is what the volume is made of.
-  const goal = readingOf(facts[facts.length - 1])
+  const goal =
+    facts.length === 0 ? sizeReading(puzzle.capacities, volumes, target, line) : readingOf(facts[facts.length - 1])
   if (line.length === 1) return { key: "line", goal, claim: true }
   // **Whether the next sum can be poured this instant is not worth saying.** A player who knows which sum
   // they are after can see for themselves what has to be standing where, and the pours that get it there
   // are the easy part — which is why the chain is what a hint gives and the line is not.
-  if (facts.length === 1) return { key: "line", goal }
+  if (facts.length <= 1) return { key: "line", goal }
   return { key: "line", goal, next: readingOf(facts[0]) }
 }
