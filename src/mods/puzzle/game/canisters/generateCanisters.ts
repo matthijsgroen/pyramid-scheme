@@ -32,6 +32,16 @@ export type CanistersOptions = {
   minForks: number
   /** Slack on top of the optimal line, in moves. Starter is forgiving; everything above is exact. */
   slack?: number
+  /**
+   * Half the boards open by pouring the full canister into the SMALLEST. With three canisters the shortest line
+   * is always the round the water makes, one way or the other; without this nearly every board goes the same
+   * way round, and the board is a recipe rather than a choice.
+   */
+  eitherWay?: boolean
+  /**
+   * The water starts in two canisters instead of one full one: no fixed round to start from.
+   */
+  splitStart?: boolean
 }
 
 const MAX_ATTEMPTS = 600
@@ -57,6 +67,14 @@ const setsFor = (canisters: number, maxCapacity: number): Capacities[] => {
   return out
 }
 
+/** The big canister's worth of water, part of it poured into one other canister already: both hold some, neither
+ * is full, so the board starts somewhere the round does not. */
+const splitWater = (capacities: Capacities, random: () => number): Volumes => {
+  const other = 1 + Math.floor(random() * (capacities.length - 1))
+  const inOther = 1 + Math.floor(random() * (capacities[other] - 1))
+  return capacities.map((each, index) => (index === 0 ? each - inOther : index === other ? inOther : 0))
+}
+
 /**
  * Draw-and-measure (canisters.md: draw a set, then a volume it can reach). A board is a set of canisters, the
  * big one full, a run of targets and a budget. Nothing is carved and nothing hidden, so generation can only
@@ -64,7 +82,9 @@ const setsFor = (canisters: number, maxCapacity: number): Capacities[] => {
  */
 export const generateCanisters = (seed: number, options: CanistersOptions): CanistersPuzzle => {
   const random = mulberry32(seed)
-  const { legs, canisters, maxCapacity, minLine, maxLine, minForks, slack = 0 } = options
+  const { legs, canisters, maxCapacity, minLine, maxLine, minForks, slack = 0, eitherWay, splitStart } = options
+  // Which way round this board opens, decided once so a board is not redrawn into the commoner way.
+  const smallestFirst = eitherWay === true && random() < 0.5
   const sets = setsFor(canisters, maxCapacity)
 
   let nearest: CanistersPuzzle | undefined
@@ -72,7 +92,9 @@ export const generateCanisters = (seed: number, options: CanistersOptions): Cani
 
   for (let attempt = 0; attempt < MAX_ATTEMPTS; attempt++) {
     const capacities = sets[Math.floor(random() * sets.length)]
-    const start: Volumes = capacities.map((each, index) => (index === 0 ? each : 0))
+    const start: Volumes = splitStart
+      ? splitWater(capacities, random)
+      : capacities.map((each, index) => (index === 0 ? each : 0))
     const total = totalOf(start)
 
     const targets: number[] = []
@@ -91,6 +113,7 @@ export const generateCanisters = (seed: number, options: CanistersOptions): Cani
       const target = wanted[Math.floor(random() * wanted.length)]
       const line = shortestLine(capacities, at, target)
       if (line === null || line.length === 0 || line.length > maxLine) break
+      if (eitherWay && leg === 0 && (line[0].to === capacities.length - 1) !== smallestFirst) break
       shortestLeg = Math.min(shortestLeg, line.length)
       forks = Math.min(forks, forkCount(capacities, at, line))
       targets.push(target)
