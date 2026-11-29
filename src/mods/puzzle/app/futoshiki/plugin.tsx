@@ -8,7 +8,15 @@ import { FutoshikiPuzzle } from "./FutoshikiPuzzle"
 import { isModEnabled } from "@/mods/registeredMods"
 
 const FutoshikiComponent: FamilyPlugin<FutoshikiGrid>["Component"] = ({ puzzle, ctx, onSolved, onCancel }) => (
-  <FutoshikiPuzzle puzzle={puzzle} difficulty={ctx.difficulty} onSolved={onSolved} onCancel={onCancel} />
+  <FutoshikiPuzzle
+    puzzle={puzzle}
+    difficulty={ctx.difficulty}
+    role={ctx.role}
+    theme={ctx.theme}
+    room={ctx.address}
+    onSolved={onSolved}
+    onCancel={onCancel}
+  />
 )
 
 export const generateFutoshikiFor = (difficulty: Difficulty | undefined, seed: number): FutoshikiGrid =>

@@ -20,6 +20,17 @@ export const EVERY_THEME = [
   "water",
 ]
 
+/**
+ * Which face a bare-number board wears for each theme: a palette (`app/numberFaces.ts`) where one is drawn,
+ * the plain stone everywhere else. Shared by every number family, so one hall dresses them all alike.
+ */
+export const NUMBER_BOARD_FACES: Record<string, string[]> = {
+  ...Object.fromEntries(EVERY_THEME.map(role => [role, ["default"]])),
+  water: ["nile"],
+  light: ["lamplight"],
+  judgement: ["lapis"],
+}
+
 export type FamilyKeyRequirementResolverCtx = {
   journeyId: string
   floorIndex: number

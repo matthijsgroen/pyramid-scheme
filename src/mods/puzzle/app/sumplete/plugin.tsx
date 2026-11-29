@@ -8,7 +8,15 @@ import { SUMPLETE_META } from "@/mods/puzzle/game/sumplete/meta"
 import { isModEnabled } from "@/mods/registeredMods"
 
 const SumpleteComponent: FamilyPlugin<SumpleteGrid>["Component"] = ({ puzzle, ctx, onSolved, onCancel }) => (
-  <SumpletePuzzle puzzle={puzzle} difficulty={ctx.difficulty} onSolved={onSolved} onCancel={onCancel} />
+  <SumpletePuzzle
+    puzzle={puzzle}
+    difficulty={ctx.difficulty}
+    role={ctx.role}
+    theme={ctx.theme}
+    room={ctx.address}
+    onSolved={onSolved}
+    onCancel={onCancel}
+  />
 )
 
 export const generateSumpleteFor = (difficulty: Difficulty | undefined, seed: number): SumpleteGrid =>

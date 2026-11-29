@@ -1,4 +1,5 @@
 import clsx from "clsx"
+import { NUMBER_FACES, type NumberPalette } from "../numberFaces"
 import type { FC } from "react"
 import type { InputHandler, InputSignal } from "@/app/input/actions"
 import { useGridCursor, type GridCell } from "@/app/input/useGridCursor"
@@ -12,6 +13,8 @@ import {
 } from "@/mods/puzzle/game/futoshiki/techniques"
 
 type Props = {
+  /** The place this board stands in (`numberFaces.ts`); plain stone unless a room dresses it. */
+  face?: NumberPalette
   puzzle: FutoshikiPuzzleData
   cells: FutoshikiCell[][]
   conflicts: FutoshikiConflicts
@@ -85,16 +88,20 @@ const SignMark: FC<{ direction: "right" | "down"; relation: "<" | ">"; size: num
 
 // The square is its own sizing context, so the digit and the pencilled notes inside it scale with the
 // square rather than with the screen — a 4-wide board and a 7-wide one then read the same.
-const cellCls = (cell: FutoshikiCell, state: { lit: boolean; selected: boolean; conflicted: boolean }) =>
+const cellCls = (
+  face: NumberPalette,
+  cell: FutoshikiCell,
+  state: { lit: boolean; selected: boolean; conflicted: boolean }
+) =>
   clsx("@container flex aspect-square items-center justify-center rounded border transition-colors", {
-    "border-stone-600 bg-stone-800 text-stone-500": !cell.given && !state.conflicted,
+    [`${face.edge} ${face.cell}`]: !cell.given && !state.conflicted,
     // A pre-filled number is part of the puzzle, not of the answer — it reads as stone, not as ink.
-    "border-stone-500 bg-stone-700 text-amber-200": cell.given && !state.conflicted,
+    [`${face.givenEdge} ${face.given} ${face.givenInk}`]: cell.given && !state.conflicted,
     // A repeat has to be loud. A dark wash behind a white digit was the whole tell before, and on a
     // dark board at arm's length it read as no tell at all.
     "border-red-500 bg-red-900 text-red-200": state.conflicted,
-    "ring-2 ring-sky-300": state.selected,
-    "ring-2 ring-amber-300": state.lit && !state.selected,
+    [`ring-2 ${face.focus}`]: state.selected,
+    [`ring-2 ${face.evidence}`]: state.lit && !state.selected,
     "ring-2 ring-red-500": state.conflicted && !state.selected && !state.lit,
   })
 
@@ -104,7 +111,8 @@ const NoteGrid: FC<{
   row: number
   col: number
   stranded?: ReadonlySet<string>
-}> = ({ notes, size, row, col, stranded }) => (
+  face: NumberPalette
+}> = ({ notes, size, row, col, stranded, face }) => (
   <span
     className="grid size-full place-items-center p-[6%] text-[20cqw] leading-none"
     style={{ gridTemplateColumns: `repeat(${Math.ceil(Math.sqrt(size))}, minmax(0, 1fr))` }}
@@ -118,7 +126,7 @@ const NoteGrid: FC<{
           key={value}
           // Struck rather than deleted: the note is still the player's, and the number that ruled it
           // out may itself be wrong and get corrected.
-          className={stranded?.has(futoshikiNoteKey(row, col, value)) ? "text-red-400/80 line-through" : "text-sky-300"}
+          className={stranded?.has(futoshikiNoteKey(row, col, value)) ? "text-red-400/80 line-through" : face.note}
         >
           {value}
         </span>
@@ -147,7 +155,8 @@ const SignLayer: FC<{
   conflicts: FutoshikiConflicts
   lit?: ReadonlySet<number>
   cursor: GridCell
-}> = ({ puzzle, conflicts, lit, cursor }) => (
+  face: NumberPalette
+}> = ({ puzzle, conflicts, lit, cursor, face }) => (
   <div
     className="@container pointer-events-none absolute inset-0 z-10 grid gap-px"
     style={{
@@ -177,8 +186,8 @@ const SignLayer: FC<{
           // already a dark line, so the chevron reads as a notch in the stone without one, and the disc
           // was ink the board did not need.
           className={clsx("cursor-beside place-self-center leading-none", {
-            "text-stone-300": !broken && !lit?.has(index),
-            "text-amber-300": !broken && lit?.has(index),
+            [face.sign]: !broken && !lit?.has(index),
+            [face.litSign]: !broken && lit?.has(index),
             "text-red-400": broken,
           })}
         >
@@ -192,6 +201,7 @@ const SignLayer: FC<{
 // Sized off its container and the viewport height, never off a pixel constant: the board has to fit a
 // phone screen without pan or zoom (docs/instructions/puzzle-screens.md).
 export const FutoshikiBoard: FC<Props> = ({
+  face = NUMBER_FACES.stone,
   puzzle,
   cells,
   conflicts,
@@ -240,7 +250,7 @@ export const FutoshikiBoard: FC<Props> = ({
                 key={key}
                 onClick={() => cursor.tap(rowIndex, colIndex)}
                 className={clsx(
-                  cellCls(cell, {
+                  cellCls(face, cell, {
                     lit: highlighted?.has(key) ?? false,
                     selected: selected?.row === rowIndex && selected?.col === colIndex,
                     conflicted,
@@ -249,13 +259,20 @@ export const FutoshikiBoard: FC<Props> = ({
                 )}
               >
                 {cell.value === undefined ? (
-                  <NoteGrid notes={cell.notes} size={size} row={rowIndex} col={colIndex} stranded={stranded} />
+                  <NoteGrid
+                    notes={cell.notes}
+                    size={size}
+                    row={rowIndex}
+                    col={colIndex}
+                    stranded={stranded}
+                    face={face}
+                  />
                 ) : (
                   <span
                     className={clsx("inline-block text-[58cqw] font-semibold", {
                       // The digit takes the conflict colour too: forcing ink-white here was what
                       // swallowed the warning, since the square's own red never reached the number.
-                      "text-stone-100": !cell.given && !conflicted,
+                      [face.ink]: !cell.given && !conflicted,
                       "text-red-100": conflicted,
                       // The number the roll has just settled on — see `counted`.
                       "animate-bloom": counted !== undefined && cell.value <= counted,
@@ -269,7 +286,13 @@ export const FutoshikiBoard: FC<Props> = ({
           })
         )}
       </div>
-      <SignLayer puzzle={puzzle} conflicts={conflicts} lit={litSigns} cursor={{ row: cursor.row, col: cursor.col }} />
+      <SignLayer
+        puzzle={puzzle}
+        conflicts={conflicts}
+        lit={litSigns}
+        cursor={{ row: cursor.row, col: cursor.col }}
+        face={face}
+      />
     </div>
   )
 }

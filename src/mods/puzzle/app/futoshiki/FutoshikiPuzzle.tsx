@@ -26,10 +26,16 @@ import { useCelebration } from "@/mods/core/app/useCelebration"
 import { PuzzleFamilyShell } from "@/mods/core/app/PuzzleFamilyShell"
 import { hintIdleDelay, type InputEffect } from "@/mods/core/app/useHintAvailability"
 import type { Difficulty } from "@/data/difficultyLevels"
+import { FUTOSHIKI_META } from "@/mods/puzzle/game/futoshiki/meta"
+import { numberFaceFor } from "../numberFaces"
 
 type Props = {
   puzzle: FutoshikiPuzzleData
   difficulty?: Difficulty
+  /** The pool this room was allocated for, the ambience its site authored, and which room it is. */
+  role?: string | string[]
+  theme?: string
+  room?: string
   onSolved: () => void
   onCancel: () => void
 }
@@ -42,8 +48,9 @@ const exhaustedNumbers = (values: (number | undefined)[][], size: number): Reado
   return new Set([...counts].filter(([, count]) => count >= size).map(([value]) => value))
 }
 
-export const FutoshikiPuzzle: FC<Props> = ({ puzzle, difficulty, onSolved, onCancel }) => {
+export const FutoshikiPuzzle: FC<Props> = ({ puzzle, difficulty, role, theme, room, onSolved, onCancel }) => {
   const { t } = useTranslation("common")
+  const face = numberFaceFor(FUTOSHIKI_META.faces, role, theme, room)
   const { size, solution, techniqueCap } = puzzle
   const controls = useFutoshikiControls(size)
   const [state, setState] = usePuzzleState(() => createFutoshikiState(puzzle), puzzle)
@@ -156,6 +163,7 @@ export const FutoshikiPuzzle: FC<Props> = ({ puzzle, difficulty, onSolved, onCan
       {({ reportInput, hintVisible, boardInput }) => (
         <>
           <FutoshikiBoard
+            face={face}
             boardInput={boardInput}
             padKeys={keysFor(reportInput)}
             onCursor={(row, col) => {
@@ -178,6 +186,7 @@ export const FutoshikiPuzzle: FC<Props> = ({ puzzle, difficulty, onSolved, onCan
             }}
           />
           <FutoshikiPad
+            face={face}
             size={size}
             pencil={pencil}
             exhausted={exhausted}
