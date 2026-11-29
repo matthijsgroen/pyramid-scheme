@@ -227,6 +227,8 @@ type StandingSprite = {
    * line with") is for furniture the player passes NEAR; furniture he stands AT has to win instead, or
    * he stands on the lever and covers it. */
   atExplorer?: boolean
+  /** A gate leaf hung beside or behind the explorer's own cell: drawn under him, not over him. */
+  besideExplorer?: boolean
   /** The box the sprite is drawn in, in map space, where it can cross a front wall (`FrontWalls`). */
   box?: Rect
   /** The cell whose floor it stands on, as "r,c", where it stands in water or sand covering that cell. Unset for what
@@ -564,9 +566,9 @@ export const nodeSpritesFor = (
       // The gate's cell AND the one beyond it, because the clip is what keeps furniture inside its
       // own walls and this deliberately spans one: clipped to either alone, half the gate is cut.
       footprint: [`${r},${c}`, `${r + dr},${c + dc}`],
-      // The same two cells fade it: they are the only ones ever behind a gate, exactly as a doorway
-      // fades for the two its arch spans.
-      fadeAt: [`${r},${c}`, `${r + dr},${c + dc}`],
+      // ONLY WHERE IT HANGS IN FRONT: the cell whose south seam it is. Beside or behind the explorer it is drawn
+      // under him (`besideExplorer`) and stays solid, so a shut door reads shut from its own square.
+      fadeAt: dr > 0 ? [`${r},${c}`] : dr < 0 ? [`${r + dr},${c}`] : [],
       // A WAY A SWITCH SHUT IS A WALL, and a wall is painted with the rest of the stone rather than
       // with the leaves that go on last. In a doorway it is still that doorway's door: no arch stands over it.
       key: `${wall ? "wall" : "gate"}:${r},${c}`,
@@ -1866,6 +1868,12 @@ export const SiteMapView = ({
         !sprite.key.startsWith("drop:") &&
         !sprite.key.startsWith("plate:") &&
         sprite.footprint.includes(standingOn),
+      ...(sprite.key.startsWith("gate:") &&
+      standingOn !== null &&
+      sprite.footprint.includes(standingOn) &&
+      !fades(sprite)
+        ? { besideExplorer: true }
+        : {}),
       node: (
         <Fragment key={sprite.key}>
           {sprite.url && (
@@ -2059,10 +2067,10 @@ export const SiteMapView = ({
   // A GATE IS DRAWN WITH THE ARCHWAYS, after everything else, for the archway's own reason: it is a
   // thing in the world rather than a decal, so the player walks BEHIND it, and it is hung in the wall
   // band where an arch is — sorted by its floor line among the furniture it came out UNDER the doorway
-  // it is fitted into, which put the gate's own head behind a beam. It fades for the two cells it spans
-  // (`fadeAt`), exactly as a doorway does, so passing behind it never hides the player.
+  // it is fitted into, which put the gate's own head behind a beam. It fades only while it hangs in front of
+  // the explorer (`fadeAt`); beside or behind him it is drawn under him instead (`besideExplorer`).
   // A way a switch shut is keyed `wall:` instead and stays with the furniture — see nodeSpritesFor.
-  const isGate = (s: StandingSprite) => s.key.startsWith("gate:")
+  const isGate = (s: StandingSprite) => s.key.startsWith("gate:") && !s.besideExplorer
   const gateSprites = standing.filter(isGate)
   const seated = standing.filter(s => !isGate(s))
   // A RIDER HANGS FROM THE CABLE, so while a ride is drawn the zipline art is behind him whatever its floor
@@ -2077,10 +2085,14 @@ export const SiteMapView = ({
     (!!ride && s.key.startsWith("drop:")) || (squeezed(s) && squeeze?.way !== "sideways")
   const overRider = (s: StandingSprite) => squeezed(s) && squeeze?.way === "sideways"
   const behindExplorer = seated.filter(
-    s => !overRider(s) && (underRider(s) || s.baseY < explorerBaseY || (s.baseY === explorerBaseY && !s.atExplorer))
+    s =>
+      s.besideExplorer ||
+      (!overRider(s) && (underRider(s) || s.baseY < explorerBaseY || (s.baseY === explorerBaseY && !s.atExplorer)))
   )
   const inFrontOfExplorer = seated.filter(
-    s => overRider(s) || (!underRider(s) && (s.baseY > explorerBaseY || (s.baseY === explorerBaseY && s.atExplorer)))
+    s =>
+      !s.besideExplorer &&
+      (overRider(s) || (!underRider(s) && (s.baseY > explorerBaseY || (s.baseY === explorerBaseY && s.atExplorer))))
   )
   // Where the arches are, in the same terms the wall bands are built in, with the stone each one is cut
   // from — the sill in that gap is drawn to match it (see TileLayers.archedGaps).
