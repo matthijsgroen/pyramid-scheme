@@ -666,6 +666,10 @@ holds exactly as many trios as there are boxes. The card game Set, turned from a
   the trios a deal holds are a fact of the deal.
 - **UI:** easy. Cards are drawn shapes (glyph-like, SVG), the rows are tap-to-fill strips, three cards wide.
   No new input atom.
+- **A trio found twice lights its row.** Picking a trio already boxed does not just refuse it: the row
+  that holds it lights up. Late in a board most of the hunt is re-finding trios already found, and that
+  is checking, not reasoning; the light ends it at once without saying anything about the trios still
+  missing.
 - **Hint affordance (P6):** a card, never the trio. "The green hatched circle is in a trio you have not
   boxed" names one card and leaves the pair to the player — the pair check is the method, and a second
   hint can name a partner.
