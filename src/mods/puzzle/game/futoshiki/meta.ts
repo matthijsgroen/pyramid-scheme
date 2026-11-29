@@ -1,11 +1,11 @@
-import { seedable, type FamilyMeta } from "@/game/families/familyMeta"
+import { EVERY_THEME, seedable, type FamilyMeta } from "@/game/families/familyMeta"
 import { FUTOSHIKI_CONFIG } from "./futoshikiConfig"
 import { generateFutoshiki, gradeFutoshiki } from "./generateFutoshiki"
 
 export const FUTOSHIKI_META: FamilyMeta = {
   id: "futoshiki",
   ownerMod: "puzzle",
-  tags: ["puzzle"],
+  tags: ["puzzle", ...EVERY_THEME],
   minTier: "junior",
   icon: "⚖️",
   color: "amber",

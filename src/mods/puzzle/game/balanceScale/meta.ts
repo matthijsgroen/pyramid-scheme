@@ -14,7 +14,7 @@ export const BALANCE_META: FamilyMeta = {
   // (docs/game-design/journeys.md: judgement is the balance scale's word, the Hall of Ma'at's room): this
   // family is the only one that draws the weighing itself, and a journey asks for the pair so the scale
   // wears the scales while its neighbours wear the wider tomb.
-  tags: ["puzzle", "trade", "funerary", "judgement"],
+  tags: ["puzzle", "trade", "funerary", "judgement", "water"],
   // Two faces on one board: the merchant's own pieces, and the weighing of the heart — the same scale with
   // its unknowns drawn as the heart, the feather and what stands around them. A site never names a skin, it
   // names a role (docs/instructions/puzzle-screens.md: no site names a skin); the lab's picker is what reads
@@ -30,6 +30,7 @@ export const BALANCE_META: FamilyMeta = {
     trade: ["default"],
     funerary: ["weighing"],
     judgement: ["weighing"],
+    water: ["default"],
   },
   minTier: "starter",
   icon: "⚖️",

@@ -1,4 +1,4 @@
-import { seedable, type FamilyMeta } from "@/game/families/familyMeta"
+import { EVERY_THEME, seedable, type FamilyMeta } from "@/game/families/familyMeta"
 import { generateSudoku, gradeSudoku } from "./generateSudoku"
 import { SUDOKU_CONFIG } from "./sudokuConfig"
 
@@ -10,12 +10,12 @@ export const SUDOKU_META: FamilyMeta = {
   // — and the same discipline is what a wall of funerary signs is: PUZZLE_FAMILIES.md's "Glyph
   // Latin-square" under Tomb / Burial Logic is this family. A tag is eligibility and nothing more, so
   // carrying three costs the family nothing.
-  tags: ["puzzle", "scribe", "funerary"],
+  tags: ["puzzle", ...EVERY_THEME],
   // A scribe's papyrus register, and for a tomb the default: signs cut into a dark chamber wall is what
   // this board already draws.
   faces: {
+    ...Object.fromEntries(EVERY_THEME.map(role => [role, ["default"]])),
     scribe: ["papyrus"],
-    funerary: ["default"],
   },
   minTier: "starter",
   // Two faces on one board: values cut into stone, and six signs inked across a scribe's papyrus. A
