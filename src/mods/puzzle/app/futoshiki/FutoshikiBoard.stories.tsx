@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
+import { NUMBER_FACES, type NumberPalette } from "../numberFaces"
 import { useState } from "react"
 import { generateFutoshiki } from "@/mods/puzzle/game/futoshiki/generateFutoshiki"
 import { FUTOSHIKI_CONFIG } from "@/mods/puzzle/game/futoshiki/futoshikiConfig"
@@ -52,7 +53,7 @@ export const Wizard: Story = { args: staticArgs(wizard) }
  * written into the middle column strikes the pencilled 2 above it through in red rather than rubbing
  * it out — correcting that 2 would bring the note back.
  */
-export const WithNotes: Story = {
+const withNotesIn = (face?: NumberPalette): Story => ({
   args: staticArgs(starter),
   render: () => {
     let state = createFutoshikiState(starter)
@@ -63,17 +64,28 @@ export const WithNotes: Story = {
     state = setFutoshikiValue(state, 2, 1, 2)
     const values = futoshikiValues(state)
     return (
-      <FutoshikiBoard
-        puzzle={starter}
-        cells={state.cells}
-        conflicts={futoshikiConflicts(starter, values)}
-        stranded={strandedNotes(starter, values, futoshikiNotes(state))}
-        selected={{ row: 1, col: 1 }}
-        onSelect={() => {}}
-      />
+      <div className="w-80">
+        <FutoshikiBoard
+          puzzle={starter}
+          cells={state.cells}
+          conflicts={futoshikiConflicts(starter, values)}
+          stranded={strandedNotes(starter, values, futoshikiNotes(state))}
+          selected={{ row: 1, col: 1 }}
+          onSelect={() => {}}
+          face={face}
+        />
+      </div>
     )
   },
-}
+})
+
+export const WithNotes = withNotesIn()
+
+export const Nile = withNotesIn(NUMBER_FACES.nile)
+
+export const Lamplight = withNotesIn(NUMBER_FACES.lamplight)
+
+export const Lapis = withNotesIn(NUMBER_FACES.lapis)
 
 /** The same number twice in one row, and a sign the two numbers beside it read the wrong way round. */
 export const WithConflicts: Story = {

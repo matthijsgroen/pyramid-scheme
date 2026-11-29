@@ -4,6 +4,7 @@ import { faceFor, withAmbience } from "../faceFor"
 import type { FC } from "react"
 import { Figure, Sign } from "./glyphs"
 import { SIGN_CHARACTERS } from "./signs"
+import { NUMBER_FACES, type NumberFace } from "../numberFaces"
 
 /**
  * What each of this mechanic's places looks like, and how a room works out which place it is.
@@ -235,7 +236,16 @@ const register: SudokuSkin = {
   },
 }
 
-const SKINS: Record<string, SudokuSkin> = { default: carved, papyrus: register }
+/** A number face (`numberFaces.ts`) over the carved board: the same figures and wording, in that place’s colours. */
+const inPlace = (face: NumberFace): SudokuSkin => ({ ...carved, ...NUMBER_FACES[face] })
+
+const SKINS: Record<string, SudokuSkin> = {
+  default: carved,
+  papyrus: register,
+  nile: inPlace("nile"),
+  lamplight: inPlace("lamplight"),
+  lapis: inPlace("lapis"),
+}
 
 /**
  * Which place this room is, resolved the same way every family resolves it (`app/faceFor.ts`).

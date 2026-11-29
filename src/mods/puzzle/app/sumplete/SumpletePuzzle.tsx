@@ -1,4 +1,6 @@
 import { useMemo, type FC } from "react"
+import { SUMPLETE_META } from "@/mods/puzzle/game/sumplete/meta"
+import { numberFaceFor } from "../numberFaces"
 import { useFrozenHint } from "@/mods/core/app/useFrozenHint"
 import { classifyItemMove, cycleDecision, openItems } from "@/mods/core/app/markMoveEffect"
 import { usePuzzleState } from "@/mods/core/app/puzzleState"
@@ -22,6 +24,10 @@ const CYCLE: readonly SumpleteMark[] = ["unknown", "strike", "keep"]
 type Props = {
   puzzle: SumpleteGrid
   difficulty?: Difficulty
+  /** The pool this room was allocated for, the ambience its site authored, and which room it is. */
+  role?: string | string[]
+  theme?: string
+  room?: string
   onSolved: () => void
   onCancel: () => void
 }
@@ -31,7 +37,8 @@ const cellMark = (cells: SumpleteMark[][], key: string): SumpleteMark => {
   return cells[row][col]
 }
 
-export const SumpletePuzzle: FC<Props> = ({ puzzle, difficulty, onSolved, onCancel }) => {
+export const SumpletePuzzle: FC<Props> = ({ puzzle, difficulty, role, theme, room, onSolved, onCancel }) => {
+  const face = numberFaceFor(SUMPLETE_META.faces, role, theme, room)
   const { t } = useTranslation("common")
   const controls = useSumpleteControls()
   const { grid, rowTargets, colTargets, solution, techniqueCap } = puzzle
@@ -101,6 +108,7 @@ export const SumpletePuzzle: FC<Props> = ({ puzzle, difficulty, onSolved, onCanc
     >
       {({ reportInput, hintVisible, boardInput }) => (
         <SumpleteBoard
+          face={face}
           boardInput={boardInput}
           grid={grid}
           cells={state.cells}

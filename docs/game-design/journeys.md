@@ -80,7 +80,8 @@ Four readings of that table before authoring anything:
   joined it so the ibis journey (`junior_1`) is not six families over three pyramids, and wear their default.
 - **Bare-number boards belong to every theme.** Sudoku, futoshiki and sumplete read as no place in
   particular, so they carry every themed role (`EVERY_THEME` in `familyMeta.ts`) and no themed journey runs
-  short of variety. They wear their default face wherever they have no face of their own.
+  short of variety. They are dressed in colour alone (`app/numberFaces.ts`, one palette shared by all three): the Nile for
+  `water`, lamplight for `light`, lapis and gold for `judgement`, plain stone elsewhere.
 - **But a pool has to clear four members before a journey may restrict to it** (`rolePools.verify.ts`), and
   two sit one short: `scribe` and `light` are at three. `trade` was the third and procession closed it at
   four. The short pools can still be PREFERRED — the `["<role>", "puzzle"]` form of §10 skips the floor by

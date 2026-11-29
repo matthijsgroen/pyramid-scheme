@@ -27,7 +27,7 @@ describe("which place a sudoku room is", () => {
     const rooms = ["a1b2c3#2/0", "a1b2c3#2/1", "a1b2c3#2/2", "a1b2c3#2/3", "a1b2c3#2/4", "a1b2c3#2/5"]
     const drawn = rooms.map(room => skinFor("puzzle", undefined, 0, room).name)
     expect(new Set(drawn)).toEqual(new Set(["default", "papyrus"]))
-    expect(skinFor("puzzle", undefined, 0, "a1b2c3#2/1").name).toBe("papyrus")
+    expect(skinFor("puzzle", undefined, 0, "a1b2c3#2/4").name).toBe("papyrus")
   })
 
   it("takes the first role it has a face for out of a list", () => {

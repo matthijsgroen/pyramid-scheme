@@ -185,3 +185,9 @@ const clashing = (puzzle: typeof starter, skin: typeof carved) => {
 export const WithConflict: Story = { args: clashing(starter, carved) }
 
 export const PapyrusWithConflict: Story = { args: clashing(starter, register) }
+
+export const Nile: Story = { args: pencilled(starter, skinFor("water", undefined)) }
+
+export const Lamplight: Story = { args: pencilled(starter, skinFor("light", undefined)) }
+
+export const Lapis: Story = { args: hinted(starter, skinFor("judgement", undefined)) }

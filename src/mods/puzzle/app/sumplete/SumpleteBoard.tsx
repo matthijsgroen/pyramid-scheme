@@ -1,4 +1,5 @@
 import clsx from "clsx"
+import { NUMBER_FACES, type NumberPalette } from "../numberFaces"
 import type { FC } from "react"
 import type { InputHandler } from "@/app/input/actions"
 import { useGridCursor } from "@/app/input/useGridCursor"
@@ -7,6 +8,8 @@ import type { SumpleteLine } from "@/mods/puzzle/game/sumplete/sumpleteStatus"
 import type { SumpleteMark } from "@/mods/puzzle/game/sumplete/techniques"
 
 type Props = {
+  /** The place this board stands in (`numberFaces.ts`); plain stone unless a room dresses it. */
+  face?: NumberPalette
   grid: number[][]
   cells: SumpleteMark[][]
   rows: SumpleteLine[]
@@ -36,40 +39,40 @@ const cellKey = (row: number, col: number) => `${row},${col}`
  * the marking, and the marking means one thing). The same
  * treatment means the same thing on eclipse's and star battle's boards.
  */
-const HATCH = {
-  backgroundImage: "repeating-linear-gradient(45deg, transparent 0 5px, rgba(252,211,77,0.45) 5px 7px)",
-}
+const hatchOf = (face: NumberPalette) => ({
+  backgroundImage: `repeating-linear-gradient(45deg, transparent 0 5px, ${face.hatch} 5px 7px)`,
+})
 
-const cellCls = (mark: SumpleteMark, lit: boolean, inLitLine: boolean) =>
+const cellCls = (face: NumberPalette, mark: SumpleteMark, lit: boolean, inLitLine: boolean) =>
   // The digit is the thing being read, so it takes as much of the tile as the tile can spare.
   clsx(
     "relative flex aspect-square items-center justify-center rounded border text-[min(6.5vw,1.6rem)] font-semibold transition-colors",
     {
-      "border-stone-500 bg-stone-700 text-stone-200": mark === "unknown",
-      "border-stone-700 bg-stone-900 text-stone-400": mark === "strike",
+      [`${face.givenEdge} ${face.given} ${face.ink}`]: mark === "unknown",
+      [face.strike]: mark === "strike",
       // Green, matching a satisfied line's target: both mean "settled, stop reconsidering this".
       "border-green-600 bg-green-900/50 text-green-200": mark === "keep",
-      "ring-1 ring-sky-700": inLitLine && !lit,
-      "ring-2 ring-sky-300": lit,
+      [`ring-1 ${face.evidence}`]: inLitLine && !lit,
+      [`ring-2 ${face.focus}`]: lit,
     }
   )
 
 // The target beside a line carries its live total underneath: two techniques reason about "what this
 // line still needs", so the player has to be able to see it without adding the row up again
 // (docs/game-design/puzzles/sumplete.md: board requirements ask for a live per-line total and deficit).
-const lineCls = (line: SumpleteLine) =>
+const lineCls = (face: NumberPalette, line: SumpleteLine) =>
   clsx("flex aspect-square flex-col items-center justify-center rounded border", {
     "border-green-600 bg-green-900/40 text-green-400": line.status === "exact",
     "border-red-700 bg-red-900/40 text-red-400": line.status === "over",
-    "border-stone-600 bg-stone-800/60 text-stone-400": line.status === "under",
+    [`${face.edge} ${face.cell} ${face.sign}`]: line.status === "under",
   })
 
 // The target is white for contrast — it is the number the player reads on every glance. The live
 // total keeps the line's status colour, so over/under/exact still reads at a distance.
-const LineTarget: FC<{ line: SumpleteLine; checking?: boolean }> = ({ line, checking }) => (
+const LineTarget: FC<{ face: NumberPalette; line: SumpleteLine; checking?: boolean }> = ({ face, line, checking }) => (
   // The run flares the target rather than the numbers, because the target IS the claim: a line that adds up
   // is what this board wins by, and it is already the thing that turns green when it does.
-  <div className={clsx(lineCls(line), checking && "animate-flare")}>
+  <div className={clsx(lineCls(face, line), checking && "animate-flare")}>
     <span className="text-[min(5.5vw,1.35rem)] leading-none font-bold text-white">{line.target}</span>
     <span className="text-[min(3.4vw,0.8rem)] leading-none opacity-80">{line.total}</span>
   </div>
@@ -81,6 +84,7 @@ const LineTarget: FC<{ line: SumpleteLine; checking?: boolean }> = ({ line, chec
 // rather than from `vw`, so
 // the modal's own padding can never push the board past the screen edge.
 export const SumpleteBoard: FC<Props> = ({
+  face = NUMBER_FACES.stone,
   grid,
   cells,
   rows,
@@ -108,10 +112,10 @@ export const SumpleteBoard: FC<Props> = ({
               key={col}
               onClick={() => cursor.tap(row, col)}
               className={clsx(
-                cellCls(cells[row][col], highlighted?.has(cellKey(row, col)) ?? false, inLitLine(row, col)),
+                cellCls(face, cells[row][col], highlighted?.has(cellKey(row, col)) ?? false, inLitLine(row, col)),
                 cursor.at(row, col) && "board-cursor"
               )}
-              style={highlighted?.has(cellKey(row, col)) ? HATCH : undefined}
+              style={highlighted?.has(cellKey(row, col)) ? hatchOf(face) : undefined}
             >
               <span>{value}</span>
               {/* One diagonal stroke corner to corner, inset from the real corners — a glyph laid
@@ -125,12 +129,12 @@ export const SumpleteBoard: FC<Props> = ({
             </button>
           ))}
           {/* The rows are checked off first, so a row's turn is its own index. */}
-          <LineTarget line={rows[row]} checking={checked !== undefined && row < checked} />
+          <LineTarget face={face} line={rows[row]} checking={checked !== undefined && row < checked} />
         </div>
       ))}
       {cols.map((line, col) => (
         // The columns follow the rows, so their turns run from `size` up.
-        <LineTarget key={col} line={line} checking={checked !== undefined && size + col < checked} />
+        <LineTarget key={col} face={face} line={line} checking={checked !== undefined && size + col < checked} />
       ))}
     </div>
   )

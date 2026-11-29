@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
+import { NUMBER_FACES, type NumberPalette } from "../numberFaces"
 import { useState } from "react"
 import { generateSumplete } from "@/mods/puzzle/game/sumplete/generateSumplete"
 import { SUMPLETE_CONFIG } from "@/mods/puzzle/game/sumplete/sumpleteConfig"
@@ -68,3 +69,38 @@ export const WithHint: Story = {
     )
   },
 }
+
+/** A face (`numberFaces.ts`) with one number crossed out, one kept and a hint lit, so every mark shows. */
+const markedIn = (face: NumberPalette): Story => ({
+  args: staticArgs(starter),
+  render: () => {
+    let state = createSumpleteState(starter.grid.length)
+    state = toggleSumpleteCell(state, 0, 0)
+    state = toggleSumpleteCell(toggleSumpleteCell(state, 1, 1), 1, 1)
+    const rows = computeRowLines(starter.grid, state.cells, starter.rowTargets)
+    const cols = computeColLines(starter.grid, state.cells, starter.colTargets)
+    const hint = buildSumpleteHint(starter, state.cells, starter.solution, starter.techniqueCap)
+    return (
+      <div className="w-80">
+        <SumpleteBoard
+          face={face}
+          grid={starter.grid}
+          cells={state.cells}
+          rows={rows}
+          cols={cols}
+          highlighted={hint?.cells}
+          litLine={hint?.line}
+          onToggle={() => {}}
+        />
+      </div>
+    )
+  },
+})
+
+export const Stone = markedIn(NUMBER_FACES.stone)
+
+export const Nile = markedIn(NUMBER_FACES.nile)
+
+export const Lamplight = markedIn(NUMBER_FACES.lamplight)
+
+export const Lapis = markedIn(NUMBER_FACES.lapis)

@@ -2,8 +2,11 @@ import clsx from "clsx"
 import type { FC } from "react"
 import { useTranslation } from "react-i18next"
 import type { PadPick } from "../padKeys"
+import { NUMBER_FACES, type NumberPalette } from "../numberFaces"
 
 type Props = {
+  /** The place this board stands in (`numberFaces.ts`); plain stone unless a room dresses it. */
+  face?: NumberPalette
   size: number
   /** True while numbers go in as pencilled notes rather than as answers. */
   pencil: boolean
@@ -36,6 +39,7 @@ const padColumns = (size: number) => Math.ceil(size / Math.ceil(size / 6))
  * square as a number and standing in the same grid, the pencil says what it is — the mode the keys are in.
  */
 export const FutoshikiPad: FC<Props> = ({
+  face = NUMBER_FACES.stone,
   size,
   pencil,
   exhausted,
@@ -58,9 +62,9 @@ export const FutoshikiPad: FC<Props> = ({
             onClick={() => onNumber(value)}
             disabled={disabled}
             className={clsx(keyCls, {
-              "border-sky-600 bg-sky-950/60 text-sky-200": pencil && !disabled,
-              "border-stone-500 bg-stone-700 text-stone-100": !pencil && !disabled,
-              "border-stone-700 bg-stone-900 text-stone-600": disabled,
+              [face.pad.pencilKey]: pencil && !disabled,
+              [face.pad.key]: !pencil && !disabled,
+              [face.pad.disabledKey]: disabled,
               // A number with every square of its own already spoken for is dimmed, not removed:
               // the pad must not reshuffle under a finger mid-solve.
               "opacity-40": exhausted.has(value) && !disabled,
@@ -79,11 +83,7 @@ export const FutoshikiPad: FC<Props> = ({
           onClick={onTogglePencil}
           aria-pressed={pencil}
           aria-label={t("ui.notes")}
-          className={clsx(
-            keyCls,
-            "w-11",
-            pencil ? "border-sky-500 bg-sky-900" : "border-stone-600 bg-stone-800 hover:bg-stone-700"
-          )}
+          className={clsx(keyCls, "w-11", pencil ? face.pad.pencilKey : face.pad.furniture)}
         >
           ✏️
         </button>
@@ -94,7 +94,7 @@ export const FutoshikiPad: FC<Props> = ({
           className={clsx(
             keyCls,
             "w-11",
-            disabled ? "border-stone-700 bg-stone-900 opacity-40" : "border-stone-600 bg-stone-800 hover:bg-stone-700",
+            disabled ? `${face.pad.disabledKey} opacity-40` : face.pad.furniture,
             picked === "erase" && "board-cursor"
           )}
         >

@@ -5243,3 +5243,192 @@ No highlights, no gloss, no rim light, no ground plane, no reflections. Matte th
 ```
 
 **Import:** `yarn import-tile art/masters/props/master/envoyFrieze.webp --tier=master --name=envoyFrieze --slot=wall --filter=smooth --trim`
+
+## Rush hour harbour — five
+
+The rush hour board painted as boats jammed at a reed-marsh landing on the Nile, for the `water` role. The
+ibis journey (`junior_1`) is restricted to `water` and draws rush hour from it, and today rush hour wears
+its plain blocks there; this face is what those rooms show instead. It is the market lane's five images
+with the nouns swapped — ground, `piece2`, `piece3`, the player's own, a walled cell — and the rules are
+the market's, in `art-pipeline.md` §A: seen straight down, no lighting direction (a vertical piece is the
+same image turned 90°, so rotate every return and look at it), the player's own told apart by its POINTED
+PROW first and its colour second, and the walled cell a different KIND of thing from a boat, not a darker
+one. The board lays its own hatch over the wall and its own seams over the ground.
+
+**These are not map tiles, so three things differ from the entries above.** There is no scaffold: the one
+attachment is the matching market image, for frame, scale and layout only. The frame is a SQUARE on
+magenta, as §A.2 asks — a generator returns no 2:1 or 3:1, so each piece is asked to lie across the
+middle with room round it and is squashed to its exact ratio on import. And `--land` does not run these:
+put the download in place as the master by hand, then run the entry's import line.
+
+Make the attachments once, from the shipped market art (pieces flattened onto magenta and set in a square,
+so the reference shows the frame the return should come back in), and the folders the masters and the
+sprites land in:
+
+```sh
+mkdir -p ~/tile-previews art/masters/rushHour/harbour src/assets/rushHour/harbour
+magick src/assets/rushHour/market/ground.webp ~/tile-previews/rushHour-market-ground.png
+magick src/assets/rushHour/market/piece2.webp -resize 200% -background '#ff00ff' -alpha remove -gravity center -extent 1536x1536 ~/tile-previews/rushHour-market-piece2.png
+magick src/assets/rushHour/market/piece3.webp -resize 200% -background '#ff00ff' -alpha remove -gravity center -extent 2304x2304 ~/tile-previews/rushHour-market-piece3.png
+magick src/assets/rushHour/market/player.webp -resize 200% -background '#ff00ff' -alpha remove -gravity center -extent 1536x1536 ~/tile-previews/rushHour-market-player.png
+magick src/assets/rushHour/market/wall.webp -resize 400% -background '#ff00ff' -alpha remove ~/tile-previews/rushHour-market-wall.png
+```
+
+Each download is kept as `art/masters/rushHour/harbour/<name>.png` before its import runs. The import keys
+the magenta out, pulls the pink spill off the edge, crops to the whole boat (§A.6: whole object inside its
+box, nothing sawn off) and squashes it to the §A.2 size.
+
+### `harbour/ground` — shallow Nile water at a reed-marsh landing
+
+**Attach:** `~/tile-previews/rushHour-market-ground.png` — the market's street, for paint quality and how even the square is
+
+```
+Square, exactly one by one, as the reference. Do not re-compose it into a landscape or a portrait.
+Top-down game texture, seen straight down, zero perspective, zero foreshortening. Completely flat
+omnidirectional lighting: no cast shadow, no highlight favouring any one side, no sun glint — the image
+must look the same when rotated 90 degrees.
+A square of ground filling the whole canvas edge to edge: the slow shallow water of a Nile reed-marsh
+landing, seen from above. Murky silted water, green-brown, opaque, with faint slow ripples, soft swirls of
+paler silt, a few floating reed fragments and broken papyrus stalks drifting flat on the surface, here and
+there a small floating lotus leaf. No boats, no plants standing up, no bank, no shore, no quay, no objects
+big enough to notice, no focal point. No lanes, no grid, no lines: the game draws its own lanes over it.
+Even across the whole square, no corner busier than another.
+Dark and low contrast, so the boats laid on top read clearly: silted water #34402f, deeper patches
+#28322a, paler silt swirls #46523c, drifting reed #6b6446. Nothing lighter than #6b6446, nothing darker than
+#1a201a. No reflections of anything, no sky in the water, no white highlights, no sparkle.
+HAND-PAINTED digital texture art: matte, visible soft brush texture, fine grit and speckle, forms modelled
+with soft shading. Painted rather than drawn.
+NO OUTLINES ANYWHERE — no black contour around anything, no ink, no cel shading, no vector look.
+No text, no letters, no watermark, no logo, no frame, no border, no vignette.
+THE ATTACHED IMAGE IS A STYLE REFERENCE ONLY. Match its paint quality, its restraint and how evenly it
+covers the square. Do NOT take its colours, its paving or its subject from it: that is a dusty street, and
+this is water.
+```
+
+**Import:** `magick art/masters/rushHour/harbour/ground.png -resize '1024x1024!' -quality 80 src/assets/rushHour/harbour/ground.webp`
+
+### `harbour/piece2` — a short papyrus skiff with fish baskets
+
+**Attach:** `~/tile-previews/rushHour-market-piece2.png` — the market's short sledge, for frame, scale and layout only
+
+```
+Square, exactly one by one, as the reference. Do not re-compose it into a landscape or a portrait.
+Top-down orthographic game sprite, seen straight down, zero perspective, zero foreshortening. Completely
+flat omnidirectional lighting: no cast shadow, no drop shadow, no highlight favouring any one side — the
+image must look the same when rotated 90 degrees.
+ONE object: a short working skiff of the Nile marshes, seen from directly above. Its hull is thick bundles
+of dry papyrus reed lashed together side by side with bands of cord, making a flat raft-like boat. On its
+deck: a heap of brown fishing net and two round wicker fish baskets. Both ends of the hull are IDENTICAL
+and BLUNT, the reed bundles cut straight across — no bow, no stern, no raised or curled end, no pointed end,
+no steering oar, no mast, no sail, no paddle, nothing sticking out past the hull.
+It lies flat across the middle of the square with its long side running left to right, about twice as long
+as it is wide, with clear magenta round every side of it: nothing cut off by the frame.
+Dry straw papyrus #a08e5e, its shadowed bundles #6e6244, cord bands #6b5a3a, net and baskets dull brown
+#7a6648. Dull and plain, a working boat. Nothing lighter than #cdbb86, nothing darker than #3e3422. No gold,
+no bright colour, no paint on the hull.
+HAND-PAINTED digital art: matte, visible soft brush texture, fine grit, forms modelled with soft shading.
+Painted rather than drawn.
+NO OUTLINES ANYWHERE — no black contour around anything, no ink, no cel shading, no vector look.
+Solid magenta background #FF00FF filling the frame around the object to every edge: no water, no ground,
+no shadow under the boat, no gradient, no vignette, no border, no text, no watermark.
+THE ATTACHED IMAGE IS FOR FRAME, SCALE AND LAYOUT ONLY: where the object lies in the square and how much
+of it it fills. Do NOT take its colours, its wood, its sacks or its subject from it: that is a sledge, and
+this is a reed boat.
+```
+
+**Import:** `magick art/masters/rushHour/harbour/piece2.png -fuzz 20% -transparent '#ff00ff' -channel RB -fx 'u-max(0,min(r,b)-g)' +channel -trim +repage -resize '512x256!' -quality 80 src/assets/rushHour/harbour/piece2.webp`
+
+### `harbour/piece3` — a long reed barge loaded with water jars
+
+**Attach:** `~/tile-previews/rushHour-market-piece3.png` — the market's long sledge, for frame, scale and layout only
+
+```
+Square, exactly one by one, as the reference. Do not re-compose it into a landscape or a portrait.
+Top-down orthographic game sprite, seen straight down, zero perspective, zero foreshortening. Completely
+flat omnidirectional lighting: no cast shadow, no drop shadow, no highlight favouring any one side — the
+image must look the same when rotated 90 degrees.
+ONE object: a long cargo barge of the Nile marshes, seen from directly above. Its hull is thick bundles of
+dry papyrus reed lashed together side by side with bands of cord, the same make as a matching shorter
+skiff. On its deck: a row of tall clay water jars lying on their sides in loose straw, held down under rope
+netting. Both ends of the hull are IDENTICAL and BLUNT, the reed bundles cut straight across — no bow, no
+stern, no raised or curled end, no pointed end, no steering oar, no mast, no sail, no paddle, nothing
+sticking out past the hull.
+It lies flat across the middle of the square with its long side running left to right, about three times
+as long as it is wide, with clear magenta round every side of it: nothing cut off by the frame.
+Dry straw papyrus #a08e5e, its shadowed bundles #6e6244, cord bands and netting #6b5a3a, the jars dull red
+clay #8a5e44. Dull and plain, a working boat. Nothing lighter than #cdbb86, nothing darker than #3e3422. No
+gold, no bright colour, no paint on the hull.
+HAND-PAINTED digital art: matte, visible soft brush texture, fine grit, forms modelled with soft shading.
+Painted rather than drawn.
+NO OUTLINES ANYWHERE — no black contour around anything, no ink, no cel shading, no vector look.
+Solid magenta background #FF00FF filling the frame around the object to every edge: no water, no ground,
+no shadow under the boat, no gradient, no vignette, no border, no text, no watermark.
+THE ATTACHED IMAGE IS FOR FRAME, SCALE AND LAYOUT ONLY: where the object lies in the square and how much
+of it it fills. Do NOT take its colours, its wood, its stone blocks or its subject from it: that is a
+sledge, and this is a reed boat.
+```
+
+**Import:** `magick art/masters/rushHour/harbour/piece3.png -fuzz 20% -transparent '#ff00ff' -channel RB -fx 'u-max(0,min(r,b)-g)' +channel -trim +repage -resize '768x256!' -quality 80 src/assets/rushHour/harbour/piece3.webp`
+
+### `harbour/player` — the explorer's own skiff, prow pointing at the way out
+
+**Attach:** `~/tile-previews/rushHour-market-player.png` — the market's own sledge, for frame, layout and where the point goes
+
+```
+Square, exactly one by one, as the reference. Do not re-compose it into a landscape or a portrait.
+Top-down orthographic game sprite, seen straight down, zero perspective, zero foreshortening. Completely
+flat omnidirectional lighting: no cast shadow, no drop shadow, no highlight favouring any one side — the
+image must look the same when rotated 90 degrees.
+ONE object: the explorer's own small boat, seen from directly above. It is the ONE boat on the board that
+is not a plain blunt rectangle: in plan its RIGHT end narrows to a sharp point like an arrowhead, ending in
+a carved papyrus-flower finial, unmistakably pointing right. The LEFT end is square and flat, cut straight
+across. A light planked hull of polished cedar with a narrow gilded rim, a folded linen awning and a coil
+of bright rope amidships, the planks lashed with bright amber-gold cord #f59e0b. Clearly warmer and
+brighter than the dull straw working boats around it. No mast, no sail, no oars, no steering oar, nothing
+sticking out past the hull.
+It lies flat across the middle of the square with its long side running left to right, about twice as long
+as it is wide, point included, with clear magenta round every side of it: nothing cut off by the frame.
+Warm cedar #9a5f34, its shadowed planks #6e4024, gilded rim #d9a93f, amber cord #f59e0b, linen #cdbb96.
+Nothing lighter than #f0d79a, nothing darker than #3a2416. Gold is a flat warm ochre-yellow, never a
+metallic glint.
+HAND-PAINTED digital art: matte, visible soft brush texture, fine grit, forms modelled with soft shading.
+Painted rather than drawn.
+NO OUTLINES ANYWHERE — no black contour around anything, no ink, no cel shading, no vector look.
+Solid magenta background #FF00FF filling the frame around the object to every edge: no water, no ground,
+no shadow under the boat, no gradient, no vignette, no border, no text, no watermark.
+THE ATTACHED IMAGE IS FOR FRAME, LAYOUT AND WHERE THE POINT GOES ONLY: square left end, pointed right
+end, how much of the square it fills. Do NOT take its runners, its sacks or its subject from it: that is a
+sledge, and this is a boat.
+```
+
+**Import:** `magick art/masters/rushHour/harbour/player.png -fuzz 20% -transparent '#ff00ff' -channel RB -fx 'u-max(0,min(r,b)-g)' +channel -trim +repage -resize '512x256!' -quality 80 src/assets/rushHour/harbour/player.webp`
+
+### `harbour/wall` — a clump of living papyrus, rooted in the shallows
+
+**Attach:** `~/tile-previews/rushHour-market-wall.png` — the market's walled cell, for frame and how much of the square it fills only
+
+```
+Square, exactly one by one, as the reference. Do not re-compose it into a landscape or a portrait.
+Top-down orthographic game sprite, seen straight down, zero perspective, zero foreshortening. Completely
+flat omnidirectional lighting: no cast shadow, no drop shadow, no highlight favouring any one side — the
+image must look the same when rotated 90 degrees.
+ONE object: a dense clump of LIVING papyrus growing up out of the shallows, seen from directly above. From
+above it is round: a mass of green stems crowded together, each topped by a spreading fan-shaped tuft of
+fine green threads, the tufts overlapping into one thick rosette, with a ring of dark wet mud and old brown
+stalks at its foot. It is ROOTED and IMMOVABLE, a plant standing in the river bed. It must read as a
+different kind of thing from the boats on the board: NOT cut reeds, NOT bundled, NOT dry, no cord, no rope,
+no boat shape, nothing long or rectangular, nothing that looks liftable or carried.
+It fills the square: round, touching all four sides, magenta only in the four corners.
+Living green #4f6b34, fresh tufts #7a8f45, shaded stems #34491f, mud and old stalks #3b3324. Green and
+alive, clearly not the dry straw of a reed boat. Nothing lighter than #a7b36a, nothing darker than
+#1e2614.
+HAND-PAINTED digital art: matte, visible soft brush texture, fine grit, forms modelled with soft shading.
+Painted rather than drawn.
+NO OUTLINES ANYWHERE — no black contour around anything, no ink, no cel shading, no vector look.
+Solid magenta background #FF00FF in the corners around the object: no water, no ground, no shadow under it,
+no gradient, no vignette, no border, no text, no watermark.
+THE ATTACHED IMAGE IS FOR FRAME AND HOW MUCH OF THE SQUARE IT FILLS ONLY. Do NOT take its colours, its
+stone or its subject from it: that is a block of masonry, and this is a growing plant.
+```
+
+**Import:** `magick art/masters/rushHour/harbour/wall.png -fuzz 20% -transparent '#ff00ff' -channel RB -fx 'u-max(0,min(r,b)-g)' +channel -trim +repage -resize '256x256!' -quality 80 src/assets/rushHour/harbour/wall.webp`
