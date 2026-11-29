@@ -1707,7 +1707,7 @@
   "torch": {
     "name": "La antorcha",
     "invitation": "Prender la antorcha",
-    "goal": "Una antorcha apagada. Cuando se prende, ya no se puede apagar.",
+    "goal": "Una antorcha apagada. Tú no puedes apagarla, pero el agua sí.",
     "lit": "La antorcha está encendida."
   },
   "gateFace": {

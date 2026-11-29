@@ -25,6 +25,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - Pinch-zooming the camp on iPhone no longer crashes the browser.
+- A shut door can no longer be walked through when the ground behind it was explored before.
 
 ## 0.48.4 - 2026-11-23
 

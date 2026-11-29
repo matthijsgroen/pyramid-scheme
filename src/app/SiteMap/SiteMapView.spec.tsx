@@ -1,7 +1,8 @@
 // @vitest-environment jsdom
 import { act, render, fireEvent, screen } from "@testing-library/react"
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
-import { SiteMapView, approachCells, cornerRockRun, cornerRocksFor, nodeSpritesFor, wallItemsFor } from "./SiteMapView"
+import { approachCells } from "@/game/gridNavigation"
+import { SiteMapView, cornerRockRun, cornerRocksFor, nodeSpritesFor, wallItemsFor } from "./SiteMapView"
 import { allFloorRects, buildRoomClaims, cellStone, tileRegionsFor } from "./roomClaims"
 import { grassMatsFor } from "./floorScatter"
 import { footprintPath } from "./tileRegions"

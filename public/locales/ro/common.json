@@ -1679,7 +1679,7 @@
   "torch": {
     "name": "Torța",
     "invitation": "Aprinde torța",
-    "goal": "O torță stinsă. Odată aprinsă, nu se mai poate stinge.",
+    "goal": "O torță stinsă. Tu nu o poți stinge, dar apa poate.",
     "lit": "Torța arde."
   },
   "gateFace": {

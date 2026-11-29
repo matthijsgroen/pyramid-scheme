@@ -1679,7 +1679,7 @@
   "torch": {
     "name": "Baklja",
     "invitation": "Upali baklju",
-    "goal": "Neupaljena baklja. Kad jednom gori, više se ne može ugasiti.",
+    "goal": "Neupaljena baklja. Ti je ne možeš ugasiti, ali voda može.",
     "lit": "Baklja gori."
   },
   "gateFace": {

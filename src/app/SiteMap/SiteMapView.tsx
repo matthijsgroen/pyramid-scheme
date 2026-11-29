@@ -1,4 +1,5 @@
 import { Fragment, useCallback, useEffect, useMemo, useState, type ReactElement, type ReactNode } from "react"
+import { approachCells } from "@/game/gridNavigation"
 import { playSound } from "@/app/audio/audio"
 import { CORE_SOUNDS } from "@/app/audio/coreSounds"
 import type {
@@ -267,37 +268,6 @@ const StandingLayer = ({ sprites, walls }: { sprites: readonly StandingSprite[];
     })}
   </>
 )
-
-/** For every cell, the cell you came FROM walking out of the floor's entrance — so a node can be drawn
- * on its own approach rather than on itself. Built once per floor and only when something asks, because
- * only the gates do.
- *
- * A GATE'S LEAF STANDS IN THE PASSAGE IT SHUTS, one cell in front of the gate's own square, which is
- * where a door is: between you and what it keeps you from. Every gate in the world is a CUT — nothing
- * behind one is reachable another way — and the explorer is halted on this very cell rather than walked
- * through it (`useSiteNavigation`), so the leaf and the player meet face to face.
- */
-// eslint-disable-next-line react-refresh/only-export-components -- pure function over the grid, exported so tests can assert on cells
-export const approachCells = (grid: FloorGrid): Map<string, readonly [number, number]> => {
-  const from = new Map<string, readonly [number, number]>()
-  const seen = new Set([`${grid.entrancePos[0]},${grid.entrancePos[1]}`])
-  const queue: Array<readonly [number, number]> = [grid.entrancePos]
-  for (let i = 0; i < queue.length; i++) {
-    const [r, c] = queue[i]
-    const cell = grid.cells[r]?.[c]
-    if (!cell || cell.type === "empty") continue
-    for (const dir of cell.dirs) {
-      const [dr, dc] = DIR_MOVES[dir]
-      const next = [r + dr, c + dc] as const
-      const key = `${next[0]},${next[1]}`
-      if (seen.has(key)) continue
-      seen.add(key)
-      from.set(key, [r, c])
-      queue.push(next)
-    }
-  }
-  return from
-}
 
 /**
  * Which seam of a gate's cell its leaf hangs in, as a step from that cell. THE BARS FACE THE POCKET, NOT AWAY FROM

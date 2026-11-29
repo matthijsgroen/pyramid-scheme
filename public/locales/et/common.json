@@ -1549,7 +1549,7 @@
   "torch": {
     "name": "Tõrvik",
     "invitation": "Süüta tõrvik",
-    "goal": "Süütamata tõrvik. Kui see kord põleb, ei saa seda enam kustutada.",
+    "goal": "Süütamata tõrvik. Ise sa seda kustutada ei saa, aga vesi saab.",
     "lit": "Tõrvik põleb."
   },
   "gateFace": {

@@ -1549,7 +1549,7 @@
   "torch": {
     "name": "Soihtu",
     "invitation": "Sytytä soihtu",
-    "goal": "Sammunut soihtu. Kun se palaa, sitä ei voi enää sammuttaa.",
+    "goal": "Sammunut soihtu. Itse et voi sammuttaa sitä, mutta vesi voi.",
     "lit": "Soihtu palaa."
   },
   "gateFace": {

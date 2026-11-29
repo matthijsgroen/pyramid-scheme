@@ -1795,7 +1795,7 @@
   "torch": {
     "name": "Fakľa",
     "invitation": "Zapáľ fakľu",
-    "goal": "Nezapálená fakľa. Keď raz horí, už sa nedá zahasiť.",
+    "goal": "Nezapálená fakľa. Sám ju neuhasíš, ale voda áno.",
     "lit": "Fakľa horí."
   },
   "gateFace": {

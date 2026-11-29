@@ -1549,7 +1549,7 @@
   "torch": {
     "name": "Meşale",
     "invitation": "Meşaleyi yak",
-    "goal": "Yanmayan bir meşale. Bir kez yanınca bir daha söndürülemez.",
+    "goal": "Yanmayan bir meşale. Sen söndüremezsin ama su söndürebilir.",
     "lit": "Meşale yanıyor."
   },
   "gateFace": {

@@ -1556,7 +1556,7 @@
   "torch": {
     "name": "A fáklya",
     "invitation": "Gyújtsd meg a fáklyát",
-    "goal": "Egy meggyújtatlan fáklya. Ha egyszer ég, nem lehet többé eloltani.",
+    "goal": "Egy meggyújtatlan fáklya. Te nem tudod eloltani, de a víz igen.",
     "lit": "A fáklya ég."
   },
   "gateFace": {

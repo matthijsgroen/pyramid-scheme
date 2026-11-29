@@ -1549,7 +1549,7 @@
   "torch": {
     "name": "Fakkelen",
     "invitation": "Tenn fakkelen",
-    "goal": "En fakkel som ikke er tent. Når den først brenner, kan den ikke slukkes igjen.",
+    "goal": "En fakkel som ikke er tent. Du kan ikke slukke den selv, men vann kan.",
     "lit": "Fakkelen brenner."
   },
   "gateFace": {

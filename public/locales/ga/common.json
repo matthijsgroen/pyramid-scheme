@@ -1946,7 +1946,7 @@
   "torch": {
     "name": "An Tóirse",
     "invitation": "Las an tóirse",
-    "goal": "Tóirse gan lasadh. Nuair a bhíonn sé ar lasadh, ní féidir é a mhúchadh arís.",
+    "goal": "Tóirse gan lasadh. Ní féidir leat féin é a mhúchadh, ach is féidir le huisce.",
     "lit": "Tá an tóirse ar lasadh."
   },
   "gateFace": {

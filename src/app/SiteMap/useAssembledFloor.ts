@@ -4,11 +4,10 @@ import { openDoorsFor, openWaysOut } from "@/game/mechanismDoors"
 import type { SequenceRead } from "@/game/sequenceReads"
 import { withGateFaces, withoutUnpairedMarks } from "@/game/gateFace"
 import { DOOR_FACE_ROLE } from "@/game/encounterFallback"
-import { completeCell, isSealedWayOut } from "@/game/gridNavigation"
+import { completeCell, isSealedWayOut, isShutLockDoor } from "@/game/gridNavigation"
 import type { Direction, FloorConfig, FloorGrid, GridCell, TombKeyReward } from "@/game/siteTypes"
 import { resolveEncounter, getFamilyPlugin } from "@/app/families/familyRegistry"
 import type { ResolveKeyRequirements } from "@/game/siteAssembler"
-import { OBSTACLE_KEY_PREFIX } from "@/game/cellSlot"
 import { resolveOneWayRealisation } from "@/mods/allOneWayRealisations"
 import { resolvePassageRealisation } from "@/mods/allPassageRealisations"
 import { resolveRegionBarrierRealisation } from "@/mods/allRegionBarrierRealisations"
@@ -102,12 +101,8 @@ export const applyExplored = (
 ): FloorGrid => {
   const named = (r: number, c: number): boolean => savedAsExplored(grid, floor, exploredCells, r, c)
 
-  const isShutObstacleGate = (cell: GridCell): boolean =>
-    cell.type === "room" &&
-    (cell.tags?.includes("gate") ?? false) &&
-    cell.requiredKeyId !== undefined &&
-    cell.requiredKeyId.startsWith(OBSTACLE_KEY_PREFIX) &&
-    !openGateKeys.has(cell.requiredKeyId)
+  // A grid its open doors were not yet carved out of (`openWaysOut`) still names them by key.
+  const isShutObstacleGate = (cell: GridCell): boolean => isShutLockDoor(cell) && !openGateKeys.has(cell.requiredKeyId)
 
   const highWater = new Map<string, number>()
   // The furthest a shut obstacle gate lets the blind fill below reach, per section — Infinity where a

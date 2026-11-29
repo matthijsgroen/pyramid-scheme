@@ -1570,7 +1570,7 @@
   "torch": {
     "name": "Zuzia",
     "invitation": "Piztu zuzia",
-    "goal": "Itzalitako zuzi bat. Behin pizten denean, ezin da berriz itzali.",
+    "goal": "Itzalitako zuzi bat. Zuk ezin duzu itzali, baina urak bai.",
     "lit": "Zuzia piztuta dago."
   },
   "gateFace": {

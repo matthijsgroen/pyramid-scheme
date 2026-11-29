@@ -1584,7 +1584,7 @@
   "torch": {
     "name": "O facho",
     "invitation": "Acender o facho",
-    "goal": "Un facho apagado. Unha vez que arde, xa non se pode apagar.",
+    "goal": "Un facho apagado. Ti non o podes apagar, pero a auga si.",
     "lit": "O facho está ardendo."
   },
   "gateFace": {

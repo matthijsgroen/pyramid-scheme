@@ -1563,7 +1563,7 @@
   "torch": {
     "name": "Faklen",
     "invitation": "Tænd faklen",
-    "goal": "En fakkel, der ikke er tændt. Når den først brænder, kan den ikke slukkes igen.",
+    "goal": "En fakkel, der ikke er tændt. Du kan ikke selv slukke den, men vand kan.",
     "lit": "Faklen brænder."
   },
   "gateFace": {

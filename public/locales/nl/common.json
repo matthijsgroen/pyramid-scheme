@@ -1581,7 +1581,7 @@
   "torch": {
     "name": "De Fakkel",
     "invitation": "Steek de fakkel aan",
-    "goal": "Een onaangestoken fakkel. Als hij eenmaal brandt, kun je hem niet meer doven.",
+    "goal": "Een onaangestoken fakkel. Zelf doof je hem niet, water wel.",
     "lit": "De fakkel brandt."
   },
   "gateFace": {

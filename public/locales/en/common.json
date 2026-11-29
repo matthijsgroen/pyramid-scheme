@@ -1581,7 +1581,7 @@
   "torch": {
     "name": "The Torch",
     "invitation": "Light the torch",
-    "goal": "An unlit torch. Once it burns it cannot be put out again.",
+    "goal": "An unlit torch. You cannot put it out yourself, but water can.",
     "lit": "The torch is burning."
   },
   "gateFace": {

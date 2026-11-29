@@ -1795,7 +1795,7 @@
   "torch": {
     "name": "Pochodeň",
     "invitation": "Zapálit pochodeň",
-    "goal": "Nezapálená pochodeň. Jakmile hoří, už se nedá uhasit.",
+    "goal": "Nezapálená pochodeň. Sám ji neuhasíš, ale voda ano.",
     "lit": "Pochodeň hoří."
   },
   "gateFace": {

@@ -1679,7 +1679,7 @@
   "torch": {
     "name": "Lāpa",
     "invitation": "Aizdegt lāpu",
-    "goal": "Neaizdegta lāpa. Kad tā deg, to vairs nevar nodzēst.",
+    "goal": "Neaizdegta lāpa. Pats tu to nevari nodzēst, bet ūdens var.",
     "lit": "Lāpa deg."
   },
   "gateFace": {

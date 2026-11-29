@@ -1556,7 +1556,7 @@
   "torch": {
     "name": "Pishtari",
     "invitation": "Ndize pishtarin",
-    "goal": "Një pishtar i pandezur. Kur të digjet, nuk mund të shuhet më.",
+    "goal": "Një pishtar i pandezur. Ti nuk mund ta shuash, por uji mundet.",
     "lit": "Pishtari po digjet."
   },
   "gateFace": {

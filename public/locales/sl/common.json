@@ -1795,7 +1795,7 @@
   "torch": {
     "name": "Bakla",
     "invitation": "Prižgi baklo",
-    "goal": "Neprižgana bakla. Ko enkrat gori, je ne moreš več ugasniti.",
+    "goal": "Neprižgana bakla. Sam je ne moreš ugasniti, voda pa lahko.",
     "lit": "Bakla gori."
   },
   "gateFace": {

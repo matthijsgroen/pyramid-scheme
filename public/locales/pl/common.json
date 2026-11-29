@@ -1802,7 +1802,7 @@
   "torch": {
     "name": "Pochodnia",
     "invitation": "Zapal pochodnię",
-    "goal": "Niezapalona pochodnia. Kiedy już zapłonie, nie da się jej zgasić.",
+    "goal": "Niezapalona pochodnia. Sam jej nie zgasisz, ale woda tak.",
     "lit": "Pochodnia płonie."
   },
   "gateFace": {
