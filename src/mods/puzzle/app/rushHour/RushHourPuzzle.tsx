@@ -19,6 +19,8 @@ import { RushHourBoard } from "./RushHourBoard"
 import { RushHourRules } from "./RushHourRules"
 import { useRushHourControls } from "./rushHourControls"
 import { skinFor } from "./skins"
+import { playSound } from "@/app/audio/audio"
+import { BOAT_SPLASH_SOUND } from "../sounds"
 
 type Props = {
   puzzle: RushHourPuzzleData
@@ -52,6 +54,8 @@ export const RushHourPuzzle: FC<Props> = ({ puzzle, difficulty, role, theme, roo
    * letting it go is one move, a drag's and a held key's alike, so one undo takes the whole of it back.
    */
   const gesture = useRef<"none" | "open" | "moved">("none")
+  /** The board as it stood when a piece was taken in hand, so letting go can tell whether it moved. */
+  const grabbedAt = useRef("")
 
   /**
    * The hint as it was when the player asked, which is also what gates the search: nothing is built
@@ -112,6 +116,7 @@ export const RushHourPuzzle: FC<Props> = ({ puzzle, difficulty, role, theme, roo
           boardInput={boardInput}
           onGrab={() => {
             gesture.current = "open"
+            grabbedAt.current = stateKey(state)
           }}
           onSlide={(index, offset) => {
             if (finished) return // the piece is leaving; nothing may change under the run
@@ -124,6 +129,10 @@ export const RushHourPuzzle: FC<Props> = ({ puzzle, difficulty, role, theme, roo
             setPast(stack => (sameMove ? [...stack.slice(0, -1), moved] : [...stack, moved]))
           }}
           onRelease={() => {
+            // A boat that ended somewhere new settles into the water with a splash, pitched a little
+            // differently each time so a run of moves does not sound mechanical.
+            if (skin.wake && stateKey(state) !== grabbedAt.current)
+              playSound(BOAT_SPLASH_SOUND, { playbackRate: 0.9 + Math.random() * 0.2 })
             // A piece put back where it was taken from made no move.
             if (gesture.current === "moved")
               setPast(stack =>
