@@ -29,6 +29,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Sound effects on iPhone play from the start, without first switching the music on.
 - The canister hint no longer crashes when the amount asked for is a canister’s own size.
 - Pinch-zooming the camp on iPhone no longer crashes the browser.
 - A shut door can no longer be walked through when the ground behind it was explored before.
