@@ -1083,11 +1083,13 @@
   "rushHour": {
     "name": {
       "default": "Blokeoa",
-      "market": "Kale blokeatua"
+      "market": "Kale blokeatua",
+      "quay": "Moila beteta"
     },
     "goal": {
       "default": "Atera zure blokea eskuineko zulotik.",
-      "market": "Atera zure lera kalearen amaierako zulotik."
+      "market": "Atera zure lera kalearen amaierako zulotik.",
+      "quay": "Atera zure txalupa moilaren amaierako zulotik."
     },
     "rules": {
       "default": {
@@ -1097,6 +1099,10 @@
       "market": {
         "lanes": "Lera bat dagoen bidetik bakarrik irristatzen da: inoiz ez alboka, inoiz ez kaletik kanpora.",
         "shove": "Bultzatu lera bat bere bidetik. Zerbait bidean dagoen lekuan gelditzen da."
+      },
+      "quay": {
+        "lanes": "Gabarra bat dagoen bidetik bakarrik irristatzen da: inoiz ez alboka, inoiz ez moilatik haratago.",
+        "shove": "Bultzatu gabarra bat bere bidetik. Zerbait bidean dagoen lekuan gelditzen da."
       }
     },
     "hint": {
@@ -1122,6 +1128,18 @@
           "right": "Bultzatu eskuinera, eraztuneraino.",
           "up": "Bultzatu kalean gora, eraztuneraino.",
           "down": "Bultzatu kalean behera, eraztuneraino."
+        }
+      },
+      "quay": {
+        "drive": "Zure txalupa aurreko ura libre dago hara arte.",
+        "back": "Aurrean ezer ez da mugituko. Egin atzera zure txalupa lehenik.",
+        "clear": "Gabarra hori irteteko bidearen zeharka dago.",
+        "room": "Ezer ezin da mugitu hori mugitu arte.",
+        "push": {
+          "left": "Bultzatu ezkerrera, eraztuneraino.",
+          "right": "Bultzatu eskuinera, eraztuneraino.",
+          "up": "Bultzatu gora, eraztuneraino.",
+          "down": "Bultzatu behera, eraztuneraino."
         }
       }
     },

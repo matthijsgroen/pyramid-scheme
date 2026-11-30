@@ -1083,11 +1083,13 @@
   "rushHour": {
     "name": {
       "default": "Umferðarteppan",
-      "market": "Stíflaða gatan"
+      "market": "Stíflaða gatan",
+      "quay": "Fulla bryggjan"
     },
     "goal": {
       "default": "Komdu þínum eigin kubbi út um opið til hægri.",
-      "market": "Komdu þínum eigin sleða út um opið við enda götunnar."
+      "market": "Komdu þínum eigin sleða út um opið við enda götunnar.",
+      "quay": "Stýrðu þínum eigin bát út um opið við enda bryggjunnar."
     },
     "rules": {
       "default": {
@@ -1097,6 +1099,10 @@
       "market": {
         "lanes": "Sleði rennur aðeins eftir brautinni sem hann stendur á. Aldrei til hliðar og aldrei út úr götunni.",
         "shove": "Ýttu sleða eftir brautinni hans. Hann stoppar þar sem eitthvað er fyrir."
+      },
+      "quay": {
+        "lanes": "Pramma rekur aðeins eftir brautinni sem hann liggur á. Aldrei til hliðar og aldrei út fyrir bryggjuna.",
+        "shove": "Ýttu pramma eftir brautinni hans. Hann stoppar þar sem eitthvað er fyrir."
       }
     },
     "hint": {
@@ -1122,6 +1128,18 @@
           "right": "Ýttu honum til hægri, alveg að hringnum.",
           "up": "Ýttu honum upp götuna, alveg að hringnum.",
           "down": "Ýttu honum niður götuna, alveg að hringnum."
+        }
+      },
+      "quay": {
+        "drive": "Vatnið fram undan bátnum þínum er greitt svona langt.",
+        "back": "Ekkert fram undan gefur eftir. Bakkaðu þínum eigin bát fyrst.",
+        "clear": "Þessi prammi liggur þvert á brautina sem þú ferð út um.",
+        "room": "Ekkert getur færst fyrr en þessi er færður.",
+        "push": {
+          "left": "Ýttu honum til vinstri, alveg að hringnum.",
+          "right": "Ýttu honum til hægri, alveg að hringnum.",
+          "up": "Ýttu honum upp, alveg að hringnum.",
+          "down": "Ýttu honum niður, alveg að hringnum."
         }
       }
     },

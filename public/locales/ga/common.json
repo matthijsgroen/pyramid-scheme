@@ -1419,11 +1419,13 @@
   "rushHour": {
     "name": {
       "default": "An Bac",
-      "market": "An Lána Blocáilte"
+      "market": "An Lána Blocáilte",
+      "quay": "An Ché Plódaithe"
     },
     "goal": {
       "default": "Faigh do bhloc féin amach tríd an mbearna ar dheis.",
-      "market": "Faigh do charr sleamhnáin féin amach tríd an mbearna ag deireadh na sráide."
+      "market": "Faigh do charr sleamhnáin féin amach tríd an mbearna ag deireadh na sráide.",
+      "quay": "Stiúir do bhád féin amach tríd an mbearna ag deireadh na cé."
     },
     "rules": {
       "default": {
@@ -1433,6 +1435,10 @@
       "market": {
         "lanes": "Ní shleamhnaíonn carr sleamhnáin ach ar feadh an lána ina seasann sé — ní i leataobh riamh, ní amach as an tsráid riamh.",
         "shove": "Brúigh carr sleamhnáin ar feadh a lána. Stopann sé áit a bhfuil rud éigin sa bhealach."
+      },
+      "quay": {
+        "lanes": "Ní shnámhann bárc ach ar feadh an lána ina luíonn sí — ní i leataobh riamh, ní thar an gcé riamh.",
+        "shove": "Brúigh bárc ar feadh a lána. Stopann sí áit a bhfuil rud éigin sa bhealach."
       }
     },
     "hint": {
@@ -1458,6 +1464,18 @@
           "right": "Brúigh ar dheis é, chomh fada leis an bhfáinne.",
           "up": "Brúigh suas an tsráid é, chomh fada leis an bhfáinne.",
           "down": "Brúigh síos an tsráid é, chomh fada leis an bhfáinne."
+        }
+      },
+      "quay": {
+        "drive": "Tá an t-uisce roimh do bhád glan chomh fada sin.",
+        "back": "Ní bhogfaidh aon rud romhat. Cúlaigh do bhád féin ar dtús.",
+        "clear": "Tá an bhárc sin trasna an lána a n-imíonn tú air.",
+        "room": "Ní féidir le haon rud bogadh go dtí go mbogtar an ceann sin.",
+        "push": {
+          "left": "Brúigh ar chlé í, chomh fada leis an bhfáinne.",
+          "right": "Brúigh ar dheis í, chomh fada leis an bhfáinne.",
+          "up": "Brúigh suas í, chomh fada leis an bhfáinne.",
+          "down": "Brúigh síos í, chomh fada leis an bhfáinne."
         }
       }
     },

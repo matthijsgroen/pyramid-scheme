@@ -1083,11 +1083,13 @@
   "rushHour": {
     "name": {
       "default": "De Blokkade",
-      "market": "De Fersperre Steech"
+      "market": "De Fersperre Steech",
+      "quay": "De Folle Kade"
     },
     "goal": {
       "default": "Krij dyn eigen blok nei de iepening rjochts.",
-      "market": "Wurkje dyn eigen slide troch de iepening oan 'e ein fan de strjitte nei bûten."
+      "market": "Wurkje dyn eigen slide troch de iepening oan 'e ein fan de strjitte nei bûten.",
+      "quay": "Stjoer dyn eigen boat troch de iepening oan 'e ein fan de kade nei bûten."
     },
     "rules": {
       "default": {
@@ -1097,6 +1099,10 @@
       "market": {
         "lanes": "In slide skowt allinnich oer de baan dêr't er yn stiet — nea op side, nea de strjitte út.",
         "shove": "Triuw in slide lâns syn baan. Hy stopet dêr't wat yn 'e wei stiet."
+      },
+      "quay": {
+        "lanes": "In praam driuwt allinnich oer de baan dêr't er yn leit — nea op side, nea foarby de kade.",
+        "shove": "Triuw in praam lâns syn baan. Hy stopet dêr't wat yn 'e wei leit."
       }
     },
     "hint": {
@@ -1122,6 +1128,18 @@
           "right": "Triuw him nei rjochts, oant de ring ta.",
           "up": "Triuw him de strjitte op, oant de ring ta.",
           "down": "Triuw him de strjitte ôf, oant de ring ta."
+        }
+      },
+      "quay": {
+        "drive": "Sa fier is it wetter foar dyn boat frij.",
+        "back": "Foarút giet it net. Lûk dyn eigen boat earst werom.",
+        "clear": "Dy praam leit dwers yn 'e baan dêr'tst troch moatst.",
+        "room": "Der kin neat wike salang't dy dêr leit.",
+        "push": {
+          "left": "Triuw him nei links, oant de ring ta.",
+          "right": "Triuw him nei rjochts, oant de ring ta.",
+          "up": "Triuw him omheech, oant de ring ta.",
+          "down": "Triuw him omleech, oant de ring ta."
         }
       }
     },

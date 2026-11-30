@@ -1083,11 +1083,13 @@
   "rushHour": {
     "name": {
       "default": "Engel",
-      "market": "Tıkalı Sokak"
+      "market": "Tıkalı Sokak",
+      "quay": "Kalabalık Rıhtım"
     },
     "goal": {
       "default": "Kendi bloğunu sağdaki boşluktan dışarı çıkar.",
-      "market": "Kendi kızağını sokağın sonundaki boşluktan dışarı çıkar."
+      "market": "Kendi kızağını sokağın sonundaki boşluktan dışarı çıkar.",
+      "quay": "Kendi tekneni rıhtımın sonundaki boşluktan dışarı çıkar."
     },
     "rules": {
       "default": {
@@ -1097,6 +1099,10 @@
       "market": {
         "lanes": "Bir kızak sadece durduğu yolda kayar. Asla yana gitmez, asla sokaktan çıkmaz.",
         "shove": "Bir kızağı kendi yolu boyunca it. Önüne bir şey çıkınca durur."
+      },
+      "quay": {
+        "lanes": "Bir mavna sadece yattığı yolda kayar. Asla yana gitmez, asla rıhtımın ötesine geçmez.",
+        "shove": "Bir mavnayı kendi yolu boyunca it. Önüne bir şey çıkınca durur."
       }
     },
     "hint": {
@@ -1122,6 +1128,18 @@
           "right": "Onu halkaya kadar sağa it.",
           "up": "Onu halkaya kadar sokağın yukarısına it.",
           "down": "Onu halkaya kadar sokağın aşağısına it."
+        }
+      },
+      "quay": {
+        "drive": "Teknenin önündeki su oraya kadar açık.",
+        "back": "Öndeki hiçbir şey yerinden oynamıyor. Önce kendi tekneni geri çek.",
+        "clear": "O mavna, çıkacağın yolun önünü kesiyor.",
+        "room": "O kaydırılmadan hiçbir şey kımıldayamaz.",
+        "push": {
+          "left": "Onu halkaya kadar sola it.",
+          "right": "Onu halkaya kadar sağa it.",
+          "up": "Onu halkaya kadar yukarı it.",
+          "down": "Onu halkaya kadar aşağı it."
         }
       }
     },

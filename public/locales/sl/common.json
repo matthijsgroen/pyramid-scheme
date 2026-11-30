@@ -1307,11 +1307,13 @@
   "rushHour": {
     "name": {
       "default": "Blokada",
-      "market": "Zaprta ulica"
+      "market": "Zaprta ulica",
+      "quay": "Natrpani pomol"
     },
     "goal": {
       "default": "Spravi svoj kamen ven skozi odprtino na desni.",
-      "market": "Spravi svoje sani ven skozi odprtino na koncu ulice."
+      "market": "Spravi svoje sani ven skozi odprtino na koncu ulice.",
+      "quay": "Spravi svoj čoln ven skozi odprtino na koncu pomola."
     },
     "rules": {
       "default": {
@@ -1321,6 +1323,10 @@
       "market": {
         "lanes": "Sani drsijo samo po progi, na kateri stojijo – nikoli vstran in nikoli z ulice.",
         "shove": "Porini sani po njihovem tiru. Ustavijo se tam, kjer je nekaj na poti."
+      },
+      "quay": {
+        "lanes": "Barža pluje samo po progi, v kateri leži – nikoli vstran in nikoli mimo pomola.",
+        "shove": "Porini baržo po njenem tiru. Ustavi se tam, kjer je nekaj na poti."
       }
     },
     "hint": {
@@ -1346,6 +1352,18 @@
           "right": "Porini ga desno, do obročka.",
           "up": "Porini ga gor po ulici, do obročka.",
           "down": "Porini ga dol po ulici, do obročka."
+        }
+      },
+      "quay": {
+        "drive": "Voda pred tvojim čolnom je prosta do tja.",
+        "back": "Nič pred tabo se ne umakne. Najprej svoj čoln pomakni nazaj.",
+        "clear": "Ta barža leži čez progo, po kateri greš ven.",
+        "room": "Nič se ne more premakniti, dokler ne premakneš te.",
+        "push": {
+          "left": "Porini jo levo, do obročka.",
+          "right": "Porini jo desno, do obročka.",
+          "up": "Porini jo gor, do obročka.",
+          "down": "Porini jo dol, do obročka."
         }
       }
     },

@@ -1195,11 +1195,13 @@
   "rushHour": {
     "name": {
       "default": "Blokāde",
-      "market": "Aizsprostotā iela"
+      "market": "Aizsprostotā iela",
+      "quay": "Pārpildītā krastmala"
     },
     "goal": {
       "default": "Izdabū savu bluķi ārā pa spraugu labajā pusē.",
-      "market": "Izdabū savas ragavas ārā pa spraugu ielas galā."
+      "market": "Izdabū savas ragavas ārā pa spraugu ielas galā.",
+      "quay": "Izvadi savu laivu ārā pa spraugu krastmalas galā."
     },
     "rules": {
       "default": {
@@ -1209,6 +1211,10 @@
       "market": {
         "lanes": "Ragavas slīd tikai pa joslu, kurā tās stāv — nekad uz sāniem, nekad ārā no ielas.",
         "shove": "Pastum ragavas pa to joslu. Tās apstājas, kur kaut kas ir ceļā."
+      },
+      "quay": {
+        "lanes": "Barža slīd tikai pa joslu, kurā tā guļ — nekad uz sāniem, nekad garām krastmalai.",
+        "shove": "Pastum baržu pa tās joslu. Tā apstājas, kur kaut kas ir ceļā."
       }
     },
     "hint": {
@@ -1234,6 +1240,18 @@
           "right": "Pastum to pa labi, līdz aplim.",
           "up": "Pastum to augšup pa ielu, līdz aplim.",
           "down": "Pastum to lejup pa ielu, līdz aplim."
+        }
+      },
+      "quay": {
+        "drive": "Ūdens tavai laivai priekšā ir brīvs līdz turienei.",
+        "back": "Priekšā nekas nepadosies. Vispirms pavirzi savu laivu atpakaļ.",
+        "clear": "Tā barža guļ šķērsām joslai, pa kuru tu brauksi ārā.",
+        "room": "Nekas nevar pakustēties, kamēr tā nav pārvietota.",
+        "push": {
+          "left": "Pastum to pa kreisi, līdz aplim.",
+          "right": "Pastum to pa labi, līdz aplim.",
+          "up": "Pastum to augšup, līdz aplim.",
+          "down": "Pastum to lejup, līdz aplim."
         }
       }
     },

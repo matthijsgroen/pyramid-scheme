@@ -1083,11 +1083,13 @@
   "rushHour": {
     "name": {
       "default": "O bloqueo",
-      "market": "A rúa atascada"
+      "market": "A rúa atascada",
+      "quay": "O peirao atestado"
     },
     "goal": {
       "default": "Saca o teu bloque polo oco da dereita.",
-      "market": "Saca o teu trineo polo oco do final da rúa."
+      "market": "Saca o teu trineo polo oco do final da rúa.",
+      "quay": "Saca a túa barca polo oco do final do peirao."
     },
     "rules": {
       "default": {
@@ -1097,6 +1099,10 @@
       "market": {
         "lanes": "Un trineo só esvara polo carril onde está: nunca de lado, nunca fóra da rúa.",
         "shove": "Empuxa un trineo polo seu carril. Para onde hai algo no medio."
+      },
+      "quay": {
+        "lanes": "Unha gabarra só esvara polo carril onde está: nunca de lado, nunca máis alá do peirao.",
+        "shove": "Empuxa unha gabarra polo seu carril. Para onde hai algo no medio."
       }
     },
     "hint": {
@@ -1122,6 +1128,18 @@
           "right": "Empúxao á dereita, ata o aro.",
           "up": "Empúxao rúa arriba, ata o aro.",
           "down": "Empúxao rúa abaixo, ata o aro."
+        }
+      },
+      "quay": {
+        "drive": "A auga diante da túa barca está libre ata aí.",
+        "back": "Diante non se move nada. Primeiro leva a túa barca cara atrás.",
+        "clear": "Esa gabarra está atravesada no carril polo que tes que saír.",
+        "room": "Nada se pode mover ata que se aparte esa.",
+        "push": {
+          "left": "Empúxaa á esquerda, ata o aro.",
+          "right": "Empúxaa á dereita, ata o aro.",
+          "up": "Empúxaa cara arriba, ata o aro.",
+          "down": "Empúxaa cara abaixo, ata o aro."
         }
       }
     },

@@ -1195,11 +1195,13 @@
   "rushHour": {
     "name": {
       "default": "El bloqueig",
-      "market": "El carrer embussat"
+      "market": "El carrer embussat",
+      "quay": "El moll atapeït"
     },
     "goal": {
       "default": "Treu el teu bloc pel forat de la dreta.",
-      "market": "Treu el teu trineu pel forat del final del carrer."
+      "market": "Treu el teu trineu pel forat del final del carrer.",
+      "quay": "Treu la teva barca pel forat del final del moll."
     },
     "rules": {
       "default": {
@@ -1209,6 +1211,10 @@
       "market": {
         "lanes": "Un trineu només llisca pel carril on és: mai de costat, mai fora del carrer.",
         "shove": "Empeny un trineu pel seu carril. S'atura quan troba alguna cosa pel mig."
+      },
+      "quay": {
+        "lanes": "Una gavarra només llisca pel carril on és: mai de costat, mai més enllà del moll.",
+        "shove": "Empeny una gavarra pel seu carril. S'atura quan troba alguna cosa pel mig."
       }
     },
     "hint": {
@@ -1234,6 +1240,18 @@
           "right": "Empeny-la cap a la dreta, fins a l'anella.",
           "up": "Empeny-la carrer amunt, fins a l'anella.",
           "down": "Empeny-la carrer avall, fins a l'anella."
+        }
+      },
+      "quay": {
+        "drive": "Fins aquí l'aigua davant de la teva barca està lliure.",
+        "back": "Res del davant es mourà. Primer fes recular la teva barca.",
+        "clear": "Aquesta gavarra està travessada al carril per on has de sortir.",
+        "room": "Res no es pot moure fins que no apartis aquesta.",
+        "push": {
+          "left": "Empeny-la cap a l'esquerra, fins a l'anella.",
+          "right": "Empeny-la cap a la dreta, fins a l'anella.",
+          "up": "Empeny-la amunt, fins a l'anella.",
+          "down": "Empeny-la avall, fins a l'anella."
         }
       }
     },

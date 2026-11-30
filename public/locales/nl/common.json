@@ -1087,11 +1087,13 @@
   "rushHour": {
     "name": {
       "default": "De Blokkade",
-      "market": "De Versperde Steeg"
+      "market": "De Versperde Steeg",
+      "quay": "De Volle Kade"
     },
     "goal": {
       "default": "Krijg je eigen blok naar de opening rechts.",
-      "market": "Werk je eigen slee door de opening aan het eind van de straat naar buiten."
+      "market": "Werk je eigen slee door de opening aan het eind van de straat naar buiten.",
+      "quay": "Stuur je eigen boot door de opening aan het eind van de kade naar buiten."
     },
     "rules": {
       "default": {
@@ -1101,6 +1103,10 @@
       "market": {
         "lanes": "Een slee schuift alleen over de baan waarin hij staat — nooit zijwaarts, nooit de straat uit.",
         "shove": "Duw een slee langs zijn baan. Hij stopt waar iets in de weg staat."
+      },
+      "quay": {
+        "lanes": "Een schuit drijft alleen langs de baan waarin hij ligt — nooit zijwaarts, nooit voorbij de kade.",
+        "shove": "Duw een schuit langs zijn baan. Hij stopt waar iets in de weg ligt."
       }
     },
     "hint": {
@@ -1126,6 +1132,18 @@
           "right": "Duw hem naar rechts, tot aan de ring.",
           "up": "Duw hem de straat op, tot aan de ring.",
           "down": "Duw hem de straat af, tot aan de ring."
+        }
+      },
+      "quay": {
+        "drive": "Zo ver is het water voor je boot vrij.",
+        "back": "Vooruit gaat het niet. Trek je eigen boot eerst terug.",
+        "clear": "Die schuit ligt dwars in de baan waardoor jij weg moet.",
+        "room": "Er kan niets wijken zolang die daar ligt.",
+        "push": {
+          "left": "Duw hem naar links, tot aan de ring.",
+          "right": "Duw hem naar rechts, tot aan de ring.",
+          "up": "Duw hem omhoog, tot aan de ring.",
+          "down": "Duw hem omlaag, tot aan de ring."
         }
       }
     },

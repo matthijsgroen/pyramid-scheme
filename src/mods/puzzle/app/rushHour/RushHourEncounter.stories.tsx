@@ -51,3 +51,22 @@ export const KeyboardHeld: Story = {
   render: board,
   play: () => press("Enter"),
 }
+
+/**
+ * The quay: barges moored along a stone quay, the face a `water` room wears. Drag a boat and it leaves rings
+ * on the water where it was.
+ */
+export const Quay: Story = {
+  args: { tileset: "junior", children: null },
+  render: () => (
+    <EncounterModal tileset="junior">
+      <RushHourPuzzle
+        puzzle={generateRushHour(1, RUSH_HOUR_CONFIG.expert)}
+        difficulty="expert"
+        role="water"
+        onSolved={() => {}}
+        onCancel={() => {}}
+      />
+    </EncounterModal>
+  ),
+}

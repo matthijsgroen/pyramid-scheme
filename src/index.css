@@ -224,6 +224,19 @@ body {
     }
   }
 
+  /* A ring on the water where a boat has just moved off a cell: it opens and fades, and is gone. */
+  --animate-ripple: ripple 600ms ease-out forwards;
+  @keyframes ripple {
+    0% {
+      transform: scale(0.3);
+      opacity: 0.7;
+    }
+    100% {
+      transform: scale(1.4);
+      opacity: 0;
+    }
+  }
+
   /* A node that finishes by SWELLING as well as brightening — a star catching the light, where the size is
      part of the reading. Not for every skin: on a node that stands for a thing rooted in the ground (a
      basin and its plant) the same motion reads as the board twitching, and those skins use `flare` alone. */

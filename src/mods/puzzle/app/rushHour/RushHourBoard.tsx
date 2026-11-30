@@ -5,6 +5,7 @@ import { useInputLayer } from "@/app/input/useInputLayer"
 import { exitLane, legalRange, type RushHourPuzzle, type RushHourState } from "@/mods/puzzle/game/rushHour/rushHour"
 import type { RushHourSkin } from "./skins"
 import { useRushHourCursor } from "./useRushHourCursor"
+import { useWake } from "./useWake"
 
 type Props = {
   puzzle: RushHourPuzzle
@@ -58,6 +59,7 @@ export const RushHourBoard: FC<Props> = ({
   const [drag, setDrag] = useState<{ index: number; from: number; origin: number } | undefined>()
   const share = 100 / puzzle.size
   const lane = exitLane(puzzle)
+  const wake = useWake(puzzle, state, skin.wake === true)
 
   const keys = useRushHourCursor({ puzzle, state, onGrab, onSlide, onRelease })
   // A held piece hears back (let go) before the shell does (leave); everything else goes through the shell.
@@ -133,6 +135,22 @@ export const RushHourBoard: FC<Props> = ({
                 .join(", "),
               backgroundSize: "auto, 100% 100%",
             }}
+          />
+        ))}
+
+        {/* Rings on the water where a boat has just moved off (useWake.ts). Under the pieces, over the
+          ground; a player who asked for less motion gets none. */}
+        {wake.ripples.map(ripple => (
+          <div
+            key={ripple.id}
+            className="pointer-events-none absolute animate-ripple rounded-full border-2 border-white/70 motion-reduce:hidden"
+            style={{
+              left: `${(ripple.cell % puzzle.size) * share}%`,
+              top: `${Math.floor(ripple.cell / puzzle.size) * share}%`,
+              width: `${share}%`,
+              height: `${share}%`,
+            }}
+            onAnimationEnd={() => wake.done(ripple.id)}
           />
         ))}
 

@@ -1195,11 +1195,13 @@
   "rushHour": {
     "name": {
       "default": "El bloqueo",
-      "market": "La calle atascada"
+      "market": "La calle atascada",
+      "quay": "El muelle abarrotado"
     },
     "goal": {
       "default": "Saca tu bloque por el hueco de la derecha.",
-      "market": "Saca tu trineo por el hueco al final de la calle."
+      "market": "Saca tu trineo por el hueco al final de la calle.",
+      "quay": "Saca tu barca por el hueco al final del muelle."
     },
     "rules": {
       "default": {
@@ -1209,6 +1211,10 @@
       "market": {
         "lanes": "Un trineo solo se desliza por el carril donde está: nunca de lado, nunca fuera de la calle.",
         "shove": "Empuja un trineo por su carril. Se detiene donde algo le estorba."
+      },
+      "quay": {
+        "lanes": "Una barcaza solo se desliza por el carril donde está: nunca de lado, nunca más allá del muelle.",
+        "shove": "Empuja una barcaza por su carril. Se detiene donde algo le estorba."
       }
     },
     "hint": {
@@ -1234,6 +1240,18 @@
           "right": "Empújala a la derecha, hasta el círculo.",
           "up": "Empújala calle arriba, hasta el círculo.",
           "down": "Empújala calle abajo, hasta el círculo."
+        }
+      },
+      "quay": {
+        "drive": "El agua delante de tu barca está libre hasta ahí.",
+        "back": "Nada de enfrente se va a mover. Primero echa tu barca para atrás.",
+        "clear": "Esa barcaza está atravesada en el carril por donde sales.",
+        "room": "Nada se puede mover hasta que muevas esa.",
+        "push": {
+          "left": "Empújala a la izquierda, hasta el círculo.",
+          "right": "Empújala a la derecha, hasta el círculo.",
+          "up": "Empújala hacia arriba, hasta el círculo.",
+          "down": "Empújala hacia abajo, hasta el círculo."
         }
       }
     },

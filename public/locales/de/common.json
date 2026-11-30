@@ -1083,11 +1083,13 @@
   "rushHour": {
     "name": {
       "default": "Die Blockade",
-      "market": "Die verstopfte Gasse"
+      "market": "Die verstopfte Gasse",
+      "quay": "Der volle Kai"
     },
     "goal": {
       "default": "Bring deinen eigenen Block durch die Lücke rechts nach draußen.",
-      "market": "Bring deinen eigenen Schlitten durch die Lücke am Ende der Straße nach draußen."
+      "market": "Bring deinen eigenen Schlitten durch die Lücke am Ende der Straße nach draußen.",
+      "quay": "Steuer dein eigenes Boot durch die Lücke am Ende des Kais nach draußen."
     },
     "rules": {
       "default": {
@@ -1097,6 +1099,10 @@
       "market": {
         "lanes": "Ein Schlitten rutscht nur auf der Bahn, auf der er steht – nie zur Seite, nie aus der Straße hinaus.",
         "shove": "Schieb einen Schlitten in seiner Bahn entlang. Er bleibt stehen, wo etwas im Weg ist."
+      },
+      "quay": {
+        "lanes": "Ein Kahn treibt nur auf der Bahn, in der er liegt – nie zur Seite, nie über den Kai hinaus.",
+        "shove": "Schieb einen Kahn in seiner Bahn entlang. Er bleibt stehen, wo etwas im Weg ist."
       }
     },
     "hint": {
@@ -1122,6 +1128,18 @@
           "right": "Schieb sie nach rechts, bis zum Ring.",
           "up": "Schieb sie die Straße hinauf, bis zum Ring.",
           "down": "Schieb sie die Straße hinunter, bis zum Ring."
+        }
+      },
+      "quay": {
+        "drive": "Das Wasser vor deinem Boot ist bis dahin frei.",
+        "back": "Vorne gibt nichts nach. Schieb dein eigenes Boot erst zurück.",
+        "clear": "Dieser Kahn liegt quer auf der Bahn, auf der du rauswillst.",
+        "room": "Nichts kann sich bewegen, bevor der da weg ist.",
+        "push": {
+          "left": "Schieb ihn nach links, bis zum Ring.",
+          "right": "Schieb ihn nach rechts, bis zum Ring.",
+          "up": "Schieb ihn nach oben, bis zum Ring.",
+          "down": "Schieb ihn nach unten, bis zum Ring."
         }
       }
     },

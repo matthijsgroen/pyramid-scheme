@@ -1195,11 +1195,13 @@
   "rushHour": {
     "name": {
       "default": "Il blocco",
-      "market": "La stradina bloccata"
+      "market": "La stradina bloccata",
+      "quay": "La banchina affollata"
     },
     "goal": {
       "default": "Fai uscire il tuo blocco dal varco a destra.",
-      "market": "Fai uscire la tua slitta dal varco in fondo alla strada."
+      "market": "Fai uscire la tua slitta dal varco in fondo alla strada.",
+      "quay": "Fai uscire la tua barca dal varco in fondo alla banchina."
     },
     "rules": {
       "default": {
@@ -1209,6 +1211,10 @@
       "market": {
         "lanes": "Una slitta scivola solo lungo la corsia dove si trova: mai di lato, mai fuori dalla strada.",
         "shove": "Spingi una slitta lungo la sua corsia. Si ferma dove c'è qualcosa in mezzo."
+      },
+      "quay": {
+        "lanes": "Una chiatta scivola solo lungo la corsia dove si trova: mai di lato, mai oltre la banchina.",
+        "shove": "Spingi una chiatta lungo la sua corsia. Si ferma dove c'è qualcosa in mezzo."
       }
     },
     "hint": {
@@ -1234,6 +1240,18 @@
           "right": "Spingilo a destra, fino all'anello.",
           "up": "Spingilo su per la strada, fino all'anello.",
           "down": "Spingilo giù per la strada, fino all'anello."
+        }
+      },
+      "quay": {
+        "drive": "L'acqua davanti alla tua barca è libera fin lì.",
+        "back": "Davanti non si sposta niente. Prima tira indietro la tua barca.",
+        "clear": "Quella chiatta sta di traverso sulla corsia da cui devi uscire.",
+        "room": "Niente si può spostare finché non si muove quella.",
+        "push": {
+          "left": "Spingila a sinistra, fino all'anello.",
+          "right": "Spingila a destra, fino all'anello.",
+          "up": "Spingila su, fino all'anello.",
+          "down": "Spingila giù, fino all'anello."
         }
       }
     },

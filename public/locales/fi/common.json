@@ -1083,11 +1083,13 @@
   "rushHour": {
     "name": {
       "default": "Saarto",
-      "market": "Tukossa oleva kuja"
+      "market": "Tukossa oleva kuja",
+      "quay": "Ruuhkainen laituri"
     },
     "goal": {
       "default": "Saa oma palikkasi ulos oikealla olevasta aukosta.",
-      "market": "Saa oma rekesi ulos kadun päässä olevasta aukosta."
+      "market": "Saa oma rekesi ulos kadun päässä olevasta aukosta.",
+      "quay": "Ohjaa oma veneesi ulos laiturin päässä olevasta aukosta."
     },
     "rules": {
       "default": {
@@ -1097,6 +1099,10 @@
       "market": {
         "lanes": "Reki liukuu vain sitä kaistaa pitkin, jolla se on, ei koskaan sivuttain eikä kadulta pois.",
         "shove": "Työnnä rekeä sen omaa uraa pitkin. Se pysähtyy, kun jokin on tiellä."
+      },
+      "quay": {
+        "lanes": "Proomu ajelehtii vain sitä kaistaa pitkin, jolla se on, ei koskaan sivuttain eikä laiturin ohi.",
+        "shove": "Työnnä proomua sen omaa uraa pitkin. Se pysähtyy, kun jokin on tiellä."
       }
     },
     "hint": {
@@ -1122,6 +1128,18 @@
           "right": "Työnnä sitä oikealle renkaaseen asti.",
           "up": "Työnnä sitä katua ylös renkaaseen asti.",
           "down": "Työnnä sitä katua alas renkaaseen asti."
+        }
+      },
+      "quay": {
+        "drive": "Vesi veneesi edessä on vapaa tuonne asti.",
+        "back": "Mikään edessä ei anna periksi. Peruuta oma veneesi ensin.",
+        "clear": "Tuo proomu on poikittain sen kaistan edessä, jota pitkin lähdet.",
+        "room": "Mikään ei voi siirtyä, ennen kuin tuo siirretään.",
+        "push": {
+          "left": "Työnnä sitä vasemmalle renkaaseen asti.",
+          "right": "Työnnä sitä oikealle renkaaseen asti.",
+          "up": "Työnnä sitä ylös renkaaseen asti.",
+          "down": "Työnnä sitä alas renkaaseen asti."
         }
       }
     },

@@ -971,11 +971,13 @@
   "rushHour": {
     "name": {
       "default": "Hadangan",
-      "market": "Gang yang Macet"
+      "market": "Gang yang Macet",
+      "quay": "Dermaga yang Penuh"
     },
     "goal": {
       "default": "Keluarkan balokmu sendiri lewat celah di sebelah kanan.",
-      "market": "Keluarkan kereta luncurmu sendiri lewat celah di ujung jalan."
+      "market": "Keluarkan kereta luncurmu sendiri lewat celah di ujung jalan.",
+      "quay": "Kemudikan perahumu sendiri keluar lewat celah di ujung dermaga."
     },
     "rules": {
       "default": {
@@ -985,6 +987,10 @@
       "market": {
         "lanes": "Kereta luncur hanya bisa bergeser di jalurnya sendiri. Tidak pernah ke samping, tidak pernah keluar jalan.",
         "shove": "Dorong sebuah kereta luncur di sepanjang jalurnya. Kereta berhenti kalau ada yang menghalangi."
+      },
+      "quay": {
+        "lanes": "Tongkang hanya bisa hanyut di jalurnya sendiri. Tidak pernah ke samping, tidak pernah melewati dermaga.",
+        "shove": "Dorong sebuah tongkang di sepanjang jalurnya. Tongkang berhenti kalau ada yang menghalangi."
       }
     },
     "hint": {
@@ -1010,6 +1016,18 @@
           "right": "Dorong ke kanan, sampai ke lingkaran.",
           "up": "Dorong ke atas jalan, sampai ke lingkaran.",
           "down": "Dorong ke bawah jalan, sampai ke lingkaran."
+        }
+      },
+      "quay": {
+        "drive": "Air di depan perahumu bebas sampai sejauh itu.",
+        "back": "Tidak ada yang bisa minggir di depan. Mundurkan perahumu sendiri dulu.",
+        "clear": "Tongkang itu menghalangi jalur keluarmu.",
+        "room": "Tidak ada yang bisa bergeser sebelum yang itu dipindahkan.",
+        "push": {
+          "left": "Dorong ke kiri, sampai ke lingkaran.",
+          "right": "Dorong ke kanan, sampai ke lingkaran.",
+          "up": "Dorong ke atas, sampai ke lingkaran.",
+          "down": "Dorong ke bawah, sampai ke lingkaran."
         }
       }
     },

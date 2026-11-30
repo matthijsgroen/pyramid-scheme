@@ -1083,11 +1083,13 @@
   "rushHour": {
     "name": {
       "default": "A torlasz",
-      "market": "Az elzárt utca"
+      "market": "Az elzárt utca",
+      "quay": "A zsúfolt rakpart"
     },
     "goal": {
       "default": "Juttasd ki a saját kövedet a jobb oldali résen.",
-      "market": "Juttasd ki a saját szánodat az utca végén lévő résen."
+      "market": "Juttasd ki a saját szánodat az utca végén lévő résen.",
+      "quay": "Kormányozd ki a saját csónakodat a rakpart végén lévő résen."
     },
     "rules": {
       "default": {
@@ -1097,6 +1099,10 @@
       "market": {
         "lanes": "Egy szán csak abban a sávban csúszik, ahol áll – soha nem oldalra, és soha nem ki az utcából.",
         "shove": "Tolj el egy szánt a saját sávjában. Ott áll meg, ahol valami útban van."
+      },
+      "quay": {
+        "lanes": "Egy uszály csak abban a sávban sodródik, ahol fekszik – soha nem oldalra, és soha nem túl a rakparton.",
+        "shove": "Tolj el egy uszályt a saját sávjában. Ott áll meg, ahol valami útban van."
       }
     },
     "hint": {
@@ -1122,6 +1128,18 @@
           "right": "Told jobbra, egészen a karikáig.",
           "up": "Told fel az utcán, egészen a karikáig.",
           "down": "Told le az utcán, egészen a karikáig."
+        }
+      },
+      "quay": {
+        "drive": "A víz a csónakod előtt idáig szabad.",
+        "back": "Előre semmi sem enged. Előbb told hátrébb a saját csónakodat.",
+        "clear": "Az az uszály keresztben fekszik abban a sávban, amelyiken kimész.",
+        "room": "Semmi sem mozdulhat, amíg azt el nem tolod.",
+        "push": {
+          "left": "Told balra, egészen a karikáig.",
+          "right": "Told jobbra, egészen a karikáig.",
+          "up": "Told felfelé, egészen a karikáig.",
+          "down": "Told lefelé, egészen a karikáig."
         }
       }
     },

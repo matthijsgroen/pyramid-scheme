@@ -1195,11 +1195,13 @@
   "rushHour": {
     "name": {
       "default": "Blokada",
-      "market": "Zakrčena ulica"
+      "market": "Zakrčena ulica",
+      "quay": "Pretrpani kej"
     },
     "goal": {
       "default": "Izvuci svoj blok kroz otvor na desnoj strani.",
-      "market": "Izvuci svoje sanke kroz otvor na kraju ulice."
+      "market": "Izvuci svoje sanke kroz otvor na kraju ulice.",
+      "quay": "Izvuci svoj čamac kroz otvor na kraju keja."
     },
     "rules": {
       "default": {
@@ -1209,6 +1211,10 @@
       "market": {
         "lanes": "Sanke klize samo trakom u kojoj stoje — nikad u stranu, nikad van ulice.",
         "shove": "Gurni sanke duž njihove trake. Stanu tamo gdje im nešto smeta."
+      },
+      "quay": {
+        "lanes": "Teglenica plovi samo trakom u kojoj leži — nikad u stranu, nikad van keja.",
+        "shove": "Gurni teglenicu duž njene trake. Stane tamo gdje joj nešto smeta."
       }
     },
     "hint": {
@@ -1234,6 +1240,18 @@
           "right": "Gurni ga desno, do kružića.",
           "up": "Gurni ga uz ulicu, do kružića.",
           "down": "Gurni ga niz ulicu, do kružića."
+        }
+      },
+      "quay": {
+        "drive": "Voda ispred tvog čamca je slobodna dovde.",
+        "back": "Ništa naprijed neće popustiti. Prvo vrati svoj čamac unazad.",
+        "clear": "Ta teglenica leži preko trake kojom izlaziš.",
+        "room": "Ništa se ne može pomjeriti dok se ta ne skloni.",
+        "push": {
+          "left": "Gurni je lijevo, do kružića.",
+          "right": "Gurni je desno, do kružića.",
+          "up": "Gurni je gore, do kružića.",
+          "down": "Gurni je dolje, do kružića."
         }
       }
     },

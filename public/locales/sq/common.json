@@ -1083,11 +1083,13 @@
   "rushHour": {
     "name": {
       "default": "Bllokada",
-      "market": "Rruga e bllokuar"
+      "market": "Rruga e bllokuar",
+      "quay": "Kalata e mbushur"
     },
     "goal": {
       "default": "Nxirre bllokun tënd nga e çara në të djathtë.",
-      "market": "Nxirre slitën tënde nga e çara në fund të rrugës."
+      "market": "Nxirre slitën tënde nga e çara në fund të rrugës.",
+      "quay": "Nxirre varkën tënde nga e çara në fund të kalatës."
     },
     "rules": {
       "default": {
@@ -1097,6 +1099,10 @@
       "market": {
         "lanes": "Një slitë rrëshqet vetëm përgjatë korsisë ku qëndron. Kurrë anash, kurrë jashtë rrugës.",
         "shove": "Shtyje një slitë përgjatë korsisë së vet. Ndalon aty ku diçka i zë rrugën."
+      },
+      "quay": {
+        "lanes": "Një maunë rrëshqet vetëm përgjatë korsisë ku qëndron. Kurrë anash, kurrë përtej kalatës.",
+        "shove": "Shtyje një maunë përgjatë korsisë së vet. Ndalon aty ku diçka i zë rrugën."
       }
     },
     "hint": {
@@ -1122,6 +1128,18 @@
           "right": "Shtyje djathtas, deri te rrethi.",
           "up": "Shtyje lart nëpër rrugë, deri te rrethi.",
           "down": "Shtyje poshtë nëpër rrugë, deri te rrethi."
+        }
+      },
+      "quay": {
+        "drive": "Uji para varkës tënde është i lirë deri atje.",
+        "back": "Asgjë përpara nuk lëviz. Së pari tërhiqe varkën tënde mbrapa.",
+        "clear": "Ajo maunë qëndron tërthor në korsinë nga del ti.",
+        "room": "Asgjë nuk lëviz derisa të zhvendoset ajo.",
+        "push": {
+          "left": "Shtyje majtas, deri te rrethi.",
+          "right": "Shtyje djathtas, deri te rrethi.",
+          "up": "Shtyje lart, deri te rrethi.",
+          "down": "Shtyje poshtë, deri te rrethi."
         }
       }
     },
