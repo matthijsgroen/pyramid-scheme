@@ -524,6 +524,31 @@
       "erase": "dzēst"
     }
   },
+  "pyramids": {
+    "name": "Piramīdu lauks",
+    "goal": "Katrā rindā un katrā kolonnā katrs augstums ir vienu reizi, un katrs skaitlis malā atbilst tam, kas no turienes redzams.",
+    "rules": {
+      "heights": "Katrā rindā un katrā kolonnā katrs augstums ir tieši vienu reizi.",
+      "sight": "Skaitlis malā saka, cik piramīdu tu redzi, skatoties no turienes iekšā: augstāka piramīda aizsedz visas zemākās aiz sevis.",
+      "enter": "Izvēlies lauciņu un tad augstumu. Pārslēdzies uz zīmuli, lai pierakstītu augstumus, kas lauciņā vēl varētu būt."
+    },
+    "hint": {
+      "mistake": {
+        "value": "Kāds no šiem augstumiem nevar būt pareizs. Izņem to ārā un paskaties vēlreiz.",
+        "note": "Šī lauciņa piezīmes ir izslēgušas augstumu, kam te jābūt. Notīri tās un sāc šo lauciņu no jauna."
+      },
+      "edgeOne": "No šīs malas redzama tikai viena piramīda, tāpēc pirmā aizsedz visas pārējās: tā ir augstākā, {{value}}.",
+      "edgeFull": "No šīs malas redzama katra piramīda līnijā, tāpēc neviena neaizsedz citu: līnija kāpj pa vienam pakāpienam.",
+      "nakedSingle": "Visi citi augstumi jau ir aizņemti šajā rindā vai kolonnā — šim lauciņam paliek tikai {{value}}.",
+      "hiddenSingle": {
+        "row": "{{value}} neder nevienā citā šīs rindas lauciņā, tāpēc tas jāliek šeit.",
+        "col": "{{value}} neder nevienā citā šīs kolonnas lauciņā, tāpēc tas jāliek šeit."
+      },
+      "sightLimit": "Skaitlis šajā malā ir {{clue}}. Tieši tik piramīdām no turienes jābūt redzamām, tāpēc šis lauciņš nevar būt augstāks par {{bound}}.",
+      "oppositePair": "Lasi šo līniju no abiem galiem reizē, malas skaitļi {{clue}} un {{other}}: neviens aizpildījums, kas der abiem, neliek {{value}} šajā lauciņā.",
+      "caseSplit": "Pieņemsim, ka šajā lauciņā būtu {{value}}: izseko tam līdz galam, un rodas pretruna. Tātad tas nevar būt {{value}}."
+    }
+  },
   "lightbeam": {
     "rules": {
       "mirrors": "Spogulis noliec gaismu no jebkuras savas puses. Mazās atzīmes ap to rāda, kā vēl to var pagriezt: lielākā daļa pagriež gaismu par ceturtdaļu, bet daži mazāk un aizsūta to slīpi.",

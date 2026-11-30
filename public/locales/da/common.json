@@ -515,6 +515,31 @@
       "erase": "visk ud"
     }
   },
+  "pyramids": {
+    "name": "Pyramidemarken",
+    "goal": "Hver række og hver søjle har hver højde én gang, og hvert tal på kanten passer med det, man kan se derfra.",
+    "rules": {
+      "heights": "Hver række og hver søjle har hver højde præcis én gang.",
+      "sight": "Et tal på kanten siger, hvor mange pyramider du ser, når du kigger ind derfra: en højere pyramide skjuler alle lavere bag sig.",
+      "enter": "Vælg et felt og så en højde. Skift til blyanten for at skrive ned, hvilke højder der stadig kan stå i et felt."
+    },
+    "hint": {
+      "mistake": {
+        "value": "En af højderne her kan ikke være rigtig. Fjern den og kig igen.",
+        "note": "Noterne i dette felt har udelukket den højde, der hører til her. Ryd dem og start forfra med feltet."
+      },
+      "edgeOne": "Fra denne kant ses kun én pyramide, så den første skjuler alle de andre: det er den højeste, {{value}}.",
+      "edgeFull": "Fra denne kant ses hver pyramide i linjen, så ingen skjuler en anden: linjen stiger ét trin ad gangen.",
+      "nakedSingle": "Alle de andre højder er allerede brugt i rækken eller søjlen — kun {{value}} er tilbage til dette felt.",
+      "hiddenSingle": {
+        "row": "{{value}} passer ikke i noget andet felt i rækken, så det skal stå her.",
+        "col": "{{value}} passer ikke i noget andet felt i søjlen, så det skal stå her."
+      },
+      "sightLimit": "Tallet på kanten her er {{clue}}. Så mange pyramider skal kunne ses derfra, så dette felt kan ikke være højere end {{bound}}.",
+      "oppositePair": "Læs linjen fra begge ender på én gang, kanttal {{clue}} og {{other}}: ingen udfyldning, som begge godtager, sætter {{value}} i dette felt.",
+      "caseSplit": "Antag, at dette felt havde {{value}}: følg det til ende, og så går det ikke op. Så det kan ikke være {{value}}."
+    }
+  },
   "lightbeam": {
     "rules": {
       "mirrors": "Et spejl bøjer lyset fra begge sine sider. De små streger omkring det viser, hvordan det ellers kan ligge: de fleste drejer lyset en kvart omgang, og nogle drejer det lidt mindre og sender det skråt af sted.",

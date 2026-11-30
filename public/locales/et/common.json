@@ -515,6 +515,31 @@
       "erase": "kustuta"
     }
   },
+  "pyramids": {
+    "name": "Püramiidiväli",
+    "goal": "Igas reas ja igas veerus on iga kõrgus üks kord ja iga ääre number vastab sellele, mida sealt näha on.",
+    "rules": {
+      "heights": "Igas reas ja igas veerus on iga kõrgus täpselt üks kord.",
+      "sight": "Ääres olev number ütleb, mitu püramiidi sa sealt sisse vaadates näed: kõrgem püramiid varjab iga madalama enda taga.",
+      "enter": "Vali ruut ja siis kõrgus. Vali pliiats, et märkida üles kõrgused, mis ruudus veel olla võivad."
+    },
+    "hint": {
+      "mistake": {
+        "value": "Üks kõrgus siin ei saa õige olla. Võta see välja ja vaata uuesti.",
+        "note": "Selle ruudu märkmed on välja jätnud kõrguse, mis siia kuulub. Kustuta need ja alusta otsast."
+      },
+      "edgeOne": "Sellest äärest paistab ainult üks püramiid, nii et esimene varjab kõik teised: see on kõrgeim, {{value}}.",
+      "edgeFull": "Sellest äärest on näha iga püramiid selles reas, nii et ükski ei varja teist: rida tõuseb samm-sammult.",
+      "nakedSingle": "Kõik teised kõrgused on juba selles reas või veerus võetud — sellesse ruutu jääb ainult {{value}}.",
+      "hiddenSingle": {
+        "row": "{{value}} ei mahu selles reas ühtegi teise ruutu, nii et see läheb siia.",
+        "col": "{{value}} ei mahu selles veerus ühtegi teise ruutu, nii et see läheb siia."
+      },
+      "sightLimit": "Ääre number siin on {{clue}}. Sealt peab paistma just nii mitu püramiidi, nii et see ruut ei saa olla kõrgem kui {{bound}}.",
+      "oppositePair": "Loe seda rida mõlemast otsast korraga, ääre numbrid {{clue}} ja {{other}}: ükski täitmine, mis mõlemale sobib, ei pane sellesse ruutu {{value}}.",
+      "caseSplit": "Oletame, et selles ruudus oleks {{value}}: järgi seda edasi ja ruudustik jookseb kinni. Nii et see ei saa olla {{value}}."
+    }
+  },
   "lightbeam": {
     "rules": {
       "mirrors": "Peegel murrab valgust kummaltki küljelt. Väikesed märgid selle ümber näitavad, kuidas see veel olla saab: enamik pöörab valgust veerandi võrra, mõned vähem ja saadavad selle viltu.",

@@ -524,6 +524,31 @@
       "erase": "esborra"
     }
   },
+  "pyramids": {
+    "name": "Camp de piràmides",
+    "goal": "Cada fila i cada columna tenen cada alçada un cop, i cada número de la vora coincideix amb el que es veu des d'allà.",
+    "rules": {
+      "heights": "Cada fila i cada columna tenen cada alçada exactament un cop.",
+      "sight": "Un número a la vora diu quantes piràmides veus si mires des d'allà: una piràmide més alta amaga totes les més baixes que té darrere.",
+      "enter": "Tria una casella i després una alçada. Canvia al llapis per apuntar les alçades que encara hi podrien anar."
+    },
+    "hint": {
+      "mistake": {
+        "value": "Una de les alçades d'aquí no pot ser correcta. Treu-la i torna-ho a mirar.",
+        "note": "Les notes d'aquesta casella han descartat l'alçada que hi va. Esborra-les i torna a començar aquesta casella."
+      },
+      "edgeOne": "Des d'aquesta vora només es veu una piràmide, així que la primera amaga totes les altres: és la més alta, el {{value}}.",
+      "edgeFull": "Des d'aquesta vora es veuen totes les piràmides de la línia, així que cap no n'amaga cap altra: la línia puja graó a graó.",
+      "nakedSingle": "Totes les altres alçades ja estan agafades en aquesta fila o en aquesta columna. Per a aquesta casella només queda el {{value}}.",
+      "hiddenSingle": {
+        "row": "El {{value}} no cap en cap altra casella d'aquesta fila, així que va aquí.",
+        "col": "El {{value}} no cap en cap altra casella d'aquesta columna, així que va aquí."
+      },
+      "sightLimit": "Aquí el número de la vora és {{clue}}. Des d'allà s'han de veure tantes piràmides, així que aquesta casella no pot passar de {{bound}}.",
+      "oppositePair": "Llegeix aquesta línia des dels dos extrems alhora, amb els números de la vora {{clue}} i {{other}}: cap manera d'omplir-la que acceptin tots dos posa el {{value}} en aquesta casella.",
+      "caseSplit": "Suposa que aquesta casella tingués el {{value}}: segueix-ho fins al final i el tauler deixa de quadrar. Així que no pot ser el {{value}}."
+    }
+  },
   "lightbeam": {
     "rules": {
       "mirrors": "Un mirall desvia la llum per qualsevol de les seves dues cares. Les marquetes del voltant mostren les altres posicions que pot tenir: la majoria giren la llum un quart de volta, i algunes giren menys i l'envien de biaix.",

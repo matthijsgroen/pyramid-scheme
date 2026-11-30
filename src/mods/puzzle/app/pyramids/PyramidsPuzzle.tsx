@@ -24,7 +24,8 @@ import {
 import { strandedNotes } from "@/mods/puzzle/game/futoshiki/futoshikiStatus"
 import type { PyramidsPuzzle as PyramidsPuzzleData } from "@/mods/puzzle/game/pyramids/generatePyramids"
 import { isPyramidsSolved, pyramidsConflicts } from "@/mods/puzzle/game/pyramids/pyramidsStatus"
-import { NUMBER_FACES } from "../numberFaces"
+import { PYRAMIDS_META } from "@/mods/puzzle/game/pyramids/meta"
+import { numberFaceFor } from "../numberFaces"
 import { PyramidsBoard } from "./PyramidsBoard"
 import { PyramidsRules } from "./PyramidsRules"
 import { buildPyramidsHint } from "./pyramidsHint"
@@ -32,6 +33,10 @@ import { buildPyramidsHint } from "./pyramidsHint"
 type Props = {
   puzzle: PyramidsPuzzleData
   difficulty?: Difficulty
+  /** The pool this room was allocated for, the ambience its site authored, and which room it is. */
+  role?: string | string[]
+  theme?: string
+  room?: string
   onSolved: () => void
   onCancel: () => void
 }
@@ -49,8 +54,9 @@ const exhaustedNumbers = (values: (number | undefined)[][], size: number): Reado
 // shares.
 const asLatinSquare = (puzzle: PyramidsPuzzleData) => ({ size: puzzle.size, givens: puzzle.givens, constraints: [] })
 
-export const PyramidsPuzzle: FC<Props> = ({ puzzle, difficulty, onSolved, onCancel }) => {
+export const PyramidsPuzzle: FC<Props> = ({ puzzle, difficulty, role, theme, room, onSolved, onCancel }) => {
   const { t } = useTranslation("common")
+  const face = numberFaceFor(PYRAMIDS_META.faces, role, theme, room)
   const { size, solution, techniqueCap } = puzzle
   const latin = useMemo(() => asLatinSquare(puzzle), [puzzle])
   const controls = useFutoshikiControls(size)
@@ -140,7 +146,7 @@ export const PyramidsPuzzle: FC<Props> = ({ puzzle, difficulty, onSolved, onCanc
       {({ reportInput, hintVisible, boardInput }) => (
         <>
           <PyramidsBoard
-            face={NUMBER_FACES.stone}
+            face={face}
             boardInput={boardInput}
             padKeys={keysFor(reportInput)}
             onCursor={(row, col) => {
@@ -163,7 +169,7 @@ export const PyramidsPuzzle: FC<Props> = ({ puzzle, difficulty, onSolved, onCanc
             }}
           />
           <FutoshikiPad
-            face={NUMBER_FACES.stone}
+            face={face}
             size={size}
             pencil={pencil}
             exhausted={exhausted}

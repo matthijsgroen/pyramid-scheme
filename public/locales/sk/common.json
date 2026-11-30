@@ -533,6 +533,31 @@
       "erase": "vymazať"
     }
   },
+  "pyramids": {
+    "name": "Pyramídové pole",
+    "goal": "V každom riadku a v každom stĺpci je každá výška raz a každé číslo na okraji sedí s tým, čo odtiaľ vidno.",
+    "rules": {
+      "heights": "V každom riadku a v každom stĺpci je každá výška presne raz.",
+      "sight": "Číslo na okraji hovorí, koľko pyramíd vidno, keď sa pozeráš odtiaľ: vyššia pyramída zakryje všetky nižšie za sebou.",
+      "enter": "Vyber políčko a potom výšku. Prepni na ceruzku a zapíš si výšky, ktoré by ešte mohli byť v políčku."
+    },
+    "hint": {
+      "mistake": {
+        "value": "Jedna z výšok tu nemôže byť správna. Vymaž ju a pozri sa znova.",
+        "note": "Poznámky v tomto políčku vylúčili výšku, ktorá sem patrí. Vymaž ich a začni odznova."
+      },
+      "edgeOne": "Z tohto okraja vidno iba jednu pyramídu, takže prvá zakrýva všetky ostatné: je najvyššia, {{value}}.",
+      "edgeFull": "Z tohto okraja vidno každú pyramídu v línii, takže žiadna nezakrýva inú: línia stúpa vždy o jeden schodík.",
+      "nakedSingle": "Všetky ostatné výšky sú už v tomto riadku alebo stĺpci – pre toto políčko ostáva len {{value}}.",
+      "hiddenSingle": {
+        "row": "{{value}} sa nezmestí do žiadneho iného políčka v tomto riadku, takže patrí sem.",
+        "col": "{{value}} sa nezmestí do žiadneho iného políčka v tomto stĺpci, takže patrí sem."
+      },
+      "sightLimit": "Číslo na tomto okraji je {{clue}}. Toľko pyramíd musí byť odtiaľ vidno, takže toto políčko nemôže byť vyššie ako {{bound}}.",
+      "oppositePair": "Čítaj túto líniu z oboch koncov naraz, čísla na okraji sú {{clue}} a {{other}}: žiadne vyplnenie, ktoré sedí s oboma, nedá {{value}} do tohto políčka.",
+      "caseSplit": "Predstav si, že v tomto políčku je {{value}}: domysli to do konca a na ploche vznikne spor. Takže tu nemôže byť {{value}}."
+    }
+  },
   "lightbeam": {
     "rules": {
       "mirrors": "Zrkadlo odrazí svetlo z ktorejkoľvek strany. Malé značky okolo neho ukazujú, ako inak môže ležať: väčšina otočí svetlo o štvrť kruhu a niektoré menej, takže ho pošlú šikmo.",

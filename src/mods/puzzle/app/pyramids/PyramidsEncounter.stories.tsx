@@ -15,8 +15,8 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-const story = (difficulty: "expert" | "master", variant: "smaller" | "larger"): Story => {
-  const { size, ...options } = PYRAMIDS_CONFIG[difficulty][variant]
+const story = (difficulty: "expert" | "master" | "wizard", theme?: string, role?: string): Story => {
+  const { size, ...options } = PYRAMIDS_CONFIG[difficulty]
   return {
     args: { tileset: difficulty, children: null },
     render: () => (
@@ -24,6 +24,8 @@ const story = (difficulty: "expert" | "master", variant: "smaller" | "larger"): 
         <PyramidsPuzzle
           puzzle={generatePyramids(size, 1, options)}
           difficulty={difficulty}
+          theme={theme}
+          role={role}
           onSolved={() => {}}
           onCancel={() => {}}
         />
@@ -32,6 +34,7 @@ const story = (difficulty: "expert" | "master", variant: "smaller" | "larger"): 
   }
 }
 
-export const ExpertSmaller = story("expert", "smaller")
-export const ExpertLarger = story("expert", "larger")
-export const MasterLarger = story("master", "larger")
+export const Expert = story("expert")
+export const Master = story("master")
+export const Wizard = story("wizard")
+export const Nile = story("expert", undefined, "water")

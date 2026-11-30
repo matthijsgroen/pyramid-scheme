@@ -515,6 +515,31 @@
       "erase": "radieren"
     }
   },
+  "pyramids": {
+    "name": "Pyramidenfeld",
+    "goal": "In jeder Reihe und jeder Spalte steht jede Höhe einmal, und jede Zahl am Rand stimmt mit dem, was du von dort aus siehst.",
+    "rules": {
+      "heights": "In jeder Reihe und jeder Spalte steht jede Höhe genau einmal.",
+      "sight": "Eine Zahl am Rand sagt, wie viele Pyramiden du siehst, wenn du von dort hineinschaust: Eine höhere Pyramide verdeckt jede niedrigere dahinter.",
+      "enter": "Wähle ein Feld, dann eine Höhe. Nimm den Bleistift, um dir die Höhen zu notieren, die in ein Feld noch passen könnten."
+    },
+    "hint": {
+      "mistake": {
+        "value": "Eine der Höhen hier kann nicht stimmen. Nimm sie wieder raus und schau nochmal.",
+        "note": "Die Notizen in diesem Feld haben genau die Höhe ausgeschlossen, die hierher gehört. Lösche sie und fang das Feld neu an."
+      },
+      "edgeOne": "Von diesem Rand aus ist nur eine Pyramide zu sehen, also verdeckt die erste alle anderen: Sie ist die höchste, {{value}}.",
+      "edgeFull": "Von diesem Rand aus ist jede Pyramide der Linie zu sehen, also verdeckt keine eine andere: Die Linie steigt Stufe für Stufe an.",
+      "nakedSingle": "Jede andere Höhe ist in dieser Reihe oder Spalte schon vergeben – für dieses Feld bleibt nur {{value}}.",
+      "hiddenSingle": {
+        "row": "{{value}} passt in kein anderes Feld dieser Reihe, also gehört es hierher.",
+        "col": "{{value}} passt in kein anderes Feld dieser Spalte, also gehört es hierher."
+      },
+      "sightLimit": "Die Randzahl hier ist {{clue}}. So viele Pyramiden müssen von dort aus zu sehen sein, also kann dieses Feld nicht höher sein als {{bound}}.",
+      "oppositePair": "Lies diese Linie von beiden Enden zugleich, Randzahlen {{clue}} und {{other}}: Keine Füllung, die beide zulassen, setzt {{value}} in dieses Feld.",
+      "caseSplit": "Angenommen, in diesem Feld stünde {{value}}: Denk es zu Ende, und das Rätsel geht nicht mehr auf. Also kann es nicht {{value}} sein."
+    }
+  },
   "lightbeam": {
     "rules": {
       "mirrors": "Ein Spiegel lenkt das Licht mit jeder seiner Seiten um. Die kleinen Striche drumherum zeigen, wie er sonst noch liegen kann: Die meisten drehen das Licht um eine Vierteldrehung, manche weniger und schicken es schräg weiter.",

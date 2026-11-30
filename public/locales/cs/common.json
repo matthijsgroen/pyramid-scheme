@@ -533,6 +533,31 @@
       "erase": "vymazat"
     }
   },
+  "pyramids": {
+    "name": "Pole pyramid",
+    "goal": "V každém řádku i sloupci je každá výška jednou a každé číslo na okraji sedí s tím, co je odtud vidět.",
+    "rules": {
+      "heights": "V každém řádku i sloupci je každá výška právě jednou.",
+      "sight": "Číslo na okraji říká, kolik pyramid odtud vidíš, když se díváš dovnitř: vyšší pyramida zakryje každou nižší za sebou.",
+      "enter": "Vyber políčko a pak výšku. Přepni na tužku a poznamenej si výšky, které ještě do políčka můžou patřit."
+    },
+    "hint": {
+      "mistake": {
+        "value": "Jedna z výšek tady nemůže být správně. Vyndej ji a podívej se znovu.",
+        "note": "Poznámky v tomhle políčku vyřadily výšku, která sem patří. Smaž je a začni s ním znovu."
+      },
+      "edgeOne": "Z tohohle okraje je vidět jen jedna pyramida, takže první zakrývá všechny ostatní: je nejvyšší, {{value}}.",
+      "edgeFull": "Z tohohle okraje je vidět každá pyramida v řadě, takže žádná nezakrývá jinou: řada stoupá po jednom schodu.",
+      "nakedSingle": "Všechny ostatní výšky už zabral tenhle řádek nebo sloupec – pro tohle políčko zbývá jen {{value}}.",
+      "hiddenSingle": {
+        "row": "{{value}} se nevejde do žádného jiného políčka v tomhle řádku, takže patří sem.",
+        "col": "{{value}} se nevejde do žádného jiného políčka v tomhle sloupci, takže patří sem."
+      },
+      "sightLimit": "Číslo na tomhle okraji je {{clue}}. Tolik pyramid musí být odtud vidět, takže tohle políčko nemůže být vyšší než {{bound}}.",
+      "oppositePair": "Čti tuhle řadu z obou konců naráz, čísla na okrajích {{clue}} a {{other}}: žádné vyplnění, které obě přijmou, nedá do tohohle políčka {{value}}.",
+      "caseSplit": "Dejme tomu, že by v tomhle políčku bylo {{value}}: domysli to do konce a nevyjde to. Takže to nemůže být {{value}}."
+    }
+  },
   "lightbeam": {
     "rules": {
       "mirrors": "Zrcadlo odrazí světlo z kterékoli strany. Malé značky kolem něj ukazují, jak jinak může ležet: většina otočí světlo o čtvrt kruhu a některé méně, takže ho pošlou šikmo.",

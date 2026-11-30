@@ -1,22 +1,20 @@
-import { seedable, type FamilyMeta } from "@/game/families/familyMeta"
+import { EVERY_THEME, NUMBER_BOARD_FACES, seedable, type FamilyMeta } from "@/game/families/familyMeta"
 import { generatePyramids, gradePyramids } from "./generatePyramids"
-import { PYRAMIDS_VARIANTS, pyramidsOptionsFor } from "./pyramidsConfig"
+import { PYRAMIDS_CONFIG } from "./pyramidsConfig"
 
 export const PYRAMIDS_META: FamilyMeta = {
   id: "pyramids",
   ownerMod: "puzzle",
-  // Only the bench tag: no role, so no site could ask for it even if it were dealt.
-  tags: ["puzzle"],
-  themes: ["default"],
-  // Expert or master per PUZZLE_FAMILIES.md (Pyramids, seen from the edge); the designer picks after playing
-  // it. Lab-only because it is not in `puzzleMod.families`.
+  // A board of bare numbers reads as no place in particular, so it stands in every theme.
+  tags: ["puzzle", ...EVERY_THEME],
+  faces: NUMBER_BOARD_FACES,
+  themes: ["default", "nile", "lamplight", "lapis"],
   minTier: "expert",
   icon: "🔺",
   color: "amber",
-  variants: [...PYRAMIDS_VARIANTS],
   rewardPriority: 60,
   seedable: seedable({
-    resolveOptions: ({ difficulty, variant }) => pyramidsOptionsFor(difficulty, variant),
+    resolveOptions: ({ difficulty }) => PYRAMIDS_CONFIG[difficulty ?? "expert"],
     generate: (seed, { size, ...options }, attempts) => generatePyramids(size, seed, options, attempts),
     grade: gradePyramids,
   }),

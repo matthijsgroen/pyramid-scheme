@@ -524,6 +524,31 @@
       "erase": "effacer"
     }
   },
+  "pyramids": {
+    "name": "Champ de pyramides",
+    "goal": "Chaque ligne et chaque colonne montre chaque hauteur une seule fois, et chaque nombre du bord correspond à ce qu’on voit de là.",
+    "rules": {
+      "heights": "Chaque ligne et chaque colonne montre chaque hauteur exactement une fois.",
+      "sight": "Un nombre au bord dit combien de pyramides tu vois en regardant depuis là : une pyramide plus haute cache toutes les plus basses derrière elle.",
+      "enter": "Choisis une case, puis une hauteur. Prends le crayon pour noter les hauteurs qu’une case peut encore avoir."
+    },
+    "hint": {
+      "mistake": {
+        "value": "Une des hauteurs ici ne peut pas être juste. Enlève-la et regarde encore.",
+        "note": "Les notes de cette case ont exclu la hauteur qui va ici. Efface-les et recommence cette case."
+      },
+      "edgeOne": "Depuis ce bord, on ne voit qu’une pyramide, donc la première cache toutes les autres : c’est la plus haute, {{value}}.",
+      "edgeFull": "Depuis ce bord, on voit toutes les pyramides de la ligne, donc aucune n’en cache une autre : la ligne monte d’une marche à la fois.",
+      "nakedSingle": "Toutes les autres hauteurs sont déjà prises dans cette ligne ou cette colonne. Il ne reste que {{value}} pour cette case.",
+      "hiddenSingle": {
+        "row": "{{value}} ne va dans aucune autre case de cette ligne, donc il va ici.",
+        "col": "{{value}} ne va dans aucune autre case de cette colonne, donc il va ici."
+      },
+      "sightLimit": "Le nombre au bord ici est {{clue}}. Autant de pyramides doivent se voir depuis là, donc cette case ne peut pas dépasser {{bound}}.",
+      "oppositePair": "Lis cette ligne par les deux bouts à la fois, nombres au bord {{clue}} et {{other}} : aucun remplissage accepté par les deux ne met {{value}} dans cette case.",
+      "caseSplit": "Suppose que cette case ait {{value}} : suis la piste et la grille se bloque. Donc ce ne peut pas être {{value}}."
+    }
+  },
   "lightbeam": {
     "rules": {
       "mirrors": "Un miroir renvoie la lumière par ses deux faces. Les petits traits autour montrent les autres positions possibles : la plupart tournent la lumière d’un quart de tour, et certains un peu moins, pour l’envoyer en biais.",

@@ -524,6 +524,31 @@
       "erase": "șterge"
     }
   },
+  "pyramids": {
+    "name": "Câmpul piramidelor",
+    "goal": "Fiecare rând și fiecare coloană are fiecare înălțime o dată, iar fiecare număr de pe margine se potrivește cu ce se vede de acolo.",
+    "rules": {
+      "heights": "Fiecare rând și fiecare coloană are fiecare înălțime exact o dată.",
+      "sight": "Un număr de pe margine spune câte piramide vezi când te uiți de acolo: o piramidă mai înaltă le ascunde pe toate cele mai joase din spatele ei.",
+      "enter": "Alege un pătrățel, apoi o înălțime. Treci pe creion ca să notezi înălțimile care mai pot sta într-un pătrățel."
+    },
+    "hint": {
+      "mistake": {
+        "value": "Una dintre înălțimile de aici nu poate fi corectă. Scoate-o și mai uită-te o dată.",
+        "note": "Notițele din pătrățelul ăsta au exclus înălțimea care trebuie să stea aici. Șterge-le și ia-o de la capăt."
+      },
+      "edgeOne": "De pe marginea asta se vede o singură piramidă, deci prima le ascunde pe toate celelalte: e cea mai înaltă, {{value}}.",
+      "edgeFull": "De pe marginea asta se văd toate piramidele din linie, deci niciuna nu ascunde alta: linia urcă treaptă cu treaptă.",
+      "nakedSingle": "Toate celelalte înălțimi sunt deja luate în rândul sau coloana asta — pentru pătrățelul ăsta a rămas doar {{value}}.",
+      "hiddenSingle": {
+        "row": "{{value}} nu încape în niciun alt pătrățel din rândul ăsta, deci aici trebuie să stea.",
+        "col": "{{value}} nu încape în niciun alt pătrățel din coloana asta, deci aici trebuie să stea."
+      },
+      "sightLimit": "Numărul de pe marginea asta e {{clue}}. Atâtea piramide trebuie să se vadă de acolo, deci pătrățelul ăsta nu poate fi peste {{bound}}.",
+      "oppositePair": "Citește linia asta din ambele capete deodată, cu numerele de pe margine {{clue}} și {{other}}: nicio completare pe care o acceptă amândouă nu pune {{value}} în pătrățelul ăsta.",
+      "caseSplit": "Să zicem că pătrățelul ăsta ar avea {{value}}: mergi cu asta până la capăt și tabla se blochează. Deci nu poate fi {{value}}."
+    }
+  },
   "lightbeam": {
     "rules": {
       "mirrors": "O oglindă întoarce lumina de pe oricare dintre fețele ei. Semnele mici din jurul ei arată în ce alte feluri poate sta: cele mai multe întorc lumina un sfert de tură, iar unele mai puțin și o trimit pieziș.",

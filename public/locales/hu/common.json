@@ -515,6 +515,31 @@
       "erase": "törlés"
     }
   },
+  "pyramids": {
+    "name": "Piramismező",
+    "goal": "Minden sorban és minden oszlopban minden magasság egyszer szerepel, és minden szélső szám egyezik azzal, ami onnan látszik.",
+    "rules": {
+      "heights": "Minden sorban és minden oszlopban minden magasság pontosan egyszer szerepel.",
+      "sight": "A szélen álló szám megmondja, hány piramist látsz, ha onnan nézel befelé: egy magasabb piramis eltakar minden alacsonyabbat maga mögött.",
+      "enter": "Válassz egy mezőt, aztán egy magasságot. Válts ceruzára, hogy felírd, milyen magasságok lehetnek még egy mezőben."
+    },
+    "hint": {
+      "mistake": {
+        "value": "Az egyik magasság itt nem lehet jó. Vedd ki, és nézd meg újra.",
+        "note": "Ennek a mezőnek a jegyzetei kizárták azt a magasságot, ami ide kell. Töröld őket, és kezdd újra."
+      },
+      "edgeOne": "Erről a szélről csak egy piramis látszik, tehát az első eltakarja az összes többit: ez a legmagasabb, a(z) {{value}}.",
+      "edgeFull": "Erről a szélről minden piramis látszik, tehát egyik sem takarja el a másikat: lépésről lépésre emelkednek.",
+      "nakedSingle": "Minden más magasság már foglalt ebben a sorban vagy oszlopban – ennek a mezőnek csak a(z) {{value}} maradt.",
+      "hiddenSingle": {
+        "row": "A(z) {{value}} ennek a sornak egyetlen másik mezőjébe sem fér, ezért ide kerül.",
+        "col": "A(z) {{value}} ennek az oszlopnak egyetlen másik mezőjébe sem fér, ezért ide kerül."
+      },
+      "sightLimit": "Itt a szélső szám {{clue}}. Onnan ennyi piramisnak kell látszania, ezért ez a mező legfeljebb {{bound}} magas lehet.",
+      "oppositePair": "Olvasd ezt a sort egyszerre mindkét végéről, a szélső számok {{clue}} és {{other}}: nincs olyan kitöltés, amelyet mindkettő elfogad, és ebbe a mezőbe {{value}} magasságot tesz.",
+      "caseSplit": "Tegyük fel, hogy ebben a mezőben {{value}} állna: kövesd végig, és a tábla ellentmondásba kerül. Tehát nem lehet {{value}}."
+    }
+  },
   "lightbeam": {
     "rules": {
       "mirrors": "A tükör mindkét oldaláról visszaveri a fényt. A körülötte lévő kis jelek mutatják, hogyan állhat még: a legtöbb negyed fordulattal fordítja el a fényt, néhány kevesebbel, és ferdén küldi tovább.",

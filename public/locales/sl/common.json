@@ -533,6 +533,31 @@
       "erase": "zbriši"
     }
   },
+  "pyramids": {
+    "name": "Piramidno polje",
+    "goal": "V vsaki vrstici in vsakem stolpcu je vsaka višina enkrat in vsaka številka ob robu se ujema s tem, kar se vidi od tam.",
+    "rules": {
+      "heights": "V vsaki vrstici in vsakem stolpcu je vsaka višina natanko enkrat.",
+      "sight": "Številka ob robu pove, koliko piramid vidiš, ko gledaš od tam: višja piramida skrije vse nižje za sabo.",
+      "enter": "Izberi polje in nato višino. Preklopi na svinčnik, da si zapišeš višine, ki bi še lahko bile v polju."
+    },
+    "hint": {
+      "mistake": {
+        "value": "Ena od višin tukaj ne more biti prava. Odstrani jo in poglej še enkrat.",
+        "note": "Opombe v tem polju so izločile višino, ki spada sem. Počisti jih in začni to polje znova."
+      },
+      "edgeOne": "S tega roba se vidi samo ena piramida, zato prva skrije vse druge: je najvišja, {{value}}.",
+      "edgeFull": "S tega roba se vidi vsaka piramida v vrsti, zato nobena ne skrije druge: vrsta se dviga po eno stopnico naenkrat.",
+      "nakedSingle": "Vse druge višine so že porabljene v tej vrstici ali tem stolpcu – za to polje ostane samo {{value}}.",
+      "hiddenSingle": {
+        "row": "{{value}} ne gre v nobeno drugo polje te vrstice, zato gre sem.",
+        "col": "{{value}} ne gre v nobeno drugo polje tega stolpca, zato gre sem."
+      },
+      "sightLimit": "Številka ob tem robu je {{clue}}. Toliko piramid se mora videti od tam, zato to polje ne more biti višje od {{bound}}.",
+      "oppositePair": "Beri to vrsto z obeh koncev hkrati, številki ob robu sta {{clue}} in {{other}}: nobena izpolnitev, ki ustreza obema, ne postavi {{value}} v to polje.",
+      "caseSplit": "Recimo, da bi bilo v tem polju {{value}}: sledi temu do konca in mreža se zatakne. Torej ne more biti {{value}}."
+    }
+  },
   "lightbeam": {
     "rules": {
       "mirrors": "Ogledalo odbije svetlobo z obeh svojih strani. Majhne oznake okoli njega kažejo, kako drugače lahko še leži: večina obrne svetlobo za četrt kroga, nekatera manj in jo pošljejo postrani.",

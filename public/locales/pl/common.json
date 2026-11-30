@@ -533,6 +533,31 @@
       "erase": "zmaż"
     }
   },
+  "pyramids": {
+    "name": "Pole piramid",
+    "goal": "W każdym rzędzie i w każdej kolumnie każda wysokość jest raz, a każda liczba na brzegu zgadza się z tym, co stamtąd widać.",
+    "rules": {
+      "heights": "W każdym rzędzie i w każdej kolumnie każda wysokość jest dokładnie raz.",
+      "sight": "Liczba na brzegu mówi, ile piramid widzisz, patrząc stamtąd do środka: wyższa piramida zasłania wszystkie niższe za sobą.",
+      "enter": "Wybierz kratkę, a potem wysokość. Włącz ołówek, żeby zapisać, jakie wysokości mogą jeszcze być w kratce."
+    },
+    "hint": {
+      "mistake": {
+        "value": "Jedna z wysokości tutaj nie może być dobra. Wyjmij ją i popatrz jeszcze raz.",
+        "note": "Notatki w tej kratce wykluczyły akurat wysokość, która tu pasuje. Wyczyść je i zacznij tę kratkę od nowa."
+      },
+      "edgeOne": "Z tego brzegu widać tylko jedną piramidę, więc pierwsza zasłania wszystkie pozostałe: to najwyższa, {{value}}.",
+      "edgeFull": "Z tego brzegu widać każdą piramidę w linii, więc żadna nie zasłania innej: linia wznosi się stopień po stopniu.",
+      "nakedSingle": "Każda inna wysokość jest już zajęta w tym rzędzie albo w tej kolumnie. Dla tej kratki zostaje tylko {{value}}.",
+      "hiddenSingle": {
+        "row": "{{value}} nie pasuje do żadnej innej kratki w tym rzędzie, więc musi być tutaj.",
+        "col": "{{value}} nie pasuje do żadnej innej kratki w tej kolumnie, więc musi być tutaj."
+      },
+      "sightLimit": "Liczba na tym brzegu to {{clue}}. Stamtąd musi być widać właśnie tyle piramid, więc ta kratka nie może być wyższa niż {{bound}}.",
+      "oppositePair": "Czytaj tę linię z obu końców naraz, liczby na brzegach {{clue}} i {{other}}: żadne wypełnienie, które pasuje do obu, nie stawia {{value}} w tej kratce.",
+      "caseSplit": "Załóżmy, że w tej kratce jest {{value}}: idź za tym dalej, a na planszy wyjdzie sprzeczność. Więc nie może tu być {{value}}."
+    }
+  },
   "lightbeam": {
     "rules": {
       "mirrors": "Lustro odbija światło każdą ze swoich stron. Małe kreski dookoła pokazują, jak jeszcze może leżeć: większość skręca światło o ćwierć obrotu, a niektóre trochę mniej i puszczają je na ukos.",
