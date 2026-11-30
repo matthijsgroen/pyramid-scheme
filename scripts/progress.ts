@@ -7,7 +7,6 @@ import { generatedWorldConfigs } from "../src/data/generatedWorld"
 import { seedDemandOf } from "../src/worldGen/seedDemand"
 import { ALL_FAMILY_META } from "../src/mods/allFamilyMeta"
 import { LESSONS, LOCK_CATALOGUE, LOCK_ENTRIES } from "../src/game/lockCatalogue"
-import { isDifficultyReleased } from "../src/data/difficultyLevels"
 import { lockRow, mechanismsOf } from "./lockTable"
 import { tally, type LockFact } from "./progressTally"
 
@@ -24,7 +23,7 @@ const locks: LockFact[] = LOCK_ENTRIES.map(entry => {
     sound: row.sound,
   }
 })
-const progress = tally(demands, locks, isDifficultyReleased)
+const progress = tally(demands, locks)
 
 if (process.argv.includes("--json")) console.log(JSON.stringify(progress))
 else

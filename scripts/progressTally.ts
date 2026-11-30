@@ -5,7 +5,6 @@ export type LockFact = { tier: Difficulty; name: string; mechanisms: string[]; s
 
 export type TierStats = {
   tier: Difficulty
-  released: boolean
   puzzles: number
   familiesIntroduced: string[]
   debutTarget: number | null
@@ -26,8 +25,7 @@ const isBlocked = (lock: LockFact) => lock.name.endsWith("-blocked")
 /** Puzzles count under the difficulty their room generates at; a family debuts at the first tier with rooms. */
 export const tally = (
   demands: readonly Pick<ConfigDemand, "familyId" | "difficulty" | "rooms">[],
-  locks: readonly LockFact[],
-  isReleased: (difficulty: Difficulty) => boolean
+  locks: readonly LockFact[]
 ): Progress => {
   const debut = new Map<string, Difficulty>()
   const seenMechanics = new Set<string>()
@@ -44,7 +42,6 @@ export const tally = (
       const steps = counted.flatMap(lock => (lock.steps == null ? [] : [lock.steps])).sort((a, b) => a - b)
       return {
         tier,
-        released: isReleased(tier),
         puzzles: demands.filter(d => d.difficulty === tier).reduce((sum, d) => sum + d.rooms, 0),
         familiesIntroduced: [...debut]
           .filter(([, at]) => at === tier)

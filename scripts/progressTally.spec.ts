@@ -10,7 +10,6 @@ const lock = (tier: LockFact["tier"], name: string, steps: number | null, sound 
   mechanisms,
 })
 const tierOf = (progress: ReturnType<typeof tally>, tier: string) => progress.tiers.find(t => t.tier === tier)!
-const never = () => false
 
 describe("tally", () => {
   it("a family is introduced at the first tier it has rooms", () => {
@@ -21,8 +20,7 @@ describe("tally", () => {
         { familyId: "beta", difficulty: "expert", rooms: 0 },
         { familyId: "beta", difficulty: "master", rooms: 1 },
       ],
-      [],
-      never
+      []
     )
     expect(tierOf(progress, "junior").familiesIntroduced).toEqual(["alpha"])
     expect(tierOf(progress, "expert").familiesIntroduced).toEqual([])
@@ -39,8 +37,7 @@ describe("tally", () => {
           lock("expert", "b", 6),
           lock("expert", "c", 5, false),
           lock("expert", "x-blocked", 1, false),
-        ],
-        never
+        ]
       ),
       "expert"
     )
@@ -51,21 +48,20 @@ describe("tally", () => {
   it("a mechanic is new only in the first tier that uses it", () => {
     const progress = tally(
       [],
-      [lock("junior", "a", 1, true, ["lever"]), lock("expert", "b", 2, true, ["lever", "torch"])],
-      never
+      [lock("junior", "a", 1, true, ["lever"]), lock("expert", "b", 2, true, ["lever", "torch"])]
     )
     expect(tierOf(progress, "junior").newMechanics).toEqual(["lever"])
     expect(tierOf(progress, "expert").newMechanics).toEqual(["torch"])
   })
 
   it("an empty tier has null steps and no NaN", () => {
-    expect(tierOf(tally([], [], never), "wizard")).toMatchObject({ steps: null, locks: 0, puzzles: 0 })
+    expect(tierOf(tally([], []), "wizard")).toMatchObject({ steps: null, locks: 0, puzzles: 0 })
   })
 
   it("tiers come in difficulty order with targets", () => {
-    const progress = tally([], [], tier => tier === "starter")
+    const progress = tally([], [])
     expect(progress.tiers.map(t => t.tier)).toEqual([...difficulties])
     expect(tierOf(progress, "expert").debutTarget).toBe(8)
-    expect(tierOf(progress, "starter")).toMatchObject({ debutTarget: null, released: true })
+    expect(tierOf(progress, "starter")).toMatchObject({ debutTarget: null })
   })
 })
