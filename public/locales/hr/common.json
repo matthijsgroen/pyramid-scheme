@@ -1195,11 +1195,13 @@
   "rushHour": {
     "name": {
       "default": "Blokada",
-      "market": "Zakrčena ulica"
+      "market": "Zakrčena ulica",
+      "quay": "Prepuni gat"
     },
     "goal": {
       "default": "Izvuci svoj blok kroz otvor na desnoj strani.",
-      "market": "Izvuci svoje saonice kroz otvor na kraju ulice."
+      "market": "Izvuci svoje saonice kroz otvor na kraju ulice.",
+      "quay": "Izvuci svoj čamac kroz otvor na kraju gata."
     },
     "rules": {
       "default": {
@@ -1209,6 +1211,10 @@
       "market": {
         "lanes": "Saonice klize samo po traci u kojoj stoje — nikad u stranu, nikad izvan ulice.",
         "shove": "Gurni saonice po njihovoj traci. Stanu tamo gdje im nešto smeta."
+      },
+      "quay": {
+        "lanes": "Teglenica plovi samo po traci u kojoj leži — nikad u stranu, nikad izvan gata.",
+        "shove": "Gurni teglenicu po njezinoj traci. Stane tamo gdje joj nešto smeta."
       }
     },
     "hint": {
@@ -1234,6 +1240,18 @@
           "right": "Gurni ga udesno, sve do kruga.",
           "up": "Gurni ga uz ulicu, sve do kruga.",
           "down": "Gurni ga niz ulicu, sve do kruga."
+        }
+      },
+      "quay": {
+        "drive": "Voda ispred tvog čamca slobodna je do tamo.",
+        "back": "Ništa ispred se neće pomaknuti. Prvo povuci svoj čamac unatrag.",
+        "clear": "Ta teglenica leži preko trake kojom izlaziš.",
+        "room": "Ništa se ne može pomaknuti dok se ta ne makne.",
+        "push": {
+          "left": "Gurni je ulijevo, sve do kruga.",
+          "right": "Gurni je udesno, sve do kruga.",
+          "up": "Gurni je gore, sve do kruga.",
+          "down": "Gurni je dolje, sve do kruga."
         }
       }
     },

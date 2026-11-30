@@ -1307,11 +1307,13 @@
   "rushHour": {
     "name": {
       "default": "Blokada",
-      "market": "Zakorkowana uliczka"
+      "market": "Zakorkowana uliczka",
+      "quay": "Zatłoczone nabrzeże"
     },
     "goal": {
       "default": "Wyprowadź swój własny klocek przez szparę po prawej.",
-      "market": "Wyprowadź swoje własne sanie przez szparę na końcu ulicy."
+      "market": "Wyprowadź swoje własne sanie przez szparę na końcu ulicy.",
+      "quay": "Wyprowadź swoją łódź przez szparę na końcu nabrzeża."
     },
     "rules": {
       "default": {
@@ -1321,6 +1323,10 @@
       "market": {
         "lanes": "Sanie jadą tylko po torze, na którym stoją — nigdy w bok i nigdy poza ulicę.",
         "shove": "Przesuń sanie wzdłuż ich toru. Zatrzymają się tam, gdzie coś stoi im na drodze."
+      },
+      "quay": {
+        "lanes": "Barka płynie tylko po torze, na którym leży — nigdy w bok i nigdy poza nabrzeże.",
+        "shove": "Przesuń barkę wzdłuż jej toru. Zatrzyma się tam, gdzie coś stoi jej na drodze."
       }
     },
     "hint": {
@@ -1346,6 +1352,18 @@
           "right": "Przesuń go w prawo, aż do kółka.",
           "up": "Przesuń go w górę ulicy, aż do kółka.",
           "down": "Przesuń go w dół ulicy, aż do kółka."
+        }
+      },
+      "quay": {
+        "drive": "Aż dotąd woda przed twoją łodzią jest wolna.",
+        "back": "Do przodu nic nie ustąpi. Najpierw cofnij swoją łódź.",
+        "clear": "Ta barka leży w poprzek toru, którym musisz wypłynąć.",
+        "room": "Nic się nie ruszy, dopóki tamta barka nie zostanie przesunięta.",
+        "push": {
+          "left": "Przesuń ją w lewo, aż do kółka.",
+          "right": "Przesuń ją w prawo, aż do kółka.",
+          "up": "Przesuń ją w górę, aż do kółka.",
+          "down": "Przesuń ją w dół, aż do kółka."
         }
       }
     },

@@ -1195,11 +1195,13 @@
   "rushHour": {
     "name": {
       "default": "O Bloqueio",
-      "market": "A Rua Entupida"
+      "market": "A Rua Entupida",
+      "quay": "O Cais Lotado"
     },
     "goal": {
       "default": "Tire o seu bloco pela abertura da direita.",
-      "market": "Tire o seu trenó pela abertura no fim da rua."
+      "market": "Tire o seu trenó pela abertura no fim da rua.",
+      "quay": "Tire o seu barco pela abertura no fim do cais."
     },
     "rules": {
       "default": {
@@ -1209,6 +1211,10 @@
       "market": {
         "lanes": "Um trenó só desliza na faixa em que está: nunca de lado, nunca para fora da rua.",
         "shove": "Empurre um trenó pela sua faixa. Ele para onde tiver alguma coisa no caminho."
+      },
+      "quay": {
+        "lanes": "Uma barcaça só desliza na faixa em que está: nunca de lado, nunca para além do cais.",
+        "shove": "Empurre uma barcaça pela sua faixa. Ela para onde tiver alguma coisa no caminho."
       }
     },
     "hint": {
@@ -1234,6 +1240,18 @@
           "right": "Empurre para a direita, até o círculo.",
           "up": "Empurre rua acima, até o círculo.",
           "down": "Empurre rua abaixo, até o círculo."
+        }
+      },
+      "quay": {
+        "drive": "A água na frente do seu barco está livre até ali.",
+        "back": "Nada na frente vai sair. Primeiro dê ré com o seu barco.",
+        "clear": "Aquela barcaça está atravessada na faixa por onde você sai.",
+        "room": "Nada se mexe enquanto aquela não sair do lugar.",
+        "push": {
+          "left": "Empurre para a esquerda, até o círculo.",
+          "right": "Empurre para a direita, até o círculo.",
+          "up": "Empurre para cima, até o círculo.",
+          "down": "Empurre para baixo, até o círculo."
         }
       }
     },

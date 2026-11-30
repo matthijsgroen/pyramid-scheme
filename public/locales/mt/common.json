@@ -1419,11 +1419,13 @@
   "rushHour": {
     "name": {
       "default": "Il-Imblokk",
-      "market": "Is-Sqaq Imblukkat"
+      "market": "Is-Sqaq Imblukkat",
+      "quay": "Il-Moll Mimli"
     },
     "goal": {
       "default": "Oħroġ il-blokka tiegħek mill-fetħa fuq il-lemin.",
-      "market": "Oħroġ is-slitta tiegħek mill-fetħa fit-tarf tat-triq."
+      "market": "Oħroġ is-slitta tiegħek mill-fetħa fit-tarf tat-triq.",
+      "quay": "Oħroġ id-dgħajsa tiegħek mill-fetħa fit-tarf tal-moll."
     },
     "rules": {
       "default": {
@@ -1433,6 +1435,10 @@
       "market": {
         "lanes": "Slitta tiżżerżaq biss tul il-linja li qiegħda fiha — qatt minn ġenb, qatt barra mit-triq.",
         "shove": "Imbotta slitta tul il-linja tagħha. Tieqaf fejn hemm xi ħaġa fit-triq."
+      },
+      "quay": {
+        "lanes": "Barkun jiżżerżaq biss tul il-linja li qiegħed fiha — qatt minn ġenb, qatt lil hinn mill-moll.",
+        "shove": "Imbotta barkun tul il-linja tiegħu. Jieqaf fejn hemm xi ħaġa fit-triq."
       }
     },
     "hint": {
@@ -1458,6 +1464,18 @@
           "right": "Imbuttaha lejn il-lemin, sal-ċirku.",
           "up": "Imbuttaha 'l fuq fit-triq, sal-ċirku.",
           "down": "Imbuttaha 'l isfel fit-triq, sal-ċirku."
+        }
+      },
+      "quay": {
+        "drive": "L-ilma quddiem id-dgħajsa tiegħek huwa ħieles sa hemm.",
+        "back": "Xejn quddiem mhu se jiċċaqlaq. L-ewwel erġa' lura bid-dgħajsa tiegħek.",
+        "clear": "Dak il-barkun qiegħed f'nofs il-linja li minnha toħroġ.",
+        "room": "Xejn ma jista' jiċċaqlaq qabel ma jitwarrab dak.",
+        "push": {
+          "left": "Imbuttah lejn ix-xellug, sal-ċirku.",
+          "right": "Imbuttah lejn il-lemin, sal-ċirku.",
+          "up": "Imbuttah 'l fuq, sal-ċirku.",
+          "down": "Imbuttah 'l isfel, sal-ċirku."
         }
       }
     },

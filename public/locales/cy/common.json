@@ -1531,11 +1531,13 @@
   "rushHour": {
     "name": {
       "default": "Y Rhwystr",
-      "market": "Y Lôn Gul"
+      "market": "Y Lôn Gul",
+      "quay": "Y Cei Llawn"
     },
     "goal": {
       "default": "Cael dy floc dy hun allan drwy'r bwlch ar y dde.",
-      "market": "Cael dy sled dy hun allan drwy'r bwlch ar ben y stryd."
+      "market": "Cael dy sled dy hun allan drwy'r bwlch ar ben y stryd.",
+      "quay": "Llywia dy gwch dy hun allan drwy'r bwlch ar ben y cei."
     },
     "rules": {
       "default": {
@@ -1545,6 +1547,10 @@
       "market": {
         "lanes": "Dim ond ar hyd y lôn mae'n sefyll ynddi mae sled yn llithro — byth i'r ochr, byth allan o'r stryd.",
         "shove": "Gwthia sled ar hyd ei lôn. Mae'n stopio lle mae rhywbeth yn y ffordd."
+      },
+      "quay": {
+        "lanes": "Dim ond ar hyd y lôn mae'n gorwedd ynddi mae bad yn drifftio — byth i'r ochr, byth heibio'r cei.",
+        "shove": "Gwthia fad ar hyd ei lôn. Mae'n stopio lle mae rhywbeth yn y ffordd."
       }
     },
     "hint": {
@@ -1570,6 +1576,18 @@
           "right": "Gwthia fe i'r dde, hyd at y cylch.",
           "up": "Gwthia fe i fyny'r stryd, hyd at y cylch.",
           "down": "Gwthia fe i lawr y stryd, hyd at y cylch."
+        }
+      },
+      "quay": {
+        "drive": "Mae'r dŵr o flaen dy gwch di'n glir hyd fan'na.",
+        "back": "Fydd dim byd o'th flaen yn symud. Symud dy gwch dy hun 'nôl gyntaf.",
+        "clear": "Mae'r bad yna'n gorwedd ar draws y lôn rwyt ti'n gadael ar hyd-ddi.",
+        "room": "All dim byd symud nes bod hwnna wedi'i symud.",
+        "push": {
+          "left": "Gwthia fe i'r chwith, hyd at y cylch.",
+          "right": "Gwthia fe i'r dde, hyd at y cylch.",
+          "up": "Gwthia fe i fyny, hyd at y cylch.",
+          "down": "Gwthia fe i lawr, hyd at y cylch."
         }
       }
     },

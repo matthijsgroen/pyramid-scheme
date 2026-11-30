@@ -1083,11 +1083,13 @@
   "rushHour": {
     "name": {
       "default": "Sperringen",
-      "market": "Den blokkerte gata"
+      "market": "Den blokkerte gata",
+      "quay": "Den fulle kaia"
     },
     "goal": {
       "default": "Få din egen blokk ut gjennom åpningen til høyre.",
-      "market": "Få din egen slede ut gjennom åpningen i enden av gata."
+      "market": "Få din egen slede ut gjennom åpningen i enden av gata.",
+      "quay": "Styr din egen båt ut gjennom åpningen i enden av kaia."
     },
     "rules": {
       "default": {
@@ -1097,6 +1099,10 @@
       "market": {
         "lanes": "En slede glir bare langs banen den står i – aldri sidelengs, aldri ut av gata.",
         "shove": "Skyv en slede langs sporet sitt. Den stopper der noe står i veien."
+      },
+      "quay": {
+        "lanes": "En lekter driver bare langs banen den ligger i – aldri sidelengs, aldri forbi kaia.",
+        "shove": "Skyv en lekter langs sporet sitt. Den stopper der noe står i veien."
       }
     },
     "hint": {
@@ -1122,6 +1128,18 @@
           "right": "Skyv den til høyre, helt til ringen.",
           "up": "Skyv den opp gata, helt til ringen.",
           "down": "Skyv den ned gata, helt til ringen."
+        }
+      },
+      "quay": {
+        "drive": "Vannet foran båten din er fritt så langt.",
+        "back": "Ingenting foran vil flytte seg. Rygg din egen båt tilbake først.",
+        "clear": "Den lekteren ligger på tvers av banen du skal ut gjennom.",
+        "room": "Ingenting kan flytte seg før den blir flyttet.",
+        "push": {
+          "left": "Skyv den til venstre, helt til ringen.",
+          "right": "Skyv den til høyre, helt til ringen.",
+          "up": "Skyv den opp, helt til ringen.",
+          "down": "Skyv den ned, helt til ringen."
         }
       }
     },

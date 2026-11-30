@@ -1083,11 +1083,13 @@
   "rushHour": {
     "name": {
       "default": "Blokaden",
-      "market": "Den spærrede gyde"
+      "market": "Den spærrede gyde",
+      "quay": "Den fyldte kaj"
     },
     "goal": {
       "default": "Få din egen blok ud gennem åbningen til højre.",
-      "market": "Få din egen slæde ud gennem åbningen for enden af gaden."
+      "market": "Få din egen slæde ud gennem åbningen for enden af gaden.",
+      "quay": "Styr din egen båd ud gennem åbningen for enden af kajen."
     },
     "rules": {
       "default": {
@@ -1097,6 +1099,10 @@
       "market": {
         "lanes": "En slæde kan kun glide i den bane, den står i — aldrig til siden og aldrig ud af gaden.",
         "shove": "Skub en slæde hen ad dens bane. Den stopper, hvor noget er i vejen."
+      },
+      "quay": {
+        "lanes": "En pram driver kun i den bane, den ligger i — aldrig til siden og aldrig ud forbi kajen.",
+        "shove": "Skub en pram hen ad dens bane. Den stopper, hvor noget er i vejen."
       }
     },
     "hint": {
@@ -1122,6 +1128,18 @@
           "right": "Skub den til højre, helt hen til ringen.",
           "up": "Skub den op ad gaden, helt hen til ringen.",
           "down": "Skub den ned ad gaden, helt hen til ringen."
+        }
+      },
+      "quay": {
+        "drive": "Vandet foran din båd er frit så langt.",
+        "back": "Der er intet, der vil give sig foran. Bak din egen båd tilbage først.",
+        "clear": "Den pram ligger på tværs af den bane, du skal ud ad.",
+        "room": "Intet kan flytte sig, før den er flyttet.",
+        "push": {
+          "left": "Skub den til venstre, helt hen til ringen.",
+          "right": "Skub den til højre, helt hen til ringen.",
+          "up": "Skub den op, helt hen til ringen.",
+          "down": "Skub den ned, helt hen til ringen."
         }
       }
     },

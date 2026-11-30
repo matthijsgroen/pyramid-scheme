@@ -1307,11 +1307,13 @@
   "rushHour": {
     "name": {
       "default": "Blokáda",
-      "market": "Zatarasená ulička"
+      "market": "Zatarasená ulička",
+      "quay": "Preplnené nábrežie"
     },
     "goal": {
       "default": "Dostaň svoj blok von cez medzeru vpravo.",
-      "market": "Vytlač svoje sane von cez medzeru na konci ulice."
+      "market": "Vytlač svoje sane von cez medzeru na konci ulice.",
+      "quay": "Vyveď svoju loď von cez medzeru na konci nábrežia."
     },
     "rules": {
       "default": {
@@ -1321,6 +1323,10 @@
       "market": {
         "lanes": "Sane sa posúvajú len po dráhe, na ktorej stoja – nikdy nabok, nikdy von z ulice.",
         "shove": "Posuň sane po ich dráhe. Zastavia sa tam, kde im niečo stojí v ceste."
+      },
+      "quay": {
+        "lanes": "Čln sa posúva len po dráhe, na ktorej leží – nikdy nabok, nikdy za nábrežie.",
+        "shove": "Posuň čln po jeho dráhe. Zastaví sa tam, kde mu niečo stojí v ceste."
       }
     },
     "hint": {
@@ -1346,6 +1352,18 @@
           "right": "Posuň ho doprava, až po krúžok.",
           "up": "Posuň ho hore ulicou, až po krúžok.",
           "down": "Posuň ho dole ulicou, až po krúžok."
+        }
+      },
+      "quay": {
+        "drive": "Voda pred tvojou loďou je voľná až potiaľto.",
+        "back": "Vpredu nič neustúpi. Najprv vycúvaj so svojou loďou.",
+        "clear": "Ten čln leží naprieč dráhy, ktorou odchádzaš.",
+        "room": "Nič sa nepohne, kým sa nepohne tento.",
+        "push": {
+          "left": "Posuň ho doľava, až po krúžok.",
+          "right": "Posuň ho doprava, až po krúžok.",
+          "up": "Posuň ho hore, až po krúžok.",
+          "down": "Posuň ho dole, až po krúžok."
         }
       }
     },

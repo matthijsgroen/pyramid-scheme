@@ -1195,11 +1195,13 @@
   "rushHour": {
     "name": {
       "default": "Blocada",
-      "market": "Ulița blocată"
+      "market": "Ulița blocată",
+      "quay": "Cheiul aglomerat"
     },
     "goal": {
       "default": "Scoate blocul tău prin deschizătura din dreapta.",
-      "market": "Scoate sania ta prin deschizătura de la capătul străzii."
+      "market": "Scoate sania ta prin deschizătura de la capătul străzii.",
+      "quay": "Scoate barca ta prin deschizătura de la capătul cheiului."
     },
     "rules": {
       "default": {
@@ -1209,6 +1211,10 @@
       "market": {
         "lanes": "O sanie alunecă doar pe culoarul pe care stă — niciodată în lateral, niciodată în afara străzii.",
         "shove": "Împinge o sanie pe culoarul ei. Se oprește unde dă de ceva."
+      },
+      "quay": {
+        "lanes": "O barjă plutește doar pe culoarul pe care stă — niciodată în lateral, niciodată dincolo de chei.",
+        "shove": "Împinge o barjă pe culoarul ei. Se oprește unde dă de ceva."
       }
     },
     "hint": {
@@ -1234,6 +1240,18 @@
           "right": "Împinge-o la dreapta, până la cerc.",
           "up": "Împinge-o în sus pe stradă, până la cerc.",
           "down": "Împinge-o în jos pe stradă, până la cerc."
+        }
+      },
+      "quay": {
+        "drive": "Apa din fața bărcii tale e liberă până acolo.",
+        "back": "Nimic din față nu se dă la o parte. Trage-ți întâi barca înapoi.",
+        "clear": "Barja aia stă de-a curmezișul culoarului pe care ieși.",
+        "room": "Nimic nu se poate mișca până nu e mutată aia.",
+        "push": {
+          "left": "Împinge-o la stânga, până la cerc.",
+          "right": "Împinge-o la dreapta, până la cerc.",
+          "up": "Împinge-o în sus, până la cerc.",
+          "down": "Împinge-o în jos, până la cerc."
         }
       }
     },

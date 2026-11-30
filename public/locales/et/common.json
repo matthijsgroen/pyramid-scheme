@@ -1083,11 +1083,13 @@
   "rushHour": {
     "name": {
       "default": "Blokaad",
-      "market": "Ummistunud tänav"
+      "market": "Ummistunud tänav",
+      "quay": "Ummistunud kai"
     },
     "goal": {
       "default": "Vii oma kivi paremal olevast avast välja.",
-      "market": "Vii oma regi tänava lõpus olevast avast välja."
+      "market": "Vii oma regi tänava lõpus olevast avast välja.",
+      "quay": "Juhi oma paat kai lõpus olevast avast välja."
     },
     "rules": {
       "default": {
@@ -1097,6 +1099,10 @@
       "market": {
         "lanes": "Regi libiseb ainult mööda rada, millel ta seisab — mitte kunagi külgsuunas ega tänavalt välja.",
         "shove": "Lükka regi mööda selle rada. See peatub seal, kus midagi ees on."
+      },
+      "quay": {
+        "lanes": "Lodi triivib ainult mööda rada, millel ta lebab — mitte kunagi külgsuunas ega kaist kaugemale.",
+        "shove": "Lükka lodja mööda selle rada. See peatub seal, kus midagi ees on."
       }
     },
     "hint": {
@@ -1122,6 +1128,18 @@
           "right": "Lükka see paremale, kuni rõngani.",
           "up": "Lükka see mööda tänavat üles, kuni rõngani.",
           "down": "Lükka see mööda tänavat alla, kuni rõngani."
+        }
+      },
+      "quay": {
+        "drive": "Vesi sinu paadi ees on nii kaugele vaba.",
+        "back": "Ees ei liigu miski. Lükka kõigepealt oma paat tagasi.",
+        "clear": "See lodi on risti rajal, mida mööda sa välja lähed.",
+        "room": "Miski ei saa liikuda, enne kui see on eest ära.",
+        "push": {
+          "left": "Lükka see vasakule, kuni rõngani.",
+          "right": "Lükka see paremale, kuni rõngani.",
+          "up": "Lükka see üles, kuni rõngani.",
+          "down": "Lükka see alla, kuni rõngani."
         }
       }
     },

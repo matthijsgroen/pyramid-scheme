@@ -1195,11 +1195,13 @@
   "rushHour": {
     "name": {
       "default": "Le blocage",
-      "market": "La ruelle bouchée"
+      "market": "La ruelle bouchée",
+      "quay": "Le quai encombré"
     },
     "goal": {
       "default": "Fais sortir ton bloc par l’ouverture à droite.",
-      "market": "Fais sortir ton traîneau par l’ouverture au bout de la rue."
+      "market": "Fais sortir ton traîneau par l’ouverture au bout de la rue.",
+      "quay": "Fais sortir ton bateau par l’ouverture au bout du quai."
     },
     "rules": {
       "default": {
@@ -1209,6 +1211,10 @@
       "market": {
         "lanes": "Un traîneau glisse seulement dans le couloir où il est : jamais sur le côté, jamais hors de la rue.",
         "shove": "Pousse un traîneau le long de sa voie. Il s’arrête quand quelque chose le bloque."
+      },
+      "quay": {
+        "lanes": "Une péniche glisse seulement dans le couloir où elle est : jamais sur le côté, jamais au-delà du quai.",
+        "shove": "Pousse une péniche le long de sa voie. Elle s’arrête quand quelque chose la bloque."
       }
     },
     "hint": {
@@ -1234,6 +1240,18 @@
           "right": "Pousse-le à droite, jusqu’au rond.",
           "up": "Pousse-le vers le haut de la rue, jusqu’au rond.",
           "down": "Pousse-le vers le bas de la rue, jusqu’au rond."
+        }
+      },
+      "quay": {
+        "drive": "L’eau devant ton bateau est libre jusque-là.",
+        "back": "Devant, rien ne bouge. Recule d’abord ton bateau.",
+        "clear": "Cette péniche est en travers du couloir par où tu dois sortir.",
+        "room": "Rien ne peut bouger tant que celle-là est là.",
+        "push": {
+          "left": "Pousse-la à gauche, jusqu’au rond.",
+          "right": "Pousse-la à droite, jusqu’au rond.",
+          "up": "Pousse-la vers le haut, jusqu’au rond.",
+          "down": "Pousse-la vers le bas, jusqu’au rond."
         }
       }
     },

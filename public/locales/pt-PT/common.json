@@ -1195,11 +1195,13 @@
   "rushHour": {
     "name": {
       "default": "O bloqueio",
-      "market": "A rua entupida"
+      "market": "A rua entupida",
+      "quay": "O cais apinhado"
     },
     "goal": {
       "default": "Tira o teu bloco pela abertura do lado direito.",
-      "market": "Tira o teu trenó pela abertura no fim da rua."
+      "market": "Tira o teu trenó pela abertura no fim da rua.",
+      "quay": "Tira o teu barco pela abertura no fim do cais."
     },
     "rules": {
       "default": {
@@ -1209,6 +1211,10 @@
       "market": {
         "lanes": "Um trenó só desliza pela faixa onde está: nunca de lado, nunca para fora da rua.",
         "shove": "Empurra um trenó ao longo da sua faixa. Para quando há alguma coisa no caminho."
+      },
+      "quay": {
+        "lanes": "Uma barcaça só desliza pela faixa onde está: nunca de lado, nunca para lá do cais.",
+        "shove": "Empurra uma barcaça ao longo da sua faixa. Para quando há alguma coisa no caminho."
       }
     },
     "hint": {
@@ -1234,6 +1240,18 @@
           "right": "Empurra para a direita, até ao círculo.",
           "up": "Empurra rua acima, até ao círculo.",
           "down": "Empurra rua abaixo, até ao círculo."
+        }
+      },
+      "quay": {
+        "drive": "A água à frente do teu barco está livre até ali.",
+        "back": "Nada à frente vai sair do sítio. Primeiro anda com o teu barco para trás.",
+        "clear": "Aquela barcaça está atravessada na faixa por onde vais sair.",
+        "room": "Nada se pode mexer enquanto aquela não sair do sítio.",
+        "push": {
+          "left": "Empurra para a esquerda, até ao círculo.",
+          "right": "Empurra para a direita, até ao círculo.",
+          "up": "Empurra para cima, até ao círculo.",
+          "down": "Empurra para baixo, até ao círculo."
         }
       }
     },

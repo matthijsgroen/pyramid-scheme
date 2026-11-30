@@ -1083,11 +1083,13 @@
   "rushHour": {
     "name": {
       "default": "Blockaden",
-      "market": "Den igenkorkade gränden"
+      "market": "Den igenkorkade gränden",
+      "quay": "Den fulla kajen"
     },
     "goal": {
       "default": "Få ut ditt eget block genom öppningen till höger.",
-      "market": "Få ut din egen släde genom öppningen i slutet av gatan."
+      "market": "Få ut din egen släde genom öppningen i slutet av gatan.",
+      "quay": "Styr ut din egen båt genom öppningen i slutet av kajen."
     },
     "rules": {
       "default": {
@@ -1097,6 +1099,10 @@
       "market": {
         "lanes": "En släde glider bara längs filen den står i – aldrig åt sidan, aldrig ut ur gatan.",
         "shove": "Skjut en släde längs sitt spår. Den stannar där något är i vägen."
+      },
+      "quay": {
+        "lanes": "En pråm driver bara längs filen den ligger i – aldrig åt sidan, aldrig förbi kajen.",
+        "shove": "Skjut en pråm längs sitt spår. Den stannar där något är i vägen."
       }
     },
     "hint": {
@@ -1122,6 +1128,18 @@
           "right": "Skjut den åt höger, ända till ringen.",
           "up": "Skjut den uppför gatan, ända till ringen.",
           "down": "Skjut den nerför gatan, ända till ringen."
+        }
+      },
+      "quay": {
+        "drive": "Vattnet framför din båt är fritt så långt.",
+        "back": "Inget framför dig ger med sig. Backa först din egen båt.",
+        "clear": "Den pråmen ligger tvärs över filen du ska ut genom.",
+        "room": "Inget kan flytta sig förrän den där har flyttats.",
+        "push": {
+          "left": "Skjut den åt vänster, ända till ringen.",
+          "right": "Skjut den åt höger, ända till ringen.",
+          "up": "Skjut den uppåt, ända till ringen.",
+          "down": "Skjut den nedåt, ända till ringen."
         }
       }
     },

@@ -1307,11 +1307,13 @@
   "rushHour": {
     "name": {
       "default": "Užtvara",
-      "market": "Užkimšta gatvelė"
+      "market": "Užkimšta gatvelė",
+      "quay": "Perpildyta krantinė"
     },
     "goal": {
       "default": "Išstumk savo bloką pro tarpą dešinėje.",
-      "market": "Išstumk savo roges pro tarpą gatvės gale."
+      "market": "Išstumk savo roges pro tarpą gatvės gale.",
+      "quay": "Išplukdyk savo valtį pro tarpą krantinės gale."
     },
     "rules": {
       "default": {
@@ -1321,6 +1323,10 @@
       "market": {
         "lanes": "Rogės slysta tik ta juosta, kurioje stovi — niekada į šoną ir niekada už gatvės.",
         "shove": "Pastumk roges jų vėže. Jos sustoja ten, kur kas nors trukdo."
+      },
+      "quay": {
+        "lanes": "Barža plaukia tik ta juosta, kurioje guli — niekada į šoną ir niekada už krantinės.",
+        "shove": "Pastumk baržą jos juosta. Ji sustoja ten, kur kas nors trukdo."
       }
     },
     "hint": {
@@ -1346,6 +1352,18 @@
           "right": "Stumk jį į dešinę, iki žiedo.",
           "up": "Stumk jį gatve aukštyn, iki žiedo.",
           "down": "Stumk jį gatve žemyn, iki žiedo."
+        }
+      },
+      "quay": {
+        "drive": "Vanduo priešais tavo valtį iki ten laisvas.",
+        "back": "Priekyje niekas nepasitrauks. Pirma patrauk savo valtį atgal.",
+        "clear": "Ta barža guli skersai juostos, kuria turi išplaukti.",
+        "room": "Niekas nepajudės, kol nepatrauksi šitos.",
+        "push": {
+          "left": "Stumk ją į kairę, iki žiedo.",
+          "right": "Stumk ją į dešinę, iki žiedo.",
+          "up": "Stumk ją aukštyn, iki žiedo.",
+          "down": "Stumk ją žemyn, iki žiedo."
         }
       }
     },

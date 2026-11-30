@@ -1307,11 +1307,13 @@
   "rushHour": {
     "name": {
       "default": "Zátaras",
-      "market": "Ucpaná ulička"
+      "market": "Ucpaná ulička",
+      "quay": "Přeplněné nábřeží"
     },
     "goal": {
       "default": "Dostaň svůj kvádr ven mezerou vpravo.",
-      "market": "Vyprosti své sáně ven mezerou na konci ulice."
+      "market": "Vyprosti své sáně ven mezerou na konci ulice.",
+      "quay": "Vyveď svou loď ven mezerou na konci nábřeží."
     },
     "rules": {
       "default": {
@@ -1321,6 +1323,10 @@
       "market": {
         "lanes": "Sáně jezdí jen po pruhu, ve kterém stojí – nikdy do strany a nikdy ven z ulice.",
         "shove": "Posuň sáně po jejich dráze. Zastaví se, kde jim něco stojí v cestě."
+      },
+      "quay": {
+        "lanes": "Člun pluje jen po pruhu, ve kterém leží – nikdy do strany a nikdy ven za nábřeží.",
+        "shove": "Posuň člun po jeho dráze. Zastaví se, kde mu něco stojí v cestě."
       }
     },
     "hint": {
@@ -1346,6 +1352,18 @@
           "right": "Posuň ho doprava, až ke kroužku.",
           "up": "Posuň ho ulicí nahoru, až ke kroužku.",
           "down": "Posuň ho ulicí dolů, až ke kroužku."
+        }
+      },
+      "quay": {
+        "drive": "Voda před tvou lodí je až sem volná.",
+        "back": "Vpředu se nic nepohne. Nejdřív couvni se svou lodí.",
+        "clear": "Ten člun leží napříč přes pruh, kterým chceš ven.",
+        "room": "Nic se nepohne, dokud se nepohne tenhle.",
+        "push": {
+          "left": "Posuň ho doleva, až ke kroužku.",
+          "right": "Posuň ho doprava, až ke kroužku.",
+          "up": "Posuň ho nahoru, až ke kroužku.",
+          "down": "Posuň ho dolů, až ke kroužku."
         }
       }
     },
