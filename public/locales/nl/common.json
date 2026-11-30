@@ -519,6 +519,31 @@
       "erase": "gummen"
     }
   },
+  "pyramids": {
+    "name": "Piramideveld",
+    "goal": "Elke rij en elke kolom heeft elke hoogte één keer, en elk getal aan de rand klopt met wat je daarvandaan ziet.",
+    "rules": {
+      "heights": "Elke rij en elke kolom heeft elke hoogte precies één keer.",
+      "sight": "Een getal aan de rand zegt hoeveel piramides je ziet als je daarvandaan kijkt: een hogere piramide verbergt elke lagere erachter.",
+      "enter": "Kies een vakje en dan een hoogte. Pak het potlood om de hoogtes te noteren die een vakje nog kan hebben."
+    },
+    "hint": {
+      "mistake": {
+        "value": "Een van de hoogtes hier kan niet kloppen. Haal hem weg en kijk opnieuw.",
+        "note": "De notities in dit vakje sluiten de hoogte uit die hier hoort. Wis ze en begin dit vakje opnieuw."
+      },
+      "edgeOne": "Vanaf deze rand zie je maar één piramide, dus de eerste verbergt alle andere: dat is de hoogste, {{value}}.",
+      "edgeFull": "Vanaf deze rand zie je elke piramide in de lijn, dus geen enkele verbergt een andere: de lijn loopt stap voor stap op.",
+      "nakedSingle": "Elke andere hoogte staat al in deze rij of kolom — alleen {{value}} blijft over voor dit vakje.",
+      "hiddenSingle": {
+        "row": "{{value}} past in geen ander vakje van deze rij, dus hier hoort het.",
+        "col": "{{value}} past in geen ander vakje van deze kolom, dus hier hoort het."
+      },
+      "sightLimit": "Het getal aan deze rand is {{clue}}. Zoveel piramides moeten daarvandaan te zien zijn, dus dit vakje kan niet hoger zijn dan {{bound}}.",
+      "oppositePair": "Lees deze lijn van beide kanten tegelijk, randgetallen {{clue}} en {{other}}: geen invulling die bij allebei past zet {{value}} in dit vakje.",
+      "caseSplit": "Stel dat dit vakje {{value}} was: volg het door en het bord loopt vast. Dus het is geen {{value}}."
+    }
+  },
   "lightbeam": {
     "rules": {
       "mirrors": "Een spiegel buigt het licht langs elk van zijn kanten. De streepjes eromheen laten zien hoe hij nog kan liggen: de meeste geven een kwartslag, sommige blijven daar net onder en sturen het licht schuin weg.",
