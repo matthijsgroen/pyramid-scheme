@@ -225,7 +225,7 @@ the tile is the sandstone sequence tile with its glyph, the board is the process
 procession door" (the two facts, the first read resets, the door rule, the cast glyphs, the mark exclusion);
 §1 states that a realisation may withhold a door behind a reading that is always possible where the reset is
 made; §8 Settled. `docs/game-design/puzzles/procession.md` gains a short "At a door" section.
-`docs/handover-stonegate.md` and the roadmap's "Designed, not built" move to built.
+`docs/roadmap.md`'s card moves to built.
 
 **Tests prove:** the Lock playground offers the binding and carves processional with it (playground spec).
 

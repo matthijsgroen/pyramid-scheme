@@ -169,7 +169,7 @@ export type LockMechanic = Toggle | Activator | Flame | Sequence | ForkSwitch
  * STONES ON PLATES, the one lock-wide control that is not a mechanic. A stone rests on a plate or is in the
  * player's hand; stones are alike, so a stone is written as the plate it starts on. A plate opens its
  * `weighted` gates while a stone rests on it and its `empty` gates while none does; both may be empty, which
- * makes it a shelf. See docs/superpowers/specs/2026-10-04-stones-acceptance.md.
+ * makes it a shelf. See docs/game-design/lock-curriculum.md, "Stones".
  */
 export type Weights = {
   readonly plates: Readonly<

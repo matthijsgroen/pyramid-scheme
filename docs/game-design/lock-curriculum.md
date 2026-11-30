@@ -22,6 +22,14 @@ folders; relay and doubleBack take three actions and stand in expert by the desi
 go" tables are the older per-site layers; the one-lock-per-floor proposal is in
 [`lock-placement.md`](lock-placement.md).
 
+## Working on a lock
+
+- A lock file's first line names its author: `// designed by: <name>`. Only the author edits the header.
+- Check one with `yarn lock <name>` (draws it and runs every check), or in the Lock editor (develop mode: 7 taps on
+  the title, Travel, "Lock editor"; "Carve and play" tries it on a floor).
+- A lock `yarn lock` refuses is renamed `<name>-blocked.lock`, never silently edited.
+- When a lock is ready, "place <lock> on <site>" and Claude carves, bakes and gates it.
+
 ## The rule
 
 **A mechanic appears alone before it appears in company.** A player who meets a lever, a drop and a door
@@ -50,6 +58,10 @@ the route, or its fog is lost on a re-carve: the bake picks a seed that gives it
 
 One layer per site, never per floor (`floor-as-puzzle-brainstorm.md`): a site carries one lesson or one
 lock, not a sampler.
+
+**Tiers escalate.** Starter has no locks; junior introduces each mechanic as a lesson; expert mixes them;
+master takes mechanics deep and mixes them on big multi-storey floors, alternating floors of great halls with
+set pieces and floors with one big (bathHouse-sized) lock; wizard's own layer is the sand web.
 
 ## What each lock leans on
 
@@ -175,11 +187,14 @@ asks for more stones than it has.
 Natural homes: Djoser's building site (masonsRamp), Giza's counterweights (counterweight), the Book of the
 Dead's weighing (twoStones).
 
-## Not yet true
+## Mechanics not built
 
-- **Stones and plates are a proposal**, carried beside the shared `Lock` type as `weights`. They need a
-  contract addition and engine work before they bake; the acceptance criteria are in
-  `docs/superpowers/specs/2026-10-04-stones-acceptance.md`.
+Pitched, not decided: a ferry (crosses with you, only from its side: Nile Delta, Ibis), water levels (the Nile
+rising in steps, some gaps crossable only flooded), a turntable (a room facing one exit, turning one way), a
+crumbling floor (a passage that turns one-way once crossed). Sokoban pushing is rejected: the player moves by
+tapping nodes, and a pushed stone can be cornered for good.
+
+## Not yet true
 
 - **Sequences are built.** `tilesInOrder` and plates carve on the playground bench.
 - **A region only drops reach does not carve yet.** None of these needs one: every region is also joined

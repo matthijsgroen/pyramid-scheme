@@ -20,8 +20,8 @@ refactors) waits until the designer asks for it or a placement is blocked by it.
 
 ## A session
 
-- One goal per session, taken from `docs/handover-stonegate.md`. At the end, update the handover and start
-  the next session fresh (`/clear`): a long session re-reads all of itself on every turn.
+- One goal per session, taken from `docs/roadmap.md`. At the end, update its card and start the next session
+  fresh (`/clear`): a long session re-reads all of itself on every turn.
 - A new idea that comes up mid-session goes into the handover or the roadmap, not into the running work,
   unless it blocks the goal.
 

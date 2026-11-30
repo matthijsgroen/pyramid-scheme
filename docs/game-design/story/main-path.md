@@ -200,7 +200,7 @@ an inert mark does. Each wall never changes — the player does.
 The catalogue is six groups (`symbolCatalogue.ts`): 15 gods, 15 professions, 15 animals, 13 artifacts, the
 four Offerings and the Signs. **The tomb-autobiography formula is written with the Offerings** — bread, linen,
 water, a boat — and none of them is found: each is given whole by a ghost of the tier below, on a revisit, for
-the formula wall in the next tier's first treasure tomb (`../../review/junior/formula-wall-spec.md`). Each wall
+the formula wall in the next tier's first treasure tomb (`IMPLEMENTATION.md`, the formula walls). Each wall
 shows the gifts so far and one empty slot; the wizard wall is the first to carry the whole line. The ending
 stays a name.
 

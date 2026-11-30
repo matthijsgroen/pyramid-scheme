@@ -44,7 +44,7 @@ are already consumed. What is missing is every way of _producing_ a lock.
 ### 1. One-way edges, in the carve
 
 **Ships:** an author names two sections and gets a directed passage between them, walkable one way
-only, on the develop-only journey. `docs/one-way-edges-implementation-plan.md` carries the tasks.
+only, on the develop-only journey.
 
 **Why first:** independent of everything else, and `doubleBack` needs two of them. The walk already
 consumes `oneWays`, so this closes the loop on a primitive that is half-built.
@@ -408,7 +408,7 @@ container between its ports, verified once by the sweep.
 
 | Step             | State                                                        |
 | ---------------- | ------------------------------------------------------------ |
-| 1. One-way edges | **planned** — `docs/one-way-edges-implementation-plan.md`    |
+| 1. One-way edges | **done** — drops and ziplines carve as `>>`                  |
 | 3. Marks         | ready to plan; no art, no decisions outstanding              |
 | 4. The handle    | ready to plan once the persisted-state shape is chosen       |
 | 2. Drawing       | ready to plan once the one-asset-or-two question is answered |

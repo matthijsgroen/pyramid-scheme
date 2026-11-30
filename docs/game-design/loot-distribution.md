@@ -11,6 +11,8 @@ Every reward slot in every pyramid site is filled exactly once. There is no rand
 
 Key constraint: **no hieroglyph fragment appears more than once per journey** (relaxed only when there are not enough journeys to distribute the required count).
 
+Every chest and path end carries loot. A puzzle room may be empty; `yarn loot-report` reports the share of puzzles with loot per tier, never enforced. Extra sellables land in puzzle slots first.
+
 ---
 
 ## Reward slot types

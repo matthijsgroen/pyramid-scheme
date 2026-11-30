@@ -62,6 +62,9 @@ All defined in `src/mods/shop/game/pricing.ts`:
 - **Purchase**: the table above.
 - **Waterskin**: `10 × (tierIndex + 1)` — expert 30, master 40, wizard 50.
 
+Starter needs no shop and no money: the first purchase is junior's donkey, which opens expert. Prices are
+authored; the guard only checks them and fails the bake, it never tunes them.
+
 ## Economy model
 
 - **Money is a single global wallet**, spendable at any shop regardless of

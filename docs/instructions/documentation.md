@@ -33,7 +33,6 @@ Stable documents describing how a mechanic works, why it was designed that way, 
 **Does not belong here:**
 
 - Build instructions or agent guidelines → `docs/instructions/`
-- UX research or flow analysis → `docs/ux/`
 - Transient handover briefs → see below
 
 ---
@@ -53,19 +52,15 @@ Each file covers one topic. The entry point for all instruction files is the tab
 **Does not belong here:**
 
 - Feature design or mechanic descriptions → `docs/`
-- UX analysis → `docs/ux/`
 
 ---
 
-## docs/ux/ — UX research and analysis
+## docs/roadmap.md — open work
 
-Flow maps, friction reviews, onboarding findings. These describe the _current observed state_ of the UX, not design decisions. They feed into design docs and the implementation plan, then go stale.
-
-**Belongs here:**
-
-- Flow maps of current screens
-- Friction findings from playtesting or review
-- Onboarding analysis
+The one list of open work, per release milestone (`## Released: to triage`, `## Expert`, `## Master`, `## Wizard`).
+A card is `- [ ] text` (open), `- [~] text` (built, not yet playtested) or `- [x] text` (done); continuation lines
+are indented six spaces. A card the designer has not seen yet goes under its milestone's `### Proposed` heading.
+Playtest checks, designer decisions and leftover art are cards here, not separate lists.
 
 ---
 
@@ -73,7 +68,7 @@ Flow maps, friction reviews, onboarding findings. These describe the _current ob
 
 Transient briefs for the next agent or session — what to build, what's already done, what decisions are resolved. Named `handover-<topic>.md` and placed in `docs/`.
 
-**Lifecycle:** create when handing off mid-feature; delete in the completion commit. The permanent record is the design doc and git history.
+**Lifecycle:** create when handing off mid-feature; delete it when its work lands. Durable knowledge moves into the design doc and open work into `docs/roadmap.md` first; git history keeps the rest.
 
 ---
 
@@ -93,10 +88,9 @@ This applies to **every design doc, wherever it lives** (`docs/game-design/`, `d
 - **The PR description** — the net change this branch delivers.
 - **git history** — what changed when, in which commit.
 
-The repo keeps no standing status tracker: the remaining implementation plan lives outside the
-codebase, so nothing in here has to be kept true as work lands.
+- **`docs/roadmap.md`** — what is still open.
 
-**Smell test — a design doc must contain NONE of these** (each belongs in the tracker/PR/git):
+**Smell test — a design doc must contain NONE of these** (each belongs in the roadmap, the PR or git):
 
 - phase / stage / slice numbers used as progress; `[x]` / `[ ]` / `[~]` checkboxes
 - "DONE / landed / as-built / shipped / not yet built / byte-identical"
@@ -104,7 +98,7 @@ codebase, so nothing in here has to be kept true as work lands.
 - commit SHAs, PR numbers, or branch references
 - a per-phase build plan, kickoff prompt, or handover section
 
-Find one while editing? Move it to the tracker and delete it from the doc — never add another.
+Find one while editing? Move it to the roadmap and delete it from the doc — never add another.
 
 ---
 
@@ -145,8 +139,8 @@ has been walked into (state it as a hazard, not as an incident report).
 | Mechanic design, system decisions  | `docs/game-design/<topic>.md`                                                            |
 | Phased build plan for a mechanic   | `docs/<topic>-implementation-plan.md` (delete once shipped, extract durable facts first) |
 | "How to work in area X" guidelines | `docs/instructions/<topic>.md`                                                           |
-| UX flow maps, friction findings    | `docs/ux/<topic>.md`                                                                     |
 | Transient handover brief           | `docs/handover-<topic>.md` (delete on completion)                                        |
+| Open work                          | `docs/roadmap.md`                                                                        |
 | Durable design decisions & backlog | `docs/game-design/design-decisions.md`                                                   |
 | Agent entry point                  | `CLAUDE.md` (root, pointer only)                                                         |
 | Full agent guide                   | `AGENTS.md` (root)                                                                       |

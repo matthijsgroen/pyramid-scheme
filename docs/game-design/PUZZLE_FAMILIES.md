@@ -80,6 +80,12 @@ because "77% of its steps are forced by two local rules", §4.28).
 offers instead — target number (§4.7) is kept deliberately as a short, light board among long ones.
 Nothing in §4.99 was dropped for failing this alone; each has its own reason.
 
+**A revealed hint stays until a move contradicts it or completes it.** A move that writes the hinted value
+(or one on the way to it in that square's tap cycle) follows it, and the hint's markings shrink to what is
+still open. A move that satisfies every decision completes it. Any other move, undo or reset ends it.
+Looking (selecting, pencil mode, focusing) never ends it and restarts the idle timer. The hint shown is
+frozen at reveal; the next reveal computes a fresh one.
+
 ---
 
 ## 3. How difficulty is managed

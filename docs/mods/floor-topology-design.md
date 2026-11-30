@@ -551,10 +551,9 @@ over 414 carves: 237 of 258 unsound carves rejected, and **0 of 156 sound ones**
 hoped it would. `doubleBack` is so constrained that only 1-3 of its 60 attempts reach the check at all,
 so rejecting a bad carve recovered a floor in 3 of 21 measured cases; the other 18 exhausted the budget
 and came back as the named refusal. A named refusal is a large improvement on a silent `unsolvable`, but
-an author still cannot reach a sound floor by re-seeding alone. Two things would: searching the seed at
-bake time (`docs/instructions/baked-carve-seed-plan.md`), or the constructive fix — biasing a side
-chain's attach cell so it lands where `stepRegion` equals its mouth, which removes the failure class
-rather than detecting it.
+an author still cannot reach a sound floor by re-seeding alone. The bake searches the seed for them
+(`src/worldGen/carveSeedSearch.ts`); the constructive fix — biasing a side chain's attach cell so it lands
+where `stepRegion` equals its mouth — would remove the failure class rather than detecting it.
 
 **The residue**, measured on the same sweep: 21 of 258 unsound carves pass every filter — 13 that strand
 and 8 that are unsolvable with a carve matching the authoring. Those are faults the shape cannot show.

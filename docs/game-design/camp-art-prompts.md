@@ -1,6 +1,6 @@
 # Camp art — generation prompts
 
-The art for `CampScene` (`docs/superpowers/specs/2026-10-23-camp-scene-design.md`). One entry per image,
+The art for `CampScene` (`camp.md`). One entry per image,
 under the key `camp/<piece>`; the key is the piece id in `src/ui/atoms/campScene/campCatalogue.ts`, and the
 file lands as `src/assets/camp/<piece>.webp`.
 
@@ -807,7 +807,7 @@ Attach: `art/masters/camp/ref-starCanopy-soft.webp`, `art/masters/camp/cloth.web
 
 ## Layer sources
 
-Finds show in any order (`docs/superpowers/specs/2026-10-23-camp-loot-design.md`): a spot is drawn as its base
+Finds show in any order (`camp.md`): a spot is drawn as its base
 plus one layer per object, and an object's layer is the pixels where its step differs from the step
 without it. Where one object sits on another (the compass on the star cloth), the lower one was never
 painted under the upper one, and its layer would have a hole. A layer source fills that: an extra edit,

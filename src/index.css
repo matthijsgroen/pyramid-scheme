@@ -960,8 +960,8 @@ body {
     calc(var(--spacing-safe-bottom) + var(--spacing) * 2) calc(var(--spacing-safe-left) + var(--spacing) * 2);
 }
 
-/* The board cursor (keyboard-controller-plan.md, cursor look C): the cell under it lifts off the board, larger,
-   lighter, on a shadow, with an ember rim. Drawn for keys and pad only, so touch sees nothing new.
+/* The board cursor (docs/game-design/keyboard-and-controller.md): the cell under it lifts off the board,
+   larger, lighter, on a shadow, with an ember rim. Drawn for keys and pad only, so touch sees nothing new.
 
    The rim is an outline and the shadows a filter, so a family's own rings (box-shadow) still show on it. The
    dark halo under the rim holds it apart from a pale cell, and the tint is under the cell's content, so a

@@ -149,6 +149,18 @@ rare.
 - **No rotation.** One sprite per prop, against the north wall. Facing other walls would cost 2–4 drawings per
   prop plus renderer code; variants buy more variety for the same work.
 
+## Walking a room
+
+A designed room is one stop on the floor graph and joins all its doors through its own floor; the carve digs no
+lattice inside it. The explorer walks round a room's centre object by the shortest way between the doors he uses;
+the walk is found at runtime around standing objects. A room with a centre object has a stop on its walk, and its
+marker sits on that stop, so the tap target and the standing place are one. The map shows a dot at each door in use
+and at the room's stop; room floor cells take no tap. An object that hides the standing explorer fades, as an
+archway does. The dressing decides and the carve grows the room for the object's footprint; the single-cell fallback
+is a rare last resort, counted per tier by the bake. A region with more ways than the room has doors branches the
+extra ways off its corridor outside the room (a porch). A region's control stands on the room's stop, never on a
+corridor beside it.
+
 ## 4. Art, order, and the release
 
 - **The first release is starter only**, finished: the new opening and the meeting with Fez on floor 0, the
@@ -166,5 +178,5 @@ rare.
 | ------------------ | ---------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Claude (subagents) | scaffolds for new props, prompts in the repaint queue, the activity table, the carve change, story content | in batches; the queue is always stocked in the order that matters                                                                                          |
 | The user           | painting, in short sessions                                                                                | `yarn repaint` lists what is owed; generate; `yarn repaint <key> --land` imports and measures it; look in Storybook; a bad roll gets a `**Re-roll:**` line |
-| Claude             | landing a batch                                                                                            | commits, tokens, docs, and the playtest backlog in one pass after a painting session                                                                       |
-| The user           | story testing                                                                                              | Storybook's story beats (#319); in the game, develop-mode jumps straight to a story room; what is not yet played goes in `docs/playtest-backlog.md`        |
+| Claude             | landing a batch                                                                                            | commits, tokens, docs, and the roadmap in one pass after a painting session                                                                                |
+| The user           | story testing                                                                                              | Storybook's story beats (#319); in the game, develop-mode jumps straight to a story room; what is not yet played goes in `docs/roadmap.md`                 |
