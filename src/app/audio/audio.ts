@@ -11,6 +11,13 @@ const defaultContext = (): AudioContextLike | undefined => {
   return Context ? new Context() : undefined
 }
 
+// iOS plays Web Audio in its "ambient" session, which can stay silent until a media element (the music) has
+// played once, so effects sounded only after Music was switched on. "playback" makes the game's own switches
+// the only ones that decide. Safari 16.4+; other browsers have no audioSession and ignore this.
+const audioSession = (globalThis.navigator as (Navigator & { audioSession?: { type: string } }) | undefined)
+  ?.audioSession
+if (audioSession) audioSession.type = "playback"
+
 // Fetching the track once puts the whole file in the service worker's music cache, so it plays offline after.
 const warmCache = (url: string) => void fetch(url).catch(() => {})
 
