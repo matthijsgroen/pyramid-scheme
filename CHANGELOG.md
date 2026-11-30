@@ -18,6 +18,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Rush hour: your boat now always starts in one of the two middle rows, so a board can no longer be read off from the edge.
 - Sudoku, futoshiki and sumplete take on the colours of their place: the Nile, lamplight, or lapis and gold.
 - Themed expeditions mix in more puzzle types: sudoku, futoshiki and sumplete can turn up in any of them, rush hour and balance scale in the ibis marsh.
 - Junior canister boards vary: some open the other way round, some start with the water split over two.
