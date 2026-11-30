@@ -4,6 +4,9 @@ The one list of open work, per release milestone. The progress board in Herdr re
 by adding `branch: <name>` (an indented line under the card) and ticking boxes. Released tiers' leftovers wait in
 the triage list until the designer marks each done or still open.
 
+Status: `- [ ]` open, `- [~]` built but not yet playtested, `- [x]` done. A card whose `branch:` has a worktree shows
+as in progress, with an open PR as review, with a merged PR as to test until it is ticked.
+
 ## Released: to triage
 
 ### Starter
