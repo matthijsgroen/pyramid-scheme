@@ -519,6 +519,31 @@
       "erase": "erase"
     }
   },
+  "pyramids": {
+    "name": "Pyramid Field",
+    "goal": "Every row and every column holds each height once, and every edge number matches what can be seen from there.",
+    "rules": {
+      "heights": "Every row and every column holds each height exactly once.",
+      "sight": "A number on the edge says how many pyramids you see looking in from there: a taller pyramid hides every lower one behind it.",
+      "enter": "Choose a square, then a height. Switch to the pencil to jot down the heights a square could still hold."
+    },
+    "hint": {
+      "mistake": {
+        "value": "One of the heights here cannot be right. Take it back out and look again.",
+        "note": "This square's notes have ruled out the height that belongs here. Clear them and start it over."
+      },
+      "edgeOne": "Only one pyramid shows from this edge, so the first one hides all the rest: it is the tallest, {{value}}.",
+      "edgeFull": "From this edge every pyramid in the line is in view, so none hides another: the line rises one step at a time.",
+      "nakedSingle": "Every other height is already taken in this row or column — only {{value}} is left for this square.",
+      "hiddenSingle": {
+        "row": "{{value}} fits in no other square of this row, so this is where it goes.",
+        "col": "{{value}} fits in no other square of this column, so this is where it goes."
+      },
+      "sightLimit": "The edge number here is {{clue}}. That many pyramids must show from there, so this square can stand no taller than {{bound}}.",
+      "oppositePair": "Read this line from both ends at once, edge numbers {{clue}} and {{other}}: no filling both of them accept puts {{value}} in this square.",
+      "caseSplit": "Suppose this square held {{value}}: follow it through and the board breaks. So it cannot be {{value}}."
+    }
+  },
   "lightbeam": {
     "rules": {
       "mirrors": "A mirror bends the light off either of its faces. The small marks around it show the other ways it can lie: most turn the light a quarter, and some stop short of that and send it off at a slant.",
