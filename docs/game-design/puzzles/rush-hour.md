@@ -20,6 +20,8 @@ uncertainty in it earns a slot.
 - A piece slides along its own lane only — **never across it, never off the board**.
 - A piece stops where something stops it: another piece, a walled cell, or the edge.
 - **Piece 0 is the player's own.** It is horizontal, two cells, and the way out is the east end of its row.
+  That row is always one of the two middle rows: a piece across an edge row has only one way to clear it,
+  which a player reads off rather than works out.
 - The board is done when the player's piece has its nose on that edge.
 
 **There is no illegal position and no move budget**, which has two consequences worth stating. There is

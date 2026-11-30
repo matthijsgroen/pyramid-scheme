@@ -91,8 +91,9 @@ const drawPieces = (random: () => number, options: RushHourOptions): Piece[] | u
   }
 
   // The player's piece: two cells, horizontal, and near the far side from the way out — a piece that
-  // starts halfway there has half a board to be blocked in.
-  const lane = Math.floor(random() * size)
+  // starts halfway there has half a board to be blocked in. Its lane is one of the two middle rows: a
+  // blocker across an edge row can only clear it one way, so the board is read rather than solved.
+  const lane = Math.floor(size / 2) - 1 + Math.floor(random() * 2)
   take({ lane, offset: Math.floor(random() * 2), len: 2, horizontal: true })
 
   // The blockers, standing ACROSS the player's lane somewhere to the right of it.

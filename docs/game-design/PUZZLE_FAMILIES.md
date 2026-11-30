@@ -633,6 +633,97 @@ shared tail gives 10:15. Three hour-crossings out of four clues, and every step 
 - **Risk:** the family collapses to §4.5 the moment a board has one chain, or two chains that never meet.
   Generation has to refuse those, not merely avoid them. Overlap with §4.34 is the other probe (see there).
 
+### 4.36 Trios (sorting the amulets) — _(proposed, from expert; knowing how many is what makes it deduction)_
+
+A tray of amulet cards and a row of empty boxes: every trio hidden in the tray has a box, and the tray
+holds exactly as many trios as there are boxes. The card game Set, turned from a race into a puzzle.
+
+- **The trio rule:** every card has four features — **count** (1, 2, 3), **colour**, **shape** and **fill**
+  (open, hatched, solid), each with three values. Three cards are a trio when every feature is either the
+  same on all three or different on all three. Any two cards name exactly one third card that completes
+  them, which is the fact every rung below leans on.
+- **Operates:** 9 cards dealt face up (12 at wizard) and one empty row per trio on the table. The player
+  taps three cards into a row; a row that is not a trio, or one already found, refuses them. **A card may
+  sit in more than one trio** — the trios overlap, and that is half of what makes the last one hard.
+- **Why the count makes it more than a race:** finding A trio on a table is a visual search, and its only
+  hint is the answer (P1, P6). Knowing how many there are turns the last one into a hunt with a method:
+  every pair names one third card, so 36 pairs at 9 cards is a finite check, and a card's pairs can be
+  ruled out one at a time. The race version, one trio and a clock, lives on as a trap
+  (`TRAP_FAMILIES.md` §5.6).
+- **Ladder:** same (a trio where most features are shared — seen at a glance) → mixed (half shared, half
+  different) → **all different** (no feature shared: the trio the eye never groups, and the one players
+  miss) → overlap (a trio that reuses a card already boxed, which players stop looking at). Four rungs,
+  read off the trios the deal holds.
+- **Knobs:** feature count (3 at its debut — colour fixed — so 27 kinds of card; 4 after, 81) · cards
+  dealt (9, 12) · trios on the table · how many trios are all-different · how many share a card.
+- **Scaling:** by WHICH trios, not by how many cards. The deal decides the rungs: a junior-feel board is
+  three trios that each share two features; a hard one is a nine-card deal whose last trio shares
+  nothing and reuses a boxed card. **It debuts at expert** (T3), at the bottom of its own scale (P4):
+  three features, two or three trios, at most one all-different. Master four features with the
+  all-different and overlap rungs, wizard 12 cards.
+- **Generation:** deal, then test every one of the C(9,3) = 84 triples (220 at 12) and keep the board
+  when its trios match the tier's recipe — count, all-different share, overlap. Nothing deeper to verify:
+  the trios a deal holds are a fact of the deal.
+- **UI:** easy. Cards are drawn shapes (glyph-like, SVG), the rows are tap-to-fill strips, three cards wide.
+  No new input atom.
+- **A trio found twice lights its row.** Picking a trio already boxed does not just refuse it: the row
+  that holds it lights up. Late in a board most of the hunt is re-finding trios already found, and that
+  is checking, not reasoning; the light ends it at once without saying anything about the trios still
+  missing.
+- **Hint affordance (P6):** a card, never the trio. "The green hatched circle is in a trio you have not
+  boxed" names one card and leaves the pair to the player — the pair check is the method, and a second
+  hint can name a partner.
+- **Risk:** **colour is a feature, so a colour-blind player loses a quarter of the rule.** The three
+  colours must differ in lightness as well as hue (never red against green), and colour is the feature
+  its debut leaves out. Second risk is the last trio as a wall: a nine-card deal with an all-different
+  overlapping trio is genuinely hard (a playtester found two of three), so that rung waits for master.
+- **Theme:** open. The amulet framing suggests `funerary`; a merchant's crates suggest `trade`.
+
+### 4.38 Pyramids (seen from the edge) — _(proposed; expert or master, after a playtest)_
+
+A field of pyramids of every height, and from each edge a count of how many a traveller standing there
+can see. A taller pyramid hides every lower one behind it. The classic **Skyscrapers**, and here the
+towers are what the game is named after.
+
+- **Operates:** an N×N grid; every row and column holds the heights 1 to N once each. Around the edge,
+  some lines carry a number: how many pyramids are visible from that end. The player sets a height in
+  each square from the same number pad futoshiki uses, and the square draws a pyramid of that height.
+- **What is new against sudoku and futoshiki:** both are Latin squares too, but their clues are local —
+  a sign between two squares, a chamber. A sight line is a clue about a WHOLE line at once, and about
+  order, so it reasons in a way neither does.
+
+```
+      2   1   3   2
+  2 [ 3 | 4 | 1 | 2 ] 2
+  1 [ 4 | 3 | 2 | 1 ] 4
+  3 [ 1 | 2 | 4 | 3 ] 2
+  2 [ 2 | 1 | 3 | 4 ] 1
+      2   4   1   2
+```
+
+- **Ladder:** edge one (a 1 puts the tallest first) → edge full (an N puts the line in rising order) →
+  **sight limit** (a clue of c keeps the tallest at least c−1 squares in, and caps every height near the
+  edge) → last-one (row and column) → **opposite pair** (the two ends of one line together: 2 and 2 on a
+  4-line rule out the tallest on either end) → case split. Six rungs, the sight limit the new one.
+- **Knobs:** N (4 to 6) · how many edge clues are left · given heights inside the grid · required rung.
+- **Scaling:** by size up to 6 and then by thinning the edge. A 6×6 with every clue is easier than a 5×5
+  with half of them gone, so the clue count carries the upper tiers, not a 7×7 (§6: a bigger Latin square
+  is where futoshiki's clock ran out).
+- **Generation:** draw a Latin square, read every edge count off it, then thin clues while the technique
+  solver still finishes unaided — the eclipse shape. Givens inside the grid only where thinning alone
+  cannot reach a unique board.
+- **UI:** easy. The futoshiki board and pad with a ring of edge numbers; each square draws a stepped
+  pyramid whose height is the value, the digit beside it, so the board reads at a glance which way a line
+  rises.
+- **Hint affordance (P6):** strong. "From this edge you see four, so this row rises 1, 2, 3, 4" and "a
+  three on this end keeps the 5 two squares in" each name a square and the reason.
+- **Risk:** a third Latin square next to sudoku and futoshiki. The clue is different enough to play
+  differently; the risk is that a player SEES the same board. The pyramid drawing in each square is what
+  keeps it apart.
+- **Tier:** expert or master — tiers not yet released, so it can debut there without touching a save.
+  The designer plays a prototype first, and the debut tier is chosen from that.
+- **Theme:** open; it is a pyramid field, so it suits any site the expedition walks.
+
 ## 4.99 Considered and dropped
 
 **These are not a backlog.** Each was in §4 and was taken out, and the reason is recorded so the idea is
@@ -725,6 +816,27 @@ Two things killed the puzzle-room version, and either is fatal on its own:
   climb and no move to name short of the answer.
 - **What is lost:** the historical flavour. That is available as dressing on a family that has reasoning.
 
+### 4.37 Pyramid patience (pairs to thirteen)
+
+- **Was for:** the card patience laid out as a pyramid, every card face up: take away two free cards that
+  add to thirteen, until the pyramid is cleared. Light arithmetic, and the order of the pairs is the
+  puzzle. The name did half the theming.
+- **The designer played it and did not enjoy it: the stock pile brought luck in.** The patience as dealt
+  draws from a face-down stock, so whether a pyramid clears depends on the order the stock turns up, not
+  on the player. An all-open deal would remove that, but it is not the game that was played, and nothing
+  else argued for it. Never built, never placed.
+- **What is lost:** a planning family dressed as a pyramid. Rush hour and canisters already carry planning.
+
+### 4.39 Code seal (Mastermind, solved from past tries)
+
+- **Was for:** a tomb seal of four symbols, a few earlier tries on it with their marks (● right symbol in
+  the right place, ○ right symbol in the wrong place), and the code to be worked out from them without
+  guessing. Pure deduction, unique by construction.
+- **It does not fit the solve-time budget (§3.2).** Every try constrains all four places at once and the
+  marks never say which symbol earned them, so the deduction is a search over whole codes rather than a
+  chain of small steps; the designer judged it would not land between two and six minutes. Never built,
+  never placed.
+
 ---
 
 ## 5. The shared grid engine
@@ -815,6 +927,7 @@ Legend: **◐** introduce (gentle, at the bottom of the family's _own_ scale) ·
 | Eye of Horus fractions | unit fractions        |     —      |    —     |    ◐     |    ●     | ★ (general) |
 | Sumplete               | add + elimination     |     —      |    —     |  ◐ 5×5   |  ● 7×7   |    ★ 9×9    |
 | Hidato / beehive       | number line + path    |  ◐ 14 hex  | ● 19 hex |   ● 26   | ● 37 hex |  ★ 61 hex   |
+| Trios                  | matching by features  |     —      |    —     |   ◐ 9    | ● 9 + 4  |    ★ 12     |
 
 Three placement rules make the table behave:
 
@@ -861,6 +974,28 @@ The felt arc this produces:
 
 Each tier introduces 1–2 genuinely new things while deepening the rest — the
 freshness cadence.
+
+### 7.1 Debut cadence — the target for new families
+
+Measured on the baked world (2026-11-30), puzzle rooms per tier against the families a player meets there
+for the first time (seeded families only):
+
+| Tier    | Puzzle rooms | Families | New | Rooms per new family |
+| ------- | -----------: | -------: | --: | -------------------: |
+| starter |          101 |        5 |   5 |                  ~20 |
+| junior  |          186 |       14 |   9 |                  ~21 |
+| expert  |          342 |       14 |   0 |                    — |
+| master  |          457 |       13 |   0 |                    — |
+| wizard  |          756 |       13 |   0 |                    — |
+
+The last new family arrives halfway through junior; the 1,555 rooms after it hold none. Keeping the
+starter–junior line of one debut per ~20 rooms would take ~78 more families, which is not the aim: the
+upper tiers also refresh by deepening (an 8×8 eclipse plays differently from a 4×4), and a variant on a
+known board counts for part of a family.
+
+**Target: the line tapers, each tier about half the one before** — expert ~8 new families, master ~4,
+wizard ~2, about 14 in all, which doubles the catalogue. Proposed and placed there so far: trios (§4.36,
+expert), pyramids (§4.38, expert or master after a playtest).
 
 ---
 
