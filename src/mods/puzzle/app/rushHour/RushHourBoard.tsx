@@ -138,12 +138,13 @@ export const RushHourBoard: FC<Props> = ({
           />
         ))}
 
-        {/* Rings on the water where a boat has just moved off (useWake.ts). Under the pieces, over the
+        {/* Rings on the water where a boat has just moved off (useWake.ts). Under the pieces — held there by
+          z-index, since a running animation gets a layer of its own and Safari may paint it over them — over the
           ground; a player who asked for less motion gets none. */}
         {wake.ripples.map(ripple => (
           <div
             key={ripple.id}
-            className="pointer-events-none absolute animate-ripple rounded-full border-2 border-white/70 motion-reduce:hidden"
+            className="pointer-events-none absolute z-0 animate-ripple rounded-full border-2 border-white/70 motion-reduce:hidden"
             style={{
               left: `${(ripple.cell % puzzle.size) * share}%`,
               top: `${Math.floor(ripple.cell / puzzle.size) * share}%`,
@@ -193,7 +194,7 @@ export const RushHourBoard: FC<Props> = ({
                 // and a box that moves by `left`/`top` leaves that shadow smeared across the street behind
                 // it on iOS. On its own layer the move is a composite rather than a repaint, so nothing of
                 // the piece is left where it has been.
-                "absolute cursor-lift transform-gpu rounded-lg border-2 transition-[left,top] duration-150",
+                "absolute cursor-lift z-1 transform-gpu rounded-lg border-2 transition-[left,top] duration-150",
                 mine ? skin.player : skin.piece,
                 mine ? skin.playerEdge : skin.pieceEdge,
                 pinned ? "cursor-default" : "cursor-grab",
