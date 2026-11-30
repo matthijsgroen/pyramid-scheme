@@ -515,6 +515,31 @@
       "erase": "pyyhi"
     }
   },
+  "pyramids": {
+    "name": "Pyramidikenttä",
+    "goal": "Jokaisella rivillä ja jokaisessa sarakkeessa on jokainen korkeus kerran, ja jokainen reunan numero vastaa sitä, mitä sieltä näkyy.",
+    "rules": {
+      "heights": "Jokaisella rivillä ja jokaisessa sarakkeessa on jokainen korkeus tasan kerran.",
+      "sight": "Reunan numero kertoo, montako pyramidia näet sieltä sisään katsoessasi: korkeampi pyramidi peittää kaikki matalammat takanaan.",
+      "enter": "Valitse ruutu ja sitten korkeus. Vaihda lyijykynään, niin voit merkitä, mitkä korkeudet ruutuun vielä sopisivat."
+    },
+    "hint": {
+      "mistake": {
+        "value": "Yksi täällä olevista korkeuksista ei voi olla oikein. Ota se pois ja katso uudelleen.",
+        "note": "Tämän ruudun muistiinpanoista puuttuu korkeus, joka kuuluu tähän. Tyhjennä ne ja aloita ruutu alusta."
+      },
+      "edgeOne": "Tältä reunalta näkyy vain yksi pyramidi, joten ensimmäinen peittää kaikki muut: se on korkein, {{value}}.",
+      "edgeFull": "Tältä reunalta näkyy linjan jokainen pyramidi, joten mikään ei peitä toista: linja nousee askel kerrallaan.",
+      "nakedSingle": "Kaikki muut korkeudet ovat jo käytössä tällä rivillä tai tässä sarakkeessa. Vain {{value}} jää tähän ruutuun.",
+      "hiddenSingle": {
+        "row": "{{value}} ei sovi mihinkään muuhun ruutuun tällä rivillä, joten se tulee tähän.",
+        "col": "{{value}} ei sovi mihinkään muuhun ruutuun tässä sarakkeessa, joten se tulee tähän."
+      },
+      "sightLimit": "Reunan numero tässä on {{clue}}. Sieltä täytyy näkyä niin monta pyramidia, joten tämä ruutu voi olla korkeintaan {{bound}}.",
+      "oppositePair": "Lue tämä linja molemmista päistä yhtä aikaa, reunanumerot {{clue}} ja {{other}}: mikään täyttö, jonka molemmat hyväksyvät, ei laita tähän ruutuun korkeutta {{value}}.",
+      "caseSplit": "Oletetaan, että tässä ruudussa olisi {{value}}: seuraa sitä eteenpäin, niin ruudukko menee ristiriitaan. Siksi se ei voi olla {{value}}."
+    }
+  },
   "lightbeam": {
     "rules": {
       "mirrors": "Peili kääntää valon kummalta tahansa puoleltaan. Sen ympärillä olevat pienet merkit näyttävät, mihin muihin asentoihin sen voi kääntää. Useimmat kääntävät valoa neljänneksen, ja jotkut vähemmän, jolloin valo lähtee vinoon.",

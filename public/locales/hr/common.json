@@ -524,6 +524,31 @@
       "erase": "obriši"
     }
   },
+  "pyramids": {
+    "name": "Polje piramida",
+    "goal": "U svakom retku i svakom stupcu svaka se visina pojavljuje jednom, a svaki broj na rubu slaže se s onim što se odande vidi.",
+    "rules": {
+      "heights": "U svakom retku i svakom stupcu svaka se visina pojavljuje točno jednom.",
+      "sight": "Broj na rubu kaže koliko piramida vidiš kad gledaš odande: viša piramida skriva svaku nižu iza sebe.",
+      "enter": "Odaberi polje, a zatim visinu. Prebaci na olovku da zapišeš visine koje još mogu stati u polje."
+    },
+    "hint": {
+      "mistake": {
+        "value": "Jedna od visina ovdje ne može biti točna. Obriši je i pogledaj opet.",
+        "note": "Bilješke u ovom polju isključile su visinu koja ovamo pripada. Obriši ih i kreni ispočetka."
+      },
+      "edgeOne": "S ovog ruba vidi se samo jedna piramida, pa prva skriva sve ostale: ona je najviša, {{value}}.",
+      "edgeFull": "S ovog ruba vidi se svaka piramida u nizu, pa nijedna ne skriva drugu: niz raste korak po korak.",
+      "nakedSingle": "Sve druge visine već su zauzete u ovom retku ili stupcu — za ovo polje ostaje samo {{value}}.",
+      "hiddenSingle": {
+        "row": "{{value}} ne stane ni u jedno drugo polje ovog retka, pa ide ovamo.",
+        "col": "{{value}} ne stane ni u jedno drugo polje ovog stupca, pa ide ovamo."
+      },
+      "sightLimit": "Broj na ovom rubu je {{clue}}. Toliko se piramida mora vidjeti odande, pa ovo polje ne može biti više od {{bound}}.",
+      "oppositePair": "Čitaj ovaj niz s oba kraja odjednom, brojevi na rubu {{clue}} i {{other}}: nijedno popunjavanje koje oba prihvaćaju ne stavlja {{value}} u ovo polje.",
+      "caseSplit": "Pretpostavi da je u ovom polju {{value}}: prati to dalje i ploča se raspada. Dakle, ne može biti {{value}}."
+    }
+  },
   "lightbeam": {
     "rules": {
       "mirrors": "Zrcalo odbija svjetlo s obje svoje strane. Male oznake oko njega pokazuju kako još može stajati: većina okreće svjetlo za četvrtinu kruga, a neka manje, pa ga pošalju ukoso.",

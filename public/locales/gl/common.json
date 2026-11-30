@@ -515,6 +515,31 @@
       "erase": "borrar"
     }
   },
+  "pyramids": {
+    "name": "Campo de pirámides",
+    "goal": "En cada fila e en cada columna sae cada altura unha soa vez, e cada número do bordo coincide co que se ve desde alí.",
+    "rules": {
+      "heights": "En cada fila e en cada columna sae cada altura exactamente unha vez.",
+      "sight": "Un número no bordo di cantas pirámides ves mirando desde alí: unha pirámide máis alta tapa todas as máis baixas que ten detrás.",
+      "enter": "Escolle un cadro e despois unha altura. Cambia ao lapis para apuntar as alturas que aínda poderían ir nun cadro."
+    },
+    "hint": {
+      "mistake": {
+        "value": "Unha das alturas de aquí non pode estar ben. Quítaa e mira outra vez.",
+        "note": "As notas deste cadro descartaron a altura que vai aquí. Bórraas e empeza outra vez."
+      },
+      "edgeOne": "Desde este bordo só se ve unha pirámide, así que a primeira tapa todas as demais: é a máis alta, {{value}}.",
+      "edgeFull": "Desde este bordo vense todas as pirámides da liña, así que ningunha tapa outra: a liña sobe chanzo a chanzo.",
+      "nakedSingle": "Todas as outras alturas xa están collidas nesta fila ou nesta columna. Para este cadro só queda o {{value}}.",
+      "hiddenSingle": {
+        "row": "O {{value}} non cabe en ningún outro cadro desta fila, así que vai aquí.",
+        "col": "O {{value}} non cabe en ningún outro cadro desta columna, así que vai aquí."
+      },
+      "sightLimit": "O número deste bordo é {{clue}}. Desde alí teñen que verse tantas pirámides, así que este cadro non pode pasar de {{bound}}.",
+      "oppositePair": "Le esta liña desde os dous extremos á vez, cos números do bordo {{clue}} e {{other}}: ningunha forma de enchela que valla para os dous pon o {{value}} neste cadro.",
+      "caseSplit": "Supón que este cadro tivese o {{value}}: segue o fío e o taboleiro non cadra. Así que non pode ser o {{value}}."
+    }
+  },
   "lightbeam": {
     "rules": {
       "mirrors": "Un espello desvía a luz por calquera das súas dúas caras. As marquiñas de arredor amosan as outras formas en que pode estar: a maioría xiran a luz un cuarto de volta, e algunhas menos, e mándana en diagonal.",

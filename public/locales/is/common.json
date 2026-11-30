@@ -515,6 +515,31 @@
       "erase": "stroka út"
     }
   },
+  "pyramids": {
+    "name": "Pýramídavöllur",
+    "goal": "Hver hæð kemur einu sinni fyrir í hverri röð og hverjum dálki, og hver tala á brúninni passar við það sem sést þaðan.",
+    "rules": {
+      "heights": "Hver hæð kemur nákvæmlega einu sinni fyrir í hverri röð og hverjum dálki.",
+      "sight": "Tala á brúninni segir hve marga pýramída þú sérð þegar þú horfir inn þaðan: hærri pýramídi felur alla lægri fyrir aftan sig.",
+      "enter": "Veldu reit og svo hæð. Skiptu yfir í blýantinn til að skrifa hjá þér hæðirnar sem gætu enn verið í reit."
+    },
+    "hint": {
+      "mistake": {
+        "value": "Ein af hæðunum hér getur ekki verið rétt. Taktu hana út og skoðaðu aftur.",
+        "note": "Minnismiðarnir í þessum reit hafa útilokað hæðina sem á heima hér. Hreinsaðu þá og byrjaðu upp á nýtt."
+      },
+      "edgeOne": "Aðeins einn pýramídi sést frá þessari brún, svo sá fyrsti felur alla hina: hann er hæstur, {{value}}.",
+      "edgeFull": "Frá þessari brún sjást allir pýramídarnir í línunni, svo enginn felur annan: línan hækkar um eitt þrep í einu.",
+      "nakedSingle": "Allar hinar hæðirnar eru þegar notaðar í þessari röð eða dálki — aðeins {{value}} er eftir fyrir þennan reit.",
+      "hiddenSingle": {
+        "row": "{{value}} passar í engan annan reit í þessari röð, svo hún á heima hér.",
+        "col": "{{value}} passar í engan annan reit í þessum dálki, svo hún á heima hér."
+      },
+      "sightLimit": "Talan á brúninni hér er {{clue}}. Svo margir pýramídar verða að sjást þaðan, og því getur þessi reitur ekki verið hærri en {{bound}}.",
+      "oppositePair": "Lestu þessa línu frá báðum endum í einu, brúnartölurnar {{clue}} og {{other}}: engin útfylling sem þær samþykkja báðar setur {{value}} í þennan reit.",
+      "caseSplit": "Segjum að í þessum reit væri {{value}}: fylgdu því eftir og borðið gengur ekki upp. Svo hann getur ekki verið {{value}}."
+    }
+  },
   "lightbeam": {
     "rules": {
       "mirrors": "Spegill beygir ljósið af hvorri hlið sem er. Litlu merkin í kringum hann sýna hvernig annars hann getur snúið: flestir beygja ljósið um fjórðung, en sumir minna og senda það á ská.",

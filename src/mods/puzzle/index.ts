@@ -12,9 +12,10 @@ import { SUDOKU_META } from "./game/sudoku/meta"
 import { RUSH_HOUR_META } from "./game/rushHour/meta"
 import { PROCESSION_META } from "./game/procession/meta"
 import { PROCESSION_DOOR_META } from "./game/processionDoor/meta"
+import { PYRAMIDS_META } from "./game/pyramids/meta"
 
 // The puzzle mod descriptor. Owns the general math-puzzle families (sumplete, balance-scale, futoshiki,
-// eclipse, constellation, star battle, twin stars, hidato, sudoku). A root mod: it stays on in
+// eclipse, constellation, star battle, twin stars, hidato, sudoku, pyramids). A root mod: it stays on in
 // production (turning it off leaves puzzle rooms with no family, so they only auto-resolve via
 // the family-absence pass-through — a degenerate world, not a playable one). It is a real REGISTERED_MODS entry anyway so its family
 // metadata flows through MOD_FAMILY_META like every other mod's — adding a new puzzle family is then a
@@ -44,5 +45,6 @@ export const puzzleMod: ModDescriptor = {
     RUSH_HOUR_META,
     PROCESSION_META,
     PROCESSION_DOOR_META,
+    PYRAMIDS_META,
   ],
 }

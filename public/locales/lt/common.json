@@ -533,6 +533,31 @@
       "erase": "ištrinti"
     }
   },
+  "pyramids": {
+    "name": "Piramidžių laukas",
+    "goal": "Kiekvienoje eilutėje ir kiekviename stulpelyje kiekvienas aukštis yra vieną kartą, o kiekvienas skaičius krašte atitinka tai, kas iš ten matyti.",
+    "rules": {
+      "heights": "Kiekvienoje eilutėje ir kiekviename stulpelyje kiekvienas aukštis yra lygiai vieną kartą.",
+      "sight": "Skaičius krašte sako, kiek piramidžių matai, žiūrėdamas iš ten į vidų: aukštesnė piramidė užstoja visas žemesnes, esančias už jos.",
+      "enter": "Pasirink langelį, tada aukštį. Įjunk pieštuką, kad užsirašytum, kokie aukščiai dar gali tikti langeliui."
+    },
+    "hint": {
+      "mistake": {
+        "value": "Vienas iš čia esančių aukščių negali būti teisingas. Išimk jį ir pažiūrėk dar kartą.",
+        "note": "Šio langelio pastabos atmetė aukštį, kuris čia tinka. Išvalyk jas ir pradėk iš naujo."
+      },
+      "edgeOne": "Iš šio krašto matyti tik viena piramidė, todėl pirmoji užstoja visas kitas: ji aukščiausia — {{value}}.",
+      "edgeFull": "Iš šio krašto matyti visos linijos piramidės, todėl nė viena neužstoja kitos: linija kyla po vieną laiptelį.",
+      "nakedSingle": "Visi kiti aukščiai jau užimti šioje eilutėje ar stulpelyje — šiam langeliui lieka tik {{value}}.",
+      "hiddenSingle": {
+        "row": "{{value}} netinka jokiam kitam šios eilutės langeliui, todėl jis turi būti čia.",
+        "col": "{{value}} netinka jokiam kitam šio stulpelio langeliui, todėl jis turi būti čia."
+      },
+      "sightLimit": "Skaičius šiame krašte yra {{clue}}. Tiek piramidžių turi būti matyti iš ten, todėl šis langelis negali būti aukštesnis už {{bound}}.",
+      "oppositePair": "Skaityk šią liniją iš abiejų galų iškart, krašto skaičiai {{clue}} ir {{other}}: joks užpildymas, tinkantis abiem, neįrašo {{value}} į šį langelį.",
+      "caseSplit": "Tarkim, šiame langelyje būtų {{value}}: sek pasekmes, ir lentelėje atsiranda prieštaravimas. Todėl čia negali būti {{value}}."
+    }
+  },
   "lightbeam": {
     "rules": {
       "mirrors": "Veidrodis atmuša šviesą bet kuria savo puse. Maži ženkliukai aplink jį rodo, kaip dar jis gali stovėti: dauguma pasuka šviesą ketvirčiu rato, o kai kurie mažiau ir nukreipia ją įstrižai.",

@@ -515,6 +515,31 @@
       "erase": "sil"
     }
   },
+  "pyramids": {
+    "name": "Piramit Alanı",
+    "goal": "Her satırda ve her sütunda her yükseklik bir kez olsun ve kenardaki her sayı oradan görünenle uyuşsun.",
+    "rules": {
+      "heights": "Her satırda ve her sütunda her yükseklik tam bir kez bulunur.",
+      "sight": "Kenardaki bir sayı, oradan bakınca kaç piramit gördüğünü söyler: daha yüksek bir piramit, arkasındaki bütün alçak piramitleri gizler.",
+      "enter": "Bir kare, sonra bir yükseklik seç. Bir kareye hâlâ hangi yüksekliklerin girebileceğini not etmek için kaleme geç."
+    },
+    "hint": {
+      "mistake": {
+        "value": "Buradaki yüksekliklerden biri doğru olamaz. Onu sil ve yeniden bak.",
+        "note": "Bu karenin notları, buraya ait olan yüksekliği dışarıda bırakmış. Notları temizle ve bu kareye baştan başla."
+      },
+      "edgeOne": "Bu kenardan tek bir piramit görünüyor, yani ilki bütün diğerlerini gizliyor. En yüksek olan o: {{value}}.",
+      "edgeFull": "Bu kenardan sıradaki her piramit görünüyor, yani hiçbiri ötekini gizlemiyor: sıra adım adım yükseliyor.",
+      "nakedSingle": "Öbür bütün yükseklikler bu satırda ya da sütunda zaten kullanılmış. Bu kare için sadece {{value}} kaldı.",
+      "hiddenSingle": {
+        "row": "{{value}} bu satırın başka hiçbir karesine uymuyor. Yani yeri burası.",
+        "col": "{{value}} bu sütunun başka hiçbir karesine uymuyor. Yani yeri burası."
+      },
+      "sightLimit": "Bu kenardaki sayı {{clue}}. Oradan o kadar piramit görünmeli, o yüzden bu kare en fazla {{bound}} yüksekliğinde olabilir.",
+      "oppositePair": "Bu sırayı iki ucundan birden oku, kenar sayıları {{clue}} ve {{other}}: ikisine de uyan hiçbir dolgu bu kareye {{value}} koymuyor.",
+      "caseSplit": "Bu karede {{value}} olduğunu varsay: sonuna kadar izle, tahta çıkmaza giriyor. Demek ki burası {{value}} olamaz."
+    }
+  },
   "lightbeam": {
     "rules": {
       "mirrors": "Bir ayna, ışığı iki yüzünden de çevirir. Çevresindeki küçük işaretler, durabileceği öbür yönleri gösterir: çoğu ışığı çeyrek tur çevirir, bazıları daha az çevirir ve ışığı çapraz gönderir.",

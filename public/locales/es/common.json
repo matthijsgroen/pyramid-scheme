@@ -524,6 +524,31 @@
       "erase": "borrar"
     }
   },
+  "pyramids": {
+    "name": "Campo de pirámides",
+    "goal": "Cada fila y cada columna tiene cada altura una vez, y cada número del borde coincide con lo que se ve desde ahí.",
+    "rules": {
+      "heights": "Cada fila y cada columna tiene cada altura una sola vez.",
+      "sight": "Un número en el borde dice cuántas pirámides ves mirando desde ahí: una pirámide más alta tapa a todas las más bajas que tiene detrás.",
+      "enter": "Elige una casilla, y luego una altura. Cambia al lápiz para apuntar las alturas que todavía caben en una casilla."
+    },
+    "hint": {
+      "mistake": {
+        "value": "Una de las alturas de aquí no puede estar bien. Quítala y vuelve a mirar.",
+        "note": "Las notas de esta casilla descartaron la altura que va aquí. Bórralas y empieza esa casilla de nuevo."
+      },
+      "edgeOne": "Desde este borde se ve una sola pirámide, así que la primera tapa a todas las demás: es la más alta, {{value}}.",
+      "edgeFull": "Desde este borde se ven todas las pirámides de la línea, así que ninguna tapa a otra: la línea sube escalón a escalón.",
+      "nakedSingle": "Todas las otras alturas ya están usadas en esta fila o columna. Para esta casilla solo queda {{value}}.",
+      "hiddenSingle": {
+        "row": "{{value}} no cabe en ninguna otra casilla de esta fila, así que va aquí.",
+        "col": "{{value}} no cabe en ninguna otra casilla de esta columna, así que va aquí."
+      },
+      "sightLimit": "El número del borde aquí es {{clue}}. Desde ahí tienen que verse tantas pirámides, así que esta casilla no puede ser más alta que {{bound}}.",
+      "oppositePair": "Lee esta línea desde los dos extremos a la vez, con los números del borde {{clue}} y {{other}}: ningún relleno que acepten los dos pone {{value}} en esta casilla.",
+      "caseSplit": "Supón que esta casilla tuviera {{value}}: síguelo hasta el final y el tablero deja de cuadrar. Así que no puede ser {{value}}."
+    }
+  },
   "lightbeam": {
     "rules": {
       "mirrors": "Un espejo desvía la luz con cualquiera de sus dos caras. Las marquitas alrededor muestran cómo más se puede poner: casi todas giran la luz un cuarto de vuelta, y algunas menos, y la mandan en diagonal.",

@@ -7,10 +7,17 @@ import { PYRAMIDS_META } from "@/mods/puzzle/game/pyramids/meta"
 import { PyramidsPuzzle } from "./PyramidsPuzzle"
 
 const PyramidsComponent: FamilyPlugin<PyramidsGrid>["Component"] = ({ puzzle, ctx, onSolved, onCancel }) => (
-  <PyramidsPuzzle puzzle={puzzle} difficulty={ctx.difficulty} onSolved={onSolved} onCancel={onCancel} />
+  <PyramidsPuzzle
+    puzzle={puzzle}
+    difficulty={ctx.difficulty}
+    role={ctx.role}
+    theme={ctx.theme}
+    room={ctx.address}
+    onSolved={onSolved}
+    onCancel={onCancel}
+  />
 )
 
-// Lab-only: the family is not in the mod's family list, so no site deals it.
 if (isModEnabled("puzzle"))
   registerFamily({
     meta: PYRAMIDS_META,

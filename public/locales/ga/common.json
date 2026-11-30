@@ -542,6 +542,31 @@
       "erase": "glan"
     }
   },
+  "pyramids": {
+    "name": "Páirc na bPirimidí",
+    "goal": "Taispeánann gach sraith agus gach colún gach airde uair amháin, agus réitíonn gach uimhir ar an imeall leis an méid a fheictear as sin.",
+    "rules": {
+      "heights": "Taispeánann gach sraith agus gach colún gach airde uair amháin díreach.",
+      "sight": "Insíonn uimhir ar an imeall cé mhéad pirimid a fheiceann tú ag féachaint isteach as sin: folaíonn pirimid níos airde gach ceann níos ísle taobh thiar di.",
+      "enter": "Roghnaigh cearnóg, ansin airde. Athraigh go dtí an peann luaidhe le breacadh síos na n-airdí a d’fhéadfadh a bheith i gcearnóg fós."
+    },
+    "hint": {
+      "mistake": {
+        "value": "Ní féidir le ceann de na hairdí anseo a bheith ceart. Bain amach é agus féach arís.",
+        "note": "Chuir nótaí na cearnóige seo an airde cheart as an áireamh. Glan iad agus tosaigh arís."
+      },
+      "edgeOne": "Ní fheictear ach pirimid amháin ón imeall seo, mar sin folaíonn an chéad cheann gach ceann eile: is é an ceann is airde é, {{value}}.",
+      "edgeFull": "Feictear gach pirimid sa líne ón imeall seo, mar sin ní fholaíonn ceann ar bith ceann eile: ardaíonn an líne céim ar chéim.",
+      "nakedSingle": "Tá gach airde eile tógtha cheana sa tsraith seo nó sa cholún seo — níl ach {{value}} fágtha don chearnóg seo.",
+      "hiddenSingle": {
+        "row": "Ní luíonn {{value}} in aon chearnóg eile sa tsraith seo, mar sin is anseo a théann sí.",
+        "col": "Ní luíonn {{value}} in aon chearnóg eile sa cholún seo, mar sin is anseo a théann sí."
+      },
+      "sightLimit": "Is é {{clue}} an uimhir ar an imeall anseo. Caithfear an méid sin pirimidí a fheiceáil as sin, mar sin ní féidir leis an gcearnóg seo a bheith níos airde ná {{bound}}.",
+      "oppositePair": "Léigh an líne seo ón dá cheann ag an am céanna, uimhreacha imill {{clue}} agus {{other}}: ní chuireann líonadh ar bith a ghlacann an dá cheann leis {{value}} sa chearnóg seo.",
+      "caseSplit": "Abair go raibh {{value}} sa chearnóg seo: lean ar aghaidh leis agus briseann an clár. Mar sin ní féidir {{value}} a bheith ann."
+    }
+  },
   "lightbeam": {
     "rules": {
       "mirrors": "Lúbann scáthán an solas de cheachtar dá aghaidheanna. Taispeánann na marcanna beaga timpeall air na bealaí eile ar féidir leis luí: casann an chuid is mó acu an solas ceathrú cuid, agus stopann cuid acu gearr air sin agus cuireann siad an solas ar fiar.",

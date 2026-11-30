@@ -515,6 +515,31 @@
       "erase": "visk ut"
     }
   },
+  "pyramids": {
+    "name": "Pyramidefelt",
+    "goal": "Hver rad og hver kolonne har hver høyde én gang, og hvert tall på kanten stemmer med det man ser derfra.",
+    "rules": {
+      "heights": "Hver rad og hver kolonne har hver høyde nøyaktig én gang.",
+      "sight": "Et tall på kanten sier hvor mange pyramider du ser når du kikker inn derfra: en høyere pyramide skjuler alle lavere bak seg.",
+      "enter": "Velg en rute, og så en høyde. Bytt til blyanten for å skrive ned høydene en rute fortsatt kan ha."
+    },
+    "hint": {
+      "mistake": {
+        "value": "En av høydene her kan ikke være riktig. Ta den bort og se en gang til.",
+        "note": "Notatene i denne ruta har strøket høyden som hører hjemme her. Fjern dem og begynn på nytt med den."
+      },
+      "edgeOne": "Bare én pyramide synes fra denne kanten, så den første skjuler alle de andre: den er den høyeste, {{value}}.",
+      "edgeFull": "Fra denne kanten ser du hver pyramide i linjen, så ingen skjuler en annen: linjen stiger ett trinn om gangen.",
+      "nakedSingle": "Alle de andre høydene er allerede brukt i denne raden eller kolonnen – bare {{value}} er igjen til denne ruta.",
+      "hiddenSingle": {
+        "row": "{{value}} passer ikke i noen annen rute i denne raden, så det er her den skal stå.",
+        "col": "{{value}} passer ikke i noen annen rute i denne kolonnen, så det er her den skal stå."
+      },
+      "sightLimit": "Tallet på kanten her er {{clue}}. Så mange pyramider må synes derfra, og derfor kan denne ruta ikke være høyere enn {{bound}}.",
+      "oppositePair": "Les denne linjen fra begge ender samtidig, kanttallene {{clue}} og {{other}}: ingen utfylling som passer med begge, setter {{value}} i denne ruta.",
+      "caseSplit": "Tenk deg at denne ruta hadde {{value}}: følg det videre, og brettet går i stå. Så det kan ikke være {{value}}."
+    }
+  },
   "lightbeam": {
     "rules": {
       "mirrors": "Et speil bøyer lyset fra begge sidene sine. De små merkene rundt det viser de andre måtene det kan ligge på: de fleste snur lyset en kvart runde, og noen snur det litt mindre og sender det på skrå.",

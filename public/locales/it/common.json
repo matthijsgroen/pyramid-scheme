@@ -524,6 +524,31 @@
       "erase": "cancella"
     }
   },
+  "pyramids": {
+    "name": "Campo di piramidi",
+    "goal": "In ogni riga e in ogni colonna c'è ogni altezza una volta sola, e ogni numero sul bordo corrisponde a quello che si vede da lì.",
+    "rules": {
+      "heights": "In ogni riga e in ogni colonna c'è ogni altezza esattamente una volta.",
+      "sight": "Un numero sul bordo dice quante piramidi vedi guardando dentro da lì: una piramide più alta nasconde tutte quelle più basse dietro di sé.",
+      "enter": "Scegli una casella, poi un'altezza. Passa alla matita per segnare le altezze che una casella potrebbe ancora avere."
+    },
+    "hint": {
+      "mistake": {
+        "value": "Una delle altezze qui non può essere giusta. Toglila e guarda di nuovo.",
+        "note": "Gli appunti di questa casella hanno escluso l'altezza che va qui. Cancellali e ricomincia da capo."
+      },
+      "edgeOne": "Da questo bordo si vede una piramide sola, quindi la prima nasconde tutte le altre: è la più alta, {{value}}.",
+      "edgeFull": "Da questo bordo si vedono tutte le piramidi della fila, quindi nessuna ne nasconde un'altra: la fila sale un gradino alla volta.",
+      "nakedSingle": "Tutte le altre altezze sono già usate in questa riga o colonna: per questa casella resta solo {{value}}.",
+      "hiddenSingle": {
+        "row": "{{value}} non va bene in nessun'altra casella di questa riga, quindi va qui.",
+        "col": "{{value}} non va bene in nessun'altra casella di questa colonna, quindi va qui."
+      },
+      "sightLimit": "Il numero sul bordo qui è {{clue}}. Da lì si devono vedere altrettante piramidi, quindi questa casella non può essere più alta di {{bound}}.",
+      "oppositePair": "Leggi questa fila dai due capi insieme, numeri sul bordo {{clue}} e {{other}}: nessun riempimento che vada bene a entrambi mette {{value}} in questa casella.",
+      "caseSplit": "Supponi che questa casella abbia {{value}}: segui le conseguenze e la griglia si blocca. Quindi non può essere {{value}}."
+    }
+  },
   "lightbeam": {
     "rules": {
       "mirrors": "Uno specchio fa girare la luce da tutte e due le facce. I segnetti intorno mostrano gli altri modi in cui può stare: quasi tutti girano la luce di un quarto, e alcuni girano meno e la mandano di sbieco.",

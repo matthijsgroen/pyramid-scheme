@@ -506,6 +506,31 @@
       "erase": "hapus"
     }
   },
+  "pyramids": {
+    "name": "Padang Piramida",
+    "goal": "Setiap baris dan setiap kolom berisi setiap tinggi satu kali, dan setiap angka di tepi cocok dengan apa yang terlihat dari sana.",
+    "rules": {
+      "heights": "Setiap baris dan setiap kolom berisi setiap tinggi tepat satu kali.",
+      "sight": "Angka di tepi menunjukkan berapa piramida yang kamu lihat jika memandang ke dalam dari sana: piramida yang lebih tinggi menyembunyikan semua yang lebih rendah di belakangnya.",
+      "enter": "Pilih sebuah kotak, lalu tingginya. Pakai pensil untuk mencatat tinggi-tinggi yang masih mungkin di sebuah kotak."
+    },
+    "hint": {
+      "mistake": {
+        "value": "Salah satu tinggi di sini pasti salah. Hapus dan lihat lagi.",
+        "note": "Catatan di kotak ini sudah membuang tinggi yang seharusnya ada di sini. Hapus catatannya dan mulai lagi kotak ini."
+      },
+      "edgeOne": "Dari tepi ini hanya satu piramida yang terlihat, jadi yang pertama menyembunyikan semua yang lain: itulah yang tertinggi, {{value}}.",
+      "edgeFull": "Dari tepi ini semua piramida di garis ini terlihat, jadi tidak ada yang menyembunyikan yang lain: garisnya naik selangkah demi selangkah.",
+      "nakedSingle": "Semua tinggi lain sudah terpakai di baris atau kolom ini. Hanya {{value}} yang tersisa untuk kotak ini.",
+      "hiddenSingle": {
+        "row": "{{value}} tidak muat di kotak lain di baris ini, jadi di sinilah tempatnya.",
+        "col": "{{value}} tidak muat di kotak lain di kolom ini, jadi di sinilah tempatnya."
+      },
+      "sightLimit": "Angka di tepi ini adalah {{clue}}. Sebanyak itulah piramida yang harus terlihat dari sana, jadi kotak ini tidak bisa lebih tinggi dari {{bound}}.",
+      "oppositePair": "Baca garis ini dari kedua ujung sekaligus, angka tepi {{clue}} dan {{other}}: tidak ada isian yang cocok dengan keduanya yang menaruh {{value}} di kotak ini.",
+      "caseSplit": "Misalkan kotak ini berisi {{value}}: ikuti terus dan papannya jadi buntu. Jadi kotak ini tidak bisa berisi {{value}}."
+    }
+  },
   "lightbeam": {
     "rules": {
       "mirrors": "Cermin membelokkan cahaya dari kedua sisinya. Tanda kecil di sekelilingnya menunjukkan posisi lain yang bisa dipakai: kebanyakan membelokkan cahaya seperempat putaran, dan ada yang kurang dari itu sehingga cahayanya miring.",

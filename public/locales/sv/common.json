@@ -515,6 +515,31 @@
       "erase": "sudda"
     }
   },
+  "pyramids": {
+    "name": "Pyramidfältet",
+    "goal": "Varje rad och varje kolumn har varje höjd en gång, och varje tal vid kanten stämmer med det man ser därifrån.",
+    "rules": {
+      "heights": "Varje rad och varje kolumn har varje höjd exakt en gång.",
+      "sight": "Ett tal vid kanten säger hur många pyramider du ser när du tittar in därifrån: en högre pyramid döljer alla lägre bakom sig.",
+      "enter": "Välj en ruta och sen en höjd. Byt till pennan för att skriva upp vilka höjder en ruta fortfarande kan ha."
+    },
+    "hint": {
+      "mistake": {
+        "value": "En av höjderna här kan inte stämma. Ta bort den och titta igen.",
+        "note": "Anteckningarna i den här rutan har uteslutit höjden som ska stå här. Rensa dem och börja om med rutan."
+      },
+      "edgeOne": "Från den här kanten syns bara en pyramid, så den första döljer alla andra: den är högst, {{value}}.",
+      "edgeFull": "Från den här kanten syns varje pyramid i linjen, så ingen döljer någon annan: linjen stiger ett steg i taget.",
+      "nakedSingle": "Alla andra höjder är redan tagna i den här raden eller kolumnen – bara {{value}} är kvar för den här rutan.",
+      "hiddenSingle": {
+        "row": "{{value}} passar inte i någon annan ruta i den här raden, så den ska stå här.",
+        "col": "{{value}} passar inte i någon annan ruta i den här kolumnen, så den ska stå här."
+      },
+      "sightLimit": "Talet vid den här kanten är {{clue}}. Så många pyramider måste synas därifrån, så den här rutan kan inte vara högre än {{bound}}.",
+      "oppositePair": "Läs den här linjen från båda håll samtidigt, kanttalen {{clue}} och {{other}}: ingen ifyllning som passar båda sätter {{value}} i den här rutan.",
+      "caseSplit": "Anta att den här rutan hade {{value}}: följ det hela vägen och brädet går inte ihop. Så det kan inte vara {{value}}."
+    }
+  },
   "lightbeam": {
     "rules": {
       "mirrors": "En spegel böjer ljuset från båda sina sidor. De små märkena runt den visar hur den annars kan ligga: de flesta vrider ljuset ett kvarts varv, och några vrider det mindre och skickar iväg det snett.",

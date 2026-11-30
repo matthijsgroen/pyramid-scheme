@@ -515,6 +515,31 @@
       "erase": "fshi"
     }
   },
+  "pyramids": {
+    "name": "Fusha e Piramidave",
+    "goal": "Çdo rresht dhe çdo kolonë ka secilën lartësi një herë, dhe çdo numër në buzë përputhet me atë që shihet prej andej.",
+    "rules": {
+      "heights": "Çdo rresht dhe çdo kolonë ka secilën lartësi vetëm një herë.",
+      "sight": "Një numër në buzë tregon sa piramida sheh kur shikon prej andej: një piramidë më e lartë fsheh çdo piramidë më të ulët pas saj.",
+      "enter": "Zgjidh një katror, pastaj një lartësi. Kalo te lapsi që të shënosh lartësitë që mund të shkojnë ende në një katror."
+    },
+    "hint": {
+      "mistake": {
+        "value": "Një nga lartësitë këtu nuk mund të jetë e saktë. Hiqe dhe shiko përsëri.",
+        "note": "Shënimet e këtij katrori e kanë hequr lartësinë që i përket. Pastroji dhe fillo nga e para."
+      },
+      "edgeOne": "Nga kjo buzë duket vetëm një piramidë, ndaj e para i fsheh të gjitha të tjerat: ajo është më e larta, {{value}}.",
+      "edgeFull": "Nga kjo buzë duket çdo piramidë e vijës, ndaj asnjëra nuk fsheh tjetrën: vija ngjitet shkallë pas shkalle.",
+      "nakedSingle": "Çdo lartësi tjetër është zënë tashmë në këtë rresht ose kolonë. Për këtë katror mbetet vetëm {{value}}.",
+      "hiddenSingle": {
+        "row": "{{value}} nuk shkon në asnjë katror tjetër të këtij rreshti, ndaj shkon këtu.",
+        "col": "{{value}} nuk shkon në asnjë katror tjetër të kësaj kolone, ndaj shkon këtu."
+      },
+      "sightLimit": "Numri në këtë buzë është {{clue}}. Kaq piramida duhet të duken prej andej, ndaj ky katror nuk mund të jetë më i lartë se {{bound}}.",
+      "oppositePair": "Lexoje këtë vijë nga të dy anët njëherësh, me numrat e buzës {{clue}} dhe {{other}}: asnjë mbushje që e pranojnë të dy nuk e vendos {{value}} në këtë katror.",
+      "caseSplit": "Supozo se ky katror ka {{value}}: ndiqe deri në fund dhe tabela nuk del më. Pra, nuk mund të jetë {{value}}."
+    }
+  },
   "lightbeam": {
     "rules": {
       "mirrors": "Një pasqyrë e kthen dritën nga cilado faqe e saj. Shenjat e vogla rreth saj tregojnë si tjetër mund të qëndrojë: shumica e kthejnë dritën me një çerek rrotullimi, e disa më pak, dhe e dërgojnë pjerrtas.",

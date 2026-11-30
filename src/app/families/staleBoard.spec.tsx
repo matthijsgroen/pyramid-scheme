@@ -21,6 +21,7 @@ const FAMILIES = [
   "hidato",
   "procession",
   "futoshiki",
+  "pyramids",
   "balance-scale",
   "lightbeam",
 ]

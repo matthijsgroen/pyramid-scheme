@@ -524,6 +524,31 @@
       "erase": "apagar"
     }
   },
+  "pyramids": {
+    "name": "Campo de Pirâmides",
+    "goal": "Cada linha e cada coluna mostra cada altura uma vez só, e cada número na borda bate com o que dá para ver dali.",
+    "rules": {
+      "heights": "Cada linha e cada coluna tem cada altura exatamente uma vez.",
+      "sight": "Um número na borda diz quantas pirâmides você vê olhando dali para dentro: uma pirâmide mais alta esconde todas as mais baixas atrás dela.",
+      "enter": "Escolha um quadrado e depois uma altura. Use o lápis para anotar as alturas que ainda podem ir num quadrado."
+    },
+    "hint": {
+      "mistake": {
+        "value": "Uma das alturas aqui não pode estar certa. Tire ela e olhe de novo.",
+        "note": "As anotações deste quadrado tiraram justamente a altura que vai aqui. Apague e comece de novo."
+      },
+      "edgeOne": "Desta borda só aparece uma pirâmide, então a primeira esconde todas as outras: ela é a mais alta, {{value}}.",
+      "edgeFull": "Desta borda dá para ver todas as pirâmides da linha, então nenhuma esconde outra: a linha sobe um degrau de cada vez.",
+      "nakedSingle": "Todas as outras alturas já estão usadas nesta linha ou coluna. Só sobrou o {{value}} para este quadrado.",
+      "hiddenSingle": {
+        "row": "O {{value}} não cabe em nenhum outro quadrado desta linha, então ele vai aqui.",
+        "col": "O {{value}} não cabe em nenhum outro quadrado desta coluna, então ele vai aqui."
+      },
+      "sightLimit": "O número na borda aqui é {{clue}}. Essa quantidade de pirâmides tem que aparecer dali, então este quadrado não pode ser mais alto que {{bound}}.",
+      "oppositePair": "Leia esta linha pelas duas pontas ao mesmo tempo, números da borda {{clue}} e {{other}}: nenhum preenchimento que sirva para os dois coloca o {{value}} neste quadrado.",
+      "caseSplit": "Suponha que este quadrado tivesse o {{value}}: siga adiante e o tabuleiro trava. Então ele não pode ser {{value}}."
+    }
+  },
   "lightbeam": {
     "rules": {
       "mirrors": "Um espelho desvia a luz com qualquer um dos dois lados. As marquinhas em volta mostram os outros jeitos que ele pode ficar: a maioria vira a luz um quarto de volta, e alguns viram menos e mandam a luz na diagonal.",

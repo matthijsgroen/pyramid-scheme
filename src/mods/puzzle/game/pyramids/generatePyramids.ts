@@ -25,6 +25,8 @@ export type PyramidsOptions = {
   requires?: DemandId[]
   /** Thinning stops once this few edge numbers are left — a gentle tier keeps most of the ring. */
   keepClues?: number
+  /** The most case splits a solve may take: each one is a line of what-ifs the player runs in their head. */
+  maxCaseSplits?: number
 }
 
 // Generation is build-then-thin (PUZZLE_FAMILIES.md (Pyramids, seen from the edge)): draw a Latin square, read every edge count off
@@ -65,10 +67,12 @@ const without = (clues: PyramidsClues, slot: Slot): PyramidsClues => ({
 
 /** Whether the loop below would have kept this board, and what the ladder needed to settle it. */
 export const gradePyramids = (board: PyramidsPuzzle, options: PyramidsOptions = {}): Grade | null => {
-  const { techniqueCap = "caseSplit", requires } = options
+  const { techniqueCap = "caseSplit", requires, maxCaseSplits } = options
   const result = solvePyramidsByTechniques(board, techniquesFor(techniqueCap))
   if (!result.settled) return null
   if (requires?.length && !(result.deepest && requires.includes(result.deepest))) return null
+  if (maxCaseSplits !== undefined && result.steps.filter(step => step.technique === "caseSplit").length > maxCaseSplits)
+    return null
   if (countPyramidsSolutions(board) !== 1) return null
   return { steps: result.steps.length, deepest: result.deepest }
 }

@@ -551,6 +551,31 @@
       "erase": "rhwbio allan"
     }
   },
+  "pyramids": {
+    "name": "Maes Pyramidiau",
+    "goal": "Mae pob rhes a phob colofn yn dal pob uchder unwaith, ac mae pob rhif ar yr ymyl yn cyd-fynd â'r hyn sydd i'w weld oddi yno.",
+    "rules": {
+      "heights": "Mae pob rhes a phob colofn yn dal pob uchder unwaith yn unig.",
+      "sight": "Mae rhif ar yr ymyl yn dweud faint o byramidiau rwyt ti'n eu gweld wrth edrych i mewn oddi yno: mae pyramid talach yn cuddio pob un is y tu ôl iddo.",
+      "enter": "Dewisa sgwâr, yna uchder. Newidia i'r pensil i nodi'r uchderau allai fynd mewn sgwâr o hyd."
+    },
+    "hint": {
+      "mistake": {
+        "value": "Dydy un o'r uchderau fan hyn ddim yn gallu bod yn iawn. Tynna fe allan ac edrych eto.",
+        "note": "Mae nodiadau'r sgwâr yma wedi cau allan yr uchder sy'n perthyn yma. Clira nhw a dechrau eto."
+      },
+      "edgeOne": "Dim ond un pyramid sydd i'w weld o'r ymyl yma, felly mae'r cyntaf yn cuddio'r lleill i gyd: dyma'r talaf, {{value}}.",
+      "edgeFull": "O'r ymyl yma mae pob pyramid yn y llinell i'w weld, felly does dim un yn cuddio un arall: mae'r llinell yn codi fesul cam.",
+      "nakedSingle": "Mae pob uchder arall wedi'i gymryd yn y rhes neu'r golofn yma — dim ond {{value}} sydd ar ôl i'r sgwâr yma.",
+      "hiddenSingle": {
+        "row": "Dydy {{value}} ddim yn ffitio mewn unrhyw sgwâr arall yn y rhes yma, felly fan hyn mae'n mynd.",
+        "col": "Dydy {{value}} ddim yn ffitio mewn unrhyw sgwâr arall yn y golofn yma, felly fan hyn mae'n mynd."
+      },
+      "sightLimit": "Y rhif ar yr ymyl fan hyn yw {{clue}}. Rhaid i gymaint â hynny o byramidiau fod i'w gweld oddi yno, felly {{bound}} yw'r uchder mwyaf all y sgwâr yma ei ddal.",
+      "oppositePair": "Darllena'r llinell yma o'r ddau ben ar unwaith, {{clue}} ar un ymyl, {{other}} ar y llall: does dim llenwad mae'r ddau'n ei dderbyn yn rhoi {{value}} yn y sgwâr yma.",
+      "caseSplit": "Tybia fod {{value}} yn y sgwâr yma: dilyna fe drwodd ac mae'r bwrdd yn chwalu. Felly nid {{value}} sydd yma."
+    }
+  },
   "lightbeam": {
     "rules": {
       "mirrors": "Mae drych yn plygu'r golau oddi ar y naill ochr neu'r llall. Mae'r marciau bach o'i gwmpas yn dangos y ffyrdd eraill mae'n gallu gorwedd: mae'r rhan fwyaf yn troi'r golau chwarter tro, ac mae rhai'n troi llai na hynny ac yn ei anfon ar ongl.",

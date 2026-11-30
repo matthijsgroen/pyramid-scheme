@@ -515,6 +515,31 @@
       "erase": "wiskje"
     }
   },
+  "pyramids": {
+    "name": "Piramideféld",
+    "goal": "Elke rige en elke kolom hat elke hichte ien kear, en elk getal oan 'e râne klopt mei wat'st dêrwei sjochst.",
+    "rules": {
+      "heights": "Elke rige en elke kolom hat elke hichte krekt ien kear.",
+      "sight": "In getal oan 'e râne seit hoefolle piramiden ast dêrwei sjen kinst: in hegere piramide ferberget elke legere derefter.",
+      "enter": "Kies in fakje en dan in hichte. Set it potlead oan om op te skriuwen hokker hichten noch yn in fakje kinne."
+    },
+    "hint": {
+      "mistake": {
+        "value": "Ien fan de hichten hjir klopt net. Helje him derút en sjoch nochris.",
+        "note": "De notysjes yn dit fakje slute krekt de hichte út dy't hjir heart. Meitsje se leech en begjin der opnij oan."
+      },
+      "edgeOne": "Fan dizze râne ôf sjochst mar ien piramide, dus de earste ferberget alle oaren: dat is de heechste, {{value}}.",
+      "edgeFull": "Fan dizze râne ôf sjochst elke piramide yn 'e line, dus gjinien ferberget in oare: de line rint stap foar stap op.",
+      "nakedSingle": "Elke oare hichte stiet al yn dizze rige of kolom — allinnich {{value}} bliuwt oer foar dit fakje.",
+      "hiddenSingle": {
+        "row": "{{value}} past yn gjin inkeld oar fakje fan dizze rige, dus hjir heart er.",
+        "col": "{{value}} past yn gjin inkeld oar fakje fan dizze kolom, dus hjir heart er."
+      },
+      "sightLimit": "It getal oan dizze râne is {{clue}}. Safolle piramiden moatte dêrwei te sjen wêze, dus dit fakje kin net heger wêze as {{bound}}.",
+      "oppositePair": "Lês dizze line fan beide kanten tagelyk, rânegetallen {{clue}} en {{other}}: gjin ynfolling dy't by allebei past set {{value}} yn dit fakje.",
+      "caseSplit": "Stel dat dit fakje {{value}} wie: folgje it troch en it boerd rint fêst. Dus it is gjin {{value}}."
+    }
+  },
   "lightbeam": {
     "rules": {
       "mirrors": "In spegel bûcht it ljocht lâns elk fan syn kanten. De streekjes deromhinne litte sjen hoe't er noch lizze kin: de measte jouwe in kwartslach, guon bliuwe dêr krekt ûnder en stjoere it ljocht skean fuort.",

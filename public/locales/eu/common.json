@@ -515,6 +515,31 @@
       "erase": "ezabatu"
     }
   },
+  "pyramids": {
+    "name": "Piramide-zelaia",
+    "goal": "Errenkada eta zutabe bakoitzean altuera bakoitza behin agertzen da, eta ertzeko zenbaki bakoitza handik ikusten denarekin bat dator.",
+    "rules": {
+      "heights": "Errenkada eta zutabe bakoitzean altuera bakoitza behin bakarrik agertzen da.",
+      "sight": "Ertzeko zenbaki batek esaten du handik barrura begiratuta zenbat piramide ikusten dituzun: piramide altuago batek atzean dituen baxuago guztiak ezkutatzen ditu.",
+      "enter": "Aukeratu lauki bat, eta gero altuera bat. Aldatu arkatzera lauki batean oraindik egon daitezkeen altuerak idazteko."
+    },
+    "hint": {
+      "mistake": {
+        "value": "Hemengo altueretako bat ezin da zuzena izan. Kendu eta begiratu berriz.",
+        "note": "Lauki honetako oharrek hemen doan altuera baztertu dute. Garbitu eta hasi berriz."
+      },
+      "edgeOne": "Ertz honetatik piramide bakarra ikusten da, beraz lehenengoak beste guztiak ezkutatzen ditu: altuena da, {{value}}.",
+      "edgeFull": "Ertz honetatik lerroko piramide guztiak ikusten dira, beraz batek ere ez du beste bat ezkutatzen: lerroa mailaz maila igotzen da.",
+      "nakedSingle": "Beste altuera guztiak hartuta daude errenkada edo zutabe honetan. {{value}} bakarrik geratzen da lauki honetarako.",
+      "hiddenSingle": {
+        "row": "{{value}} ez da errenkada honetako beste inongo laukitan sartzen, beraz hemen doa.",
+        "col": "{{value}} ez da zutabe honetako beste inongo laukitan sartzen, beraz hemen doa."
+      },
+      "sightLimit": "Hemengo ertzeko zenbakia {{clue}} da. Handik hainbeste piramide ikusi behar dira, beraz lauki hau ezin da {{bound}} baino altuagoa izan.",
+      "oppositePair": "Irakurri lerro hau bi muturretatik aldi berean, ertzeko zenbakiak {{clue}} eta {{other}} dira: biek onartzen duten betetze batek ere ez du {{value}} jartzen lauki honetan.",
+      "caseSplit": "Demagun lauki honetan {{value}} dagoela: jarraitu hortik eta taula ez dator bat. Beraz, ezin da {{value}} izan."
+    }
+  },
   "lightbeam": {
     "rules": {
       "mirrors": "Ispilu batek argia desbideratzen du bere bi aurpegietako edozeinetan. Inguruko marka txikiek beste nola jar daitekeen erakusten dute: gehienek argia laurden bat biratzen dute, eta batzuek gutxiago, alboka bidaltzen dute.",

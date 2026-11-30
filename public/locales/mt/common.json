@@ -542,6 +542,31 @@
       "erase": "ħassar"
     }
   },
+  "pyramids": {
+    "name": "Għalqa tal-Piramidi",
+    "goal": "Kull ringiela u kull kolonna fiha kull għoli darba, u kull numru fit-tarf jaqbel ma' dak li jidher minn hemm.",
+    "rules": {
+      "heights": "Kull ringiela u kull kolonna fiha kull għoli darba waħda biss.",
+      "sight": "Numru fit-tarf jgħid kemm-il piramida tara meta tħares 'il ġewwa minn hemm: piramida ogħla taħbi kull waħda aktar baxxa warajha.",
+      "enter": "Agħżel kaxxa, imbagħad għoli. Aqleb għall-lapes biex tikteb l-għoljiet li kaxxa għad tista' jkollha."
+    },
+    "hint": {
+      "mistake": {
+        "value": "Wieħed mill-għoljiet hawn ma jistax ikun tajjeb. Neħħih u erġa' ħares.",
+        "note": "In-noti ta' din il-kaxxa neħħew l-għoli li suppost jmur hawn. Naddafhom u erġa' ibda."
+      },
+      "edgeOne": "Minn dan it-tarf tidher piramida waħda biss, allura l-ewwel waħda taħbi l-oħrajn kollha: hija l-ogħla, {{value}}.",
+      "edgeFull": "Minn dan it-tarf jidhru l-piramidi kollha tal-linja, allura l-ebda waħda ma taħbi oħra: il-linja titla' tarġa tarġa.",
+      "nakedSingle": "Kull għoli ieħor diġà meħud f'din ir-ringiela jew kolonna — għal din il-kaxxa fadal {{value}} biss.",
+      "hiddenSingle": {
+        "row": "{{value}} ma joqgħod f'ebda kaxxa oħra ta' din ir-ringiela, allura jmur hawn.",
+        "col": "{{value}} ma joqgħod f'ebda kaxxa oħra ta' din il-kolonna, allura jmur hawn."
+      },
+      "sightLimit": "In-numru fit-tarf hawn huwa {{clue}}. Daqshekk piramidi iridu jidhru minn hemm, allura din il-kaxxa ma tistax tkun ogħla minn {{bound}}.",
+      "oppositePair": "Aqra din il-linja miż-żewġ truf flimkien, numri tat-tarf {{clue}} u {{other}}: l-ebda mili li jaqbel ma' tnejn li huma ma jpoġġi {{value}} f'din il-kaxxa.",
+      "caseSplit": "Ejja ngħidu li din il-kaxxa kien fiha {{value}}: segwiha sal-aħħar u l-bord jeħel. Allura ma tistax tkun {{value}}."
+    }
+  },
   "lightbeam": {
     "rules": {
       "mirrors": "Mera tbaxxi d-dawl minn kwalunkwe naħa tagħha. Il-marki ż-żgħar madwarha juru kif tista' tpoġġi wkoll: il-biċċa l-kbira jduru d-dawl kwart, u xi wħud ma jaslux hemm u jibagħtuh imżerżaq.",
