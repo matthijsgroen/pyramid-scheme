@@ -679,7 +679,7 @@ holds exactly as many trios as there are boxes. The card game Set, turned from a
   overlapping trio is genuinely hard (a playtester found two of three), so that rung waits for master.
 - **Theme:** open. The amulet framing suggests `funerary`; a merchant's crates suggest `trade`.
 
-### 4.38 Pyramids (seen from the edge) — _(proposed; debut tier open)_
+### 4.38 Pyramids (seen from the edge) — _(proposed; expert or master, after a playtest)_
 
 A field of pyramids of every height, and from each edge a count of how many a traveller standing there
 can see. A taller pyramid hides every lower one behind it. The classic **Skyscrapers**, and here the
@@ -720,6 +720,8 @@ towers are what the game is named after.
 - **Risk:** a third Latin square next to sudoku and futoshiki. The clue is different enough to play
   differently; the risk is that a player SEES the same board. The pyramid drawing in each square is what
   keeps it apart.
+- **Tier:** expert or master — tiers not yet released, so it can debut there without touching a save.
+  The designer plays a prototype first, and the debut tier is chosen from that.
 - **Theme:** open; it is a pyramid field, so it suits any site the expedition walks.
 
 ## 4.99 Considered and dropped
