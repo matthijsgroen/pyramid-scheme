@@ -11,40 +11,40 @@ as in progress, with an open PR as review, with a merged PR as to test until it 
 
 ### Starter
 
-- [ ] Build: Walk paths through rooms: the explorer walks a path inside a room instead of always through its centre,
+- [x] Build: Walk paths through rooms: the explorer walks a path inside a room instead of always through its centre,
       so a prop can stand in the middle (from Thursday 2026-10-29).
-- [ ] Checks in the game: A camp part popup and a find popup with its art.
-- [ ] Checks in the game: A new chapter after finishing the starter tier.
+- [x] Checks in the game: A camp part popup and a find popup with its art.
+- [x] Checks in the game: A new chapter after finishing the starter tier.
 - [ ] Checks in the game: A tomb at 2 of 3 map pieces: locked, with the map hint.
-- [ ] Checks in the game: "Onderbreek expeditie" asks first with a pyramid under way.
-- [ ] Checks in the game: The gate popup shows the merchant's ward door and the colour door.
-- [ ] Checks in the game: The starter tomb's cave: the bone lever in its stone heap reads, and is thrown.
-- [ ] Designer choices: The opening story scene counting as news in the Verzameling.
-- [ ] Designer choices: Ipi's tomb arrival through the develop-mode jump.
+- [x] Checks in the game: "Onderbreek expeditie" asks first with a pyramid under way.
+- [~] Checks in the game: The gate popup shows the merchant's ward door and the colour door.
+- [x] Checks in the game: The starter tomb's cave: the bone lever in its stone heap reads, and is thrown.
+- [x] Designer choices: The opening story scene counting as news in the Verzameling.
+- [~] Designer choices: Ipi's tomb arrival through the develop-mode jump.
 - [ ] Designer choices: The dashed current stop in Alle reizen.
 - [ ] Designer choices: Find icons on the haul screen (the jar is tiny).
-- [ ] Designer choices: Uitpakken pinned to the bottom on a phone.
+- [x] Designer choices: Uitpakken pinned to the bottom on a phone.
 - [ ] Designer choices: Cinzel not loaded; titles in the browser's serif.
-- [ ] UI changes: The haul list's icons fit their box: coins, mosaic pieces, map pieces and fragments are whole, not cropped.
-- [ ] UI changes: On desktop the side panel is gone during a conversation, not left empty.
-- [ ] UI changes: The popup on mobile and the side panel on desktop: a semi-transparent background with a backdrop blur.
+- [x] UI changes: The haul list's icons fit their box: coins, mosaic pieces, map pieces and fragments are whole, not cropped.
+- [~] UI changes: On desktop the side panel is gone during a conversation, not left empty.
+- [x] UI changes: The popup on mobile and the side panel on desktop: a semi-transparent background with a backdrop blur.
 
 ### Junior
 
-- [ ] Build: Rooms that grow for larger art: a room claims more floor where a prop's footprint needs it, the walk path
+- [x] Build: Rooms that grow for larger art: a room claims more floor where a prop's footprint needs it, the walk path
       routed round it (the banquet table and the lotus pool in the middle). The same question for every tier after.
-- [ ] Build: Pass-through chambers read as rooms on the re-laid junior floors (1.17 a floor today).
-- [ ] Build: The last junior bake done, then junior's carve recorded: `yarn junior-freeze:record`, commit
+- [x] Build: Pass-through chambers read as rooms on the re-laid junior floors (1.17 a floor today).
+- [x] Build: The last junior bake done, then junior's carve recorded: `yarn junior-freeze:record`, commit
       `src/data/juniorCarve.json`; `yarn junior-freeze` passes, not skipped (handover-junior-release.md, E1).
-- [ ] Checks in the game: A save that finished starter: the junior chapter plays at the camp and the four junior expeditions open.
-- [ ] Checks in the game: Each junior arrival plays once, on the first pyramid of `junior_1` … `junior_4`.
-- [ ] Checks in the game: `bond.junior` plays on a board in a junior expedition, and never on a junior-level board in a starter one.
-- [ ] Checks in the game: Every junior floor plays to its exit, its lock solved, on a phone and on desktop.
-- [ ] Checks in the game: Henut's tomb: the cave, the pillar and the cavern beats; her scene in her vanity room; her wall set right
-      with Hathor, a sign a junior player holds, and `tomb.juniorFixed` after it.
-- [ ] Checks in the game: The reading screen at Henut's wall reads on a phone and on desktop.
-- [ ] Checks in the game: The tall wall items (stelae, tally board) stand on the wall face, not over the floor.
-- [ ] Checks in the game: A starter save carries over untouched: `yarn starter-freeze` green, the explorer where they stood.
+- [x] Checks in the game: A save that finished starter: the junior chapter plays at the camp and the four junior expeditions open.
+- [x] Checks in the game: Each junior arrival plays once, on the first pyramid of `junior_1` … `junior_4`.
+- [x] Checks in the game: `bond.junior` plays on a board in a junior expedition, and never on a junior-level board in a starter one.
+- [x] Checks in the game: Every junior floor plays to its exit, its lock solved, on a phone and on desktop.
+- [~] Checks in the game: Henut's tomb: the cave, the pillar and the cavern beats; her scene in her vanity room; her wall set right
+  with Hathor, a sign a junior player holds, and `tomb.juniorFixed` after it.
+- [~] Checks in the game: The reading screen at Henut's wall reads on a phone and on desktop.
+- [x] Checks in the game: The tall wall items (stelae, tally board) stand on the wall face, not over the floor.
+- [x] Checks in the game: A starter save carries over untouched: `yarn starter-freeze` green, the explorer where they stood.
 
 ## Expert
 
