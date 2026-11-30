@@ -57,7 +57,8 @@
     "junior-freeze:record": "CARVE_RECORD=junior vitest run --config vitest.verify.config.ts src/app/SiteMap/juniorCarve.verify.ts -u",
     "betterer": "betterer --strict",
     "betterer:update": "betterer --update",
-    "generate-boards": "tsx scripts/puzzleBoards.ts"
+    "generate-boards": "tsx scripts/puzzleBoards.ts",
+    "progress": "tsx scripts/progress.ts"
   },
   "lint-staged": {
     "*.{ts,tsx}": "eslint --fix",
