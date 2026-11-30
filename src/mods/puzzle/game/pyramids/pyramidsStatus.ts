@@ -3,7 +3,6 @@ import {
   pyramidsCellKey,
   pyramidsClueKey,
   sightLine,
-  visibleCount,
   type PyramidsPuzzleData,
   type PyramidsValues,
 } from "./techniques"
@@ -11,14 +10,40 @@ import {
 export type PyramidsConflicts = {
   /** Cell keys showing a height that repeats in its row or column. */
   cells: ReadonlySet<string>
-  /** Clue keys whose full line shows a different count. */
+  /** Clue keys the line already contradicts, as seen from that edge. */
   clues: ReadonlySet<string>
-  /** Clue keys whose full line shows exactly that count. */
+  /** Clue keys the line already satisfies, as seen from that edge. */
   matched: ReadonlySet<string>
 }
 
-// Live feedback with nothing to read: a repeat shows the moment it is written, and an edge number answers the
-// moment its line is full: matched or seen differently.
+/**
+ * What an edge number says about the squares in front of it, read by sight: only the filled run from the edge
+ * counts, and the tallest pyramid ends the reading, since nothing behind it can be seen.
+ *
+ * Reaching the tallest settles it either way. Before that the count can only grow, so a run already showing
+ * more than the number is broken; anything else is still open.
+ */
+export const readEdge = (
+  heights: readonly (number | undefined)[],
+  clue: number,
+  size: number
+): "matched" | "broken" | "open" => {
+  let tallest = 0
+  let seen = 0
+  for (const height of heights) {
+    if (height === undefined) break
+    if (height > tallest) {
+      tallest = height
+      seen++
+    }
+    if (seen > clue) return "broken"
+    if (height === size) return seen === clue ? "matched" : "broken"
+  }
+  return "open"
+}
+
+// Live feedback with nothing to read: a repeat shows the moment it is written, and an edge number answers as
+// soon as what can be seen from it is settled (`readEdge`).
 export const pyramidsConflicts = (puzzle: PyramidsPuzzleData, values: PyramidsValues): PyramidsConflicts => {
   const { size } = puzzle
   const cells = new Set<string>()
@@ -40,11 +65,13 @@ export const pyramidsConflicts = (puzzle: PyramidsPuzzleData, values: PyramidsVa
   for (const side of SIDES)
     puzzle.clues[side].forEach((clue, index) => {
       if (clue === undefined) return
-      const heights = sightLine(size, side, index).map(cell => values[cell.row][cell.col])
-      if (heights.some(height => height === undefined)) return
-      const key = pyramidsClueKey(side, index)
-      if (visibleCount(heights as number[]) === clue) matched.add(key)
-      else clues.add(key)
+      const verdict = readEdge(
+        sightLine(size, side, index).map(cell => values[cell.row][cell.col]),
+        clue,
+        size
+      )
+      if (verdict === "matched") matched.add(pyramidsClueKey(side, index))
+      if (verdict === "broken") clues.add(pyramidsClueKey(side, index))
     })
 
   return { cells, clues, matched }

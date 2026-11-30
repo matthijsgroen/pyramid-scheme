@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest"
-import { isPyramidsSolved, pyramidsConflicts } from "./pyramidsStatus"
+import { isPyramidsSolved, pyramidsConflicts, readEdge } from "./pyramidsStatus"
 import type { PyramidsPuzzleData } from "./techniques"
 
 const puzzle: PyramidsPuzzleData = {
@@ -27,31 +27,35 @@ describe("pyramidsConflicts", () => {
     expect([...cells].sort()).toEqual(["0,0", "0,1"])
   })
 
-  it("says nothing about an edge number until its line is full", () => {
-    const partial = pyramidsConflicts(puzzle, [
-      [3, 1, undefined],
-      [undefined, undefined, undefined],
-      [undefined, undefined, undefined],
-    ])
-    expect(partial.clues.size).toBe(0)
-    expect(partial.matched.size).toBe(0)
-    const full = pyramidsConflicts(puzzle, [
-      [3, 1, 2],
-      [undefined, undefined, undefined],
-      [undefined, undefined, undefined],
-    ])
-    expect([...full.clues]).toEqual(["left,0"])
-    expect(full.matched.size).toBe(0)
+  it("reads a full line: matched when it shows the number, broken when it does not", () => {
+    const empty = [undefined, undefined, undefined]
+    expect([...pyramidsConflicts(puzzle, [[1, 2, 3], empty, empty]).matched]).toEqual(["left,0"])
+    const wrong = pyramidsConflicts(puzzle, [[3, 1, 2], empty, empty])
+    expect([...wrong.clues]).toEqual(["left,0"])
+    expect(wrong.matched.size).toBe(0)
+  })
+})
+
+describe("readEdge", () => {
+  it("is matched once the tallest is in sight and the count agrees, whatever stands behind it", () => {
+    expect(readEdge([2, 4, undefined, undefined], 2, 4)).toBe("matched")
   })
 
-  it("reports an edge number matched once its full line shows that count", () => {
-    const { clues, matched } = pyramidsConflicts(puzzle, [
-      [1, 2, 3],
-      [undefined, undefined, undefined],
-      [undefined, undefined, undefined],
-    ])
-    expect([...matched]).toEqual(["left,0"])
-    expect(clues.size).toBe(0)
+  it("is broken once the tallest is in sight and the count disagrees", () => {
+    expect(readEdge([4, undefined, undefined, undefined], 2, 4)).toBe("broken")
+  })
+
+  it("is broken before the tallest when the run from the edge already shows more than the number", () => {
+    expect(readEdge([1, 2, 3, undefined], 2, 4)).toBe("broken")
+  })
+
+  it("stays open while the run from the edge has a gap before the tallest", () => {
+    expect(readEdge([1, undefined, 4, undefined], 2, 4)).toBe("open")
+    expect(readEdge([1, 2, undefined, 4], 2, 4)).toBe("open")
+  })
+
+  it("stays open while the run is short of the tallest and has not overshot", () => {
+    expect(readEdge([1, 3, undefined, undefined], 3, 4)).toBe("open")
   })
 })
 
