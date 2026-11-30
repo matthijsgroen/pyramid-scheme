@@ -135,7 +135,7 @@ Under it, a second line names the direction ("shove it left, as far as the ring"
 followable by somebody who cannot see which cell is ringed. The board rings the cells the piece would end
 up on, which is what the words point at.
 
-## 5. Theming — nowhere, and a market lane
+## 5. Theming — nowhere, a market lane and a quay
 
 **`default` is blocks in a stone frame** (`app/rushHour/skins.ts`), and it is deliberately no place at all.
 Everything that carries meaning is geometry: a piece's length is how many cells it owns, its long axis is
@@ -153,6 +153,12 @@ art rather than being made on a promise. With rush hour in it, `trade` holds fiv
 `rolePools.verify.ts` asks of any authored role — so a journey may now restrict to it. **None does yet**:
 `master.ts` still holds the one-line change for the Great Pyramid of Giza next to the note explaining that
 what remains is a content decision about what that pyramid serves, not a gap in the pool.
+
+**`quay` paints it as reed barges moored along a stone quay on the Nile**, for `water`: the player's own is
+the cedar boat with a pointed prow, and the walled cell is a granite bollard — stone among reed and wood.
+The ground is water, so a boat that moves leaves a ring on each cell it moved off (`useWake.ts`). The rings
+are bounded twice, because shoving one boat to and fro is what a player does: a cell rings at most once per
+ring's life, and the board holds at most eight. A player who asked for less motion sees none.
 
 **The art is where this family differs from the rest, and the reason is the sprite plan**
 (`docs/game-design/spritesheet-renderer-prep.md`). A glyph in the other families is `currentColor` at 30–45px,

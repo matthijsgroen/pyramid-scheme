@@ -4,14 +4,20 @@ import marketPiece2 from "@/assets/rushHour/market/piece2.webp"
 import marketPiece3 from "@/assets/rushHour/market/piece3.webp"
 import marketPlayer from "@/assets/rushHour/market/player.webp"
 import marketWall from "@/assets/rushHour/market/wall.webp"
+import quayGround from "@/assets/rushHour/quay/ground.webp"
+import quayPiece2 from "@/assets/rushHour/quay/piece2.webp"
+import quayPiece3 from "@/assets/rushHour/quay/piece3.webp"
+import quayPlayer from "@/assets/rushHour/quay/player.webp"
+import quayWall from "@/assets/rushHour/quay/wall.webp"
 import { faceFor, withAmbience } from "../faceFor"
 
 /**
  * What this mechanic's place looks like, and how a room works out which place it is.
  *
- * **Two faces: nowhere, and a market lane.** `default` is deliberately no place at all — blocks in lanes,
- * told apart by their shape and their size. `market` is the same board painted as sledges jammed in an
- * Egyptian market street, which is what lets the family carry the `trade` tag (`meta.ts`).
+ * **Three faces: nowhere, a market lane and a quay.** `default` is deliberately no place at all — blocks in
+ * lanes, told apart by their shape and their size. `market` is the same board painted as sledges jammed in an
+ * Egyptian market street, which is what lets the family carry the `trade` tag (`meta.ts`); `quay` paints it
+ * as barges moored along a stone quay on the Nile, for `water`.
  *
  * **A face either paints itself or it does not.** A painted face fills `art`, and the board stretches each
  * image over the box it had already sized; a face that leaves `art` undefined keeps the plain fills below
@@ -64,6 +70,8 @@ export type RushHourSkin = {
    * image turned 90°, which only works because the art carries no lighting direction.
    */
   art?: { ground: string; piece2: string; piece3: string; player: string; wall: string }
+  /** The ground is water: a piece moving off a cell leaves a ring on it (`useWake.ts`). */
+  wake?: boolean
 }
 
 const SKINS: Record<string, RushHourSkin> = {
@@ -136,6 +144,43 @@ const SKINS: Record<string, RushHourSkin> = {
       player: marketPlayer,
       wall: marketWall,
     },
+  },
+
+  /**
+   * **The quay** — the blockade as reed barges moored along a stone quay, and the face that dresses the
+   * family for `water`.
+   *
+   * The same two signals as the market: the player's own is the one boat with a pointed prow, and the only
+   * warm cedar among straw-coloured barges. The walled cell is a granite bollard, stone among reed and wood,
+   * and keeps its hatch for the reason `wall` gives. The ground is water, so a boat that moves leaves rings
+   * where it was (`wake`).
+   */
+  quay: {
+    name: "quay",
+    ground: "bg-[#28322a]",
+    seam: "rgb(168 190 160 / 0.18)",
+    // Daylight on the water at the head of the lane, deepening at its foot, so the straw hulls float on
+    // something darker than themselves.
+    groundWash: "linear-gradient(170deg, rgb(190 205 170 / 0.22) 0%, rgb(20 30 26 / 0.4) 100%)",
+    // A soft shadow under a floating hull: wider and lighter than a sledge's on sand.
+    piece: "bg-transparent brightness-95 saturate-75 drop-shadow-[0_4px_6px_rgb(8_16_12_/_0.55)]",
+    pieceEdge: "border-stone-500/70",
+    player: "bg-transparent saturate-125 brightness-110 drop-shadow-[0_5px_7px_rgb(8_16_12_/_0.6)]",
+    playerEdge: "border-amber-300",
+    exit: "bg-amber-400/70",
+    wall: "bg-stone-950 ring-1 ring-stone-500/60 ring-inset",
+    wallHatch: "rgba(214,211,209,0.2)",
+    evidence: "ring-sky-300/60",
+    focus: "ring-amber-300",
+    celebrate: "animate-flare",
+    art: {
+      ground: quayGround,
+      piece2: quayPiece2,
+      piece3: quayPiece3,
+      player: quayPlayer,
+      wall: quayWall,
+    },
+    wake: true,
   },
 }
 

@@ -21,11 +21,11 @@ export const RUSH_HOUR_META: FamilyMeta = {
   tags: ["puzzle", "trade", "water"],
   faces: {
     trade: ["market"],
-    water: ["default"],
+    water: ["quay"],
   },
   // A site never names a skin, it names a role (`puzzle-screens.md`) — this list is what the puzzle
   // lab's picker reads, which is the only place a face is chosen by name.
-  themes: ["default", "market"],
+  themes: ["default", "market", "quay"],
   minTier: "starter",
   icon: "🚧",
   color: "orange",
