@@ -153,14 +153,19 @@ export const PyramidsBoard: FC<Props> = ({
       {SIDES.flatMap(side =>
         puzzle.clues[side].map((clue, index) => {
           const key = pyramidsClueKey(side, index)
+          const lit = litClues?.has(key) ?? false
+          const broken = conflicts.clues.has(key)
+          const matched = conflicts.matched.has(key)
           return (
             <span
               key={key}
               style={clueSpot(side, index, size)}
               className={clsx("flex items-center justify-center font-semibold", {
-                [face.sign]: !conflicts.clues.has(key) && !litClues?.has(key),
-                [face.litSign]: !conflicts.clues.has(key) && litClues?.has(key),
-                "text-red-400": conflicts.clues.has(key),
+                [face.sign]: !broken && !lit && !matched,
+                [face.litSign]: !broken && lit,
+                // The palettes carry no green; a plain one reads on every dark ground they paint.
+                "text-emerald-400": !broken && !lit && matched,
+                "text-red-400": broken,
               })}
             >
               <span className="text-[min(7cqw,2rem)] leading-none">{clue}</span>

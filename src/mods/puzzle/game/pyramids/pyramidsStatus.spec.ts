@@ -34,12 +34,24 @@ describe("pyramidsConflicts", () => {
       [undefined, undefined, undefined],
     ])
     expect(partial.clues.size).toBe(0)
+    expect(partial.matched.size).toBe(0)
     const full = pyramidsConflicts(puzzle, [
       [3, 1, 2],
       [undefined, undefined, undefined],
       [undefined, undefined, undefined],
     ])
     expect([...full.clues]).toEqual(["left,0"])
+    expect(full.matched.size).toBe(0)
+  })
+
+  it("reports an edge number matched once its full line shows that count", () => {
+    const { clues, matched } = pyramidsConflicts(puzzle, [
+      [1, 2, 3],
+      [undefined, undefined, undefined],
+      [undefined, undefined, undefined],
+    ])
+    expect([...matched]).toEqual(["left,0"])
+    expect(clues.size).toBe(0)
   })
 })
 

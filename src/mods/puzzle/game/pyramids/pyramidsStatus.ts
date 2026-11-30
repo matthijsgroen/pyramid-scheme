@@ -13,10 +13,12 @@ export type PyramidsConflicts = {
   cells: ReadonlySet<string>
   /** Clue keys whose full line shows a different count. */
   clues: ReadonlySet<string>
+  /** Clue keys whose full line shows exactly that count. */
+  matched: ReadonlySet<string>
 }
 
-// Live feedback with nothing to read: a repeat shows the moment it is written, and an edge number turns the
-// moment its line is full and seen differently.
+// Live feedback with nothing to read: a repeat shows the moment it is written, and an edge number answers the
+// moment its line is full: matched or seen differently.
 export const pyramidsConflicts = (puzzle: PyramidsPuzzleData, values: PyramidsValues): PyramidsConflicts => {
   const { size } = puzzle
   const cells = new Set<string>()
@@ -34,15 +36,18 @@ export const pyramidsConflicts = (puzzle: PyramidsPuzzleData, values: PyramidsVa
       }
 
   const clues = new Set<string>()
+  const matched = new Set<string>()
   for (const side of SIDES)
     puzzle.clues[side].forEach((clue, index) => {
       if (clue === undefined) return
       const heights = sightLine(size, side, index).map(cell => values[cell.row][cell.col])
       if (heights.some(height => height === undefined)) return
-      if (visibleCount(heights as number[]) !== clue) clues.add(pyramidsClueKey(side, index))
+      const key = pyramidsClueKey(side, index)
+      if (visibleCount(heights as number[]) === clue) matched.add(key)
+      else clues.add(key)
     })
 
-  return { cells, clues }
+  return { cells, clues, matched }
 }
 
 export const isPyramidsSolved = (puzzle: PyramidsPuzzleData, values: PyramidsValues): boolean => {
