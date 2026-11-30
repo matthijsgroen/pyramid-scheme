@@ -776,7 +776,10 @@ Two things killed the puzzle-room version, and either is fatal on its own:
 - **Was for:** the card patience laid out as a pyramid, every card face up: take away two free cards that
   add to thirteen, until the pyramid is cleared. Light arithmetic, and the order of the pairs is the
   puzzle. The name did half the theming.
-- **The designer played it and did not enjoy it.** Never built, never placed.
+- **The designer played it and did not enjoy it: the stock pile brought luck in.** The patience as dealt
+  draws from a face-down stock, so whether a pyramid clears depends on the order the stock turns up, not
+  on the player. An all-open deal would remove that, but it is not the game that was played, and nothing
+  else argued for it. Never built, never placed.
 - **What is lost:** a planning family dressed as a pyramid. Rush hour and canisters already carry planning.
 
 ---
