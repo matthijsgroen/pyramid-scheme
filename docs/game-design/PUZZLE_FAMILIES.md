@@ -975,6 +975,28 @@ The felt arc this produces:
 Each tier introduces 1–2 genuinely new things while deepening the rest — the
 freshness cadence.
 
+### 7.1 Debut cadence — the target for new families
+
+Measured on the baked world (2026-11-30), puzzle rooms per tier against the families a player meets there
+for the first time (seeded families only):
+
+| Tier    | Puzzle rooms | Families | New | Rooms per new family |
+| ------- | -----------: | -------: | --: | -------------------: |
+| starter |          101 |        5 |   5 |                  ~20 |
+| junior  |          186 |       14 |   9 |                  ~21 |
+| expert  |          342 |       14 |   0 |                    — |
+| master  |          457 |       13 |   0 |                    — |
+| wizard  |          756 |       13 |   0 |                    — |
+
+The last new family arrives halfway through junior; the 1,555 rooms after it hold none. Keeping the
+starter–junior line of one debut per ~20 rooms would take ~78 more families, which is not the aim: the
+upper tiers also refresh by deepening (an 8×8 eclipse plays differently from a 4×4), and a variant on a
+known board counts for part of a family.
+
+**Target: the line tapers, each tier about half the one before** — expert ~8 new families, master ~4,
+wizard ~2, about 14 in all, which doubles the catalogue. Proposed and placed there so far: trios (§4.36,
+expert), pyramids (§4.38, expert or master after a playtest).
+
 ---
 
 ## 8. Telemetry & pacing
