@@ -679,6 +679,49 @@ holds exactly as many trios as there are boxes. The card game Set, turned from a
   overlapping trio is genuinely hard (a playtester found two of three), so that rung waits for master.
 - **Theme:** open. The amulet framing suggests `funerary`; a merchant's crates suggest `trade`.
 
+### 4.38 Pyramids (seen from the edge) — _(proposed; debut tier open)_
+
+A field of pyramids of every height, and from each edge a count of how many a traveller standing there
+can see. A taller pyramid hides every lower one behind it. The classic **Skyscrapers**, and here the
+towers are what the game is named after.
+
+- **Operates:** an N×N grid; every row and column holds the heights 1 to N once each. Around the edge,
+  some lines carry a number: how many pyramids are visible from that end. The player sets a height in
+  each square from the same number pad futoshiki uses, and the square draws a pyramid of that height.
+- **What is new against sudoku and futoshiki:** both are Latin squares too, but their clues are local —
+  a sign between two squares, a chamber. A sight line is a clue about a WHOLE line at once, and about
+  order, so it reasons in a way neither does.
+
+```
+      2   1   3   2
+  2 [ 3 | 4 | 1 | 2 ] 2
+  1 [ 4 | 3 | 2 | 1 ] 4
+  3 [ 1 | 2 | 4 | 3 ] 2
+  2 [ 2 | 1 | 3 | 4 ] 1
+      2   4   1   2
+```
+
+- **Ladder:** edge one (a 1 puts the tallest first) → edge full (an N puts the line in rising order) →
+  **sight limit** (a clue of c keeps the tallest at least c−1 squares in, and caps every height near the
+  edge) → last-one (row and column) → **opposite pair** (the two ends of one line together: 2 and 2 on a
+  4-line rule out the tallest on either end) → case split. Six rungs, the sight limit the new one.
+- **Knobs:** N (4 to 6) · how many edge clues are left · given heights inside the grid · required rung.
+- **Scaling:** by size up to 6 and then by thinning the edge. A 6×6 with every clue is easier than a 5×5
+  with half of them gone, so the clue count carries the upper tiers, not a 7×7 (§6: a bigger Latin square
+  is where futoshiki's clock ran out).
+- **Generation:** draw a Latin square, read every edge count off it, then thin clues while the technique
+  solver still finishes unaided — the eclipse shape. Givens inside the grid only where thinning alone
+  cannot reach a unique board.
+- **UI:** easy. The futoshiki board and pad with a ring of edge numbers; each square draws a stepped
+  pyramid whose height is the value, the digit beside it, so the board reads at a glance which way a line
+  rises.
+- **Hint affordance (P6):** strong. "From this edge you see four, so this row rises 1, 2, 3, 4" and "a
+  three on this end keeps the 5 two squares in" each name a square and the reason.
+- **Risk:** a third Latin square next to sudoku and futoshiki. The clue is different enough to play
+  differently; the risk is that a player SEES the same board. The pyramid drawing in each square is what
+  keeps it apart.
+- **Theme:** open; it is a pyramid field, so it suits any site the expedition walks.
+
 ## 4.99 Considered and dropped
 
 **These are not a backlog.** Each was in §4 and was taken out, and the reason is recorded so the idea is
@@ -781,6 +824,16 @@ Two things killed the puzzle-room version, and either is fatal on its own:
   on the player. An all-open deal would remove that, but it is not the game that was played, and nothing
   else argued for it. Never built, never placed.
 - **What is lost:** a planning family dressed as a pyramid. Rush hour and canisters already carry planning.
+
+### 4.39 Code seal (Mastermind, solved from past tries)
+
+- **Was for:** a tomb seal of four symbols, a few earlier tries on it with their marks (● right symbol in
+  the right place, ○ right symbol in the wrong place), and the code to be worked out from them without
+  guessing. Pure deduction, unique by construction.
+- **It does not fit the solve-time budget (§3.2).** Every try constrains all four places at once and the
+  marks never say which symbol earned them, so the deduction is a search over whole codes rather than a
+  chain of small steps; the designer judged it would not land between two and six minutes. Never built,
+  never placed.
 
 ---
 
