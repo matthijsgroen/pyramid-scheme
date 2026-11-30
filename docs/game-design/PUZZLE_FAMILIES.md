@@ -771,6 +771,14 @@ Two things killed the puzzle-room version, and either is fatal on its own:
   climb and no move to name short of the answer.
 - **What is lost:** the historical flavour. That is available as dressing on a family that has reasoning.
 
+### 4.37 Pyramid patience (pairs to thirteen)
+
+- **Was for:** the card patience laid out as a pyramid, every card face up: take away two free cards that
+  add to thirteen, until the pyramid is cleared. Light arithmetic, and the order of the pairs is the
+  puzzle. The name did half the theming.
+- **The designer played it and did not enjoy it.** Never built, never placed.
+- **What is lost:** a planning family dressed as a pyramid. Rush hour and canisters already carry planning.
+
 ---
 
 ## 5. The shared grid engine
