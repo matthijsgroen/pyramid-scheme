@@ -77,8 +77,16 @@ Deduction families satisfy this through techniques; a planning family does it th
 because "77% of its steps are forced by two local rules", §4.28).
 
 **This is a heuristic, not a gate.** Where a family cannot afford such a hint, the entry says what it
-offers instead — target number (§4.7) is kept deliberately as a short, light board among long ones.
-Nothing in §4.99 was dropped for failing this alone; each has its own reason.
+offers instead. Nothing in §4.99 was dropped for failing this alone; each has its own reason.
+
+**P7 — A puzzle is played on its board: tap or drag, never steer.** Every family takes taps on cells or
+pieces and drags of pieces or lines. No family walks a figure around: a puzzle you walk through is a floor,
+and floors are the locks' job. This is why sokoban (§4.16) was dropped.
+
+**P8 — Deduction, not trial.** A family where the player fiddles until something fits is not fun to the
+designer, however light it is: circuit, target number, Eye of Horus and untangle were each dropped on it
+(§4.99). The test is whether the hard step is a reason ("this tile can only turn this way, because…") or a
+search ("try another one"). P1 says what every family shares; this says what disqualifies one.
 
 ---
 
@@ -189,31 +197,6 @@ Equality and equation-balancing: load two pans and find the unknown weight that 
 
 Design doc: [puzzles/balance-scale.md](puzzles/balance-scale.md)
 
-### 4.6 Eye of Horus fractions
-
-- **Skill:** unit fractions (½, ¼, ⅛ … 1/64); summing to a target.
-- **Operates:** toggle the six Wedjat eye-parts (each a unit fraction) until they
-  sum to the target. Subset-toggle interaction.
-- **Knobs:** number of parts in play · target denominator · (to extend past the
-  ceiling) generalise beyond the six canonical eye-parts to arbitrary unit
-  fractions.
-- **Scaling:** limited while restricted to the six eye-parts; good if generalised.
-- **Generation:** trivial (subset-sum over a small fixed set).
-- **UI:** easy–medium (six fixed toggles).
-- **Bonus:** doubles as a sacred-symbol collectible — pedagogy and lore fused.
-
-### 4.7 Target number (the "24 game")
-
-- **Skill:** flexible operation selection; arithmetic fluency.
-- **Operates:** combine the given glyph-values with operators to reach a target.
-  Tap-number → tap-operator → tap-number to build an expression — no typing.
-- **Knobs:** operand count · allowed operators · whether fractions/negatives are
-  permitted · how tight the target (one solution vs many).
-- **Scaling:** good.
-- **Generation:** easy — generate operands, brute-force-verify at least one
-  solution exists (and optionally that it's appropriately hard).
-- **UI:** medium (expression builder).
-
 ### 4.8 Glyph Latin-square (Sudoku)
 
 - **Skill:** pure deduction; no arithmetic.
@@ -244,45 +227,6 @@ Design doc: [puzzles/sumplete.md](puzzles/sumplete.md)
 Route-tracing, and the one conclusion no other family reaches — this piece does not matter. Bend light from a sun-disc to a shrine.
 
 Design doc: [puzzles/lightbeam.md](puzzles/lightbeam.md)
-
-### 4.16 Sokoban (crate pushing) — _(proposed, not yet designed)_
-
-- **Skill:** spatial planning, move-order reasoning, undo-driven exploration.
-- **Operates:** push crates across a grid onto target tiles; a crate only moves
-  if the tile behind it (in the push direction) is empty — the classic
-  push-don't-pull constraint. Not yet designed beyond this — no knobs, scaling,
-  or generation approach locked yet.
-- **Note:** flagged here mainly to record the **theme pairing** below before it's
-  forgotten.
-  **A narrative cluster is a tag on `FamilyMeta`, and a journey asks for it by name.** `tags` already
-  carried `puzzle`/`trap`; a cluster is just another entry, and the gen-time allocator draws from
-  whatever carries it. The Lighthouse of Alexandria (`junior_4`) authors `{ encounter: "sky" }` on its
-  pyramids, so its main paths serve eclipse and lightbeam, and a star-map family would join that pool by
-  carrying the tag rather than by an edit to the journey.
-
-Two things this shape decides, both worth knowing before adding a cluster:
-
-- **A list of tags means "any of these".** `["light", "sky"]` draws from both pools. Narrowing is a
-  narrower tag's job — `sky` is the wide cluster and `light` the narrow one inside it — because a list that
-  meant "all of these" made every list a smaller pool than either of its entries, which is the opposite of
-  what authoring one is for.
-- **A pyramid's theme reaches its side paths too**, including the stairs up to a ward wing — half a themed
-  pyramid reads as an accident. Only where the path is silent: a trapped path authors `encounter: "trap"` and
-  keeps it. **Tombs never hand their role down**, and that is deliberate: a tomb's role is `tomb-puzzle`,
-  whose family reads `encounterArgs.runNr`, and handing that to a side path crashed world generation on the
-  first tableau. A role can require args, so only a caller that knows its rooms are plain puzzle rooms opts in.
-- **A site can hand down arguments as well as a role.** `encounterArgs` is opaque to world-gen: a family
-  declares what it wants and parses it with its own zod schema (`tableauEncounterArgsSchema` is the
-  reference), so a knob can be added to one family without any other layer learning about it. Floors and side
-  paths inherit it and either may override.
-
-- **Theme pairing — "Merchant":** groups with **balance scale** (§4.2) under a
-  shared visual/narrative wrapper — weighing goods and moving cargo are both
-  merchant-flavored actions, even though the two mechanics are unrelated
-  (algebra vs spatial push-block). This is the first example of a **theme as a
-  cross-family grouping** rather than a per-family visual skin — worth
-  revisiting once more families exist, to see if other natural theme clusters
-  emerge (e.g. a "sun god" cluster around mirror/lightbeam).
 
 ### 4.17 Rush Hour (the blockade) — **BUILT** (`docs/game-design/puzzles/rush-hour.md`)
 
@@ -370,33 +314,6 @@ Family doc: `docs/game-design/puzzles/canal.md`.
 - **Wears more than one identity**, like constellation: a canal for `water`, a haul road for `trade`, a
   corridor for `tomb`.
 
-### 4.23 Circuit (rotate the network) — _(proposed; duration is the open question)_
-
-- **Skill:** local edge-matching and no-loop reasoning over a whole grid — the classic **Net / Pipes**.
-- **Operates:** every cell holds a piece with stubs, and a tap rotates it. The answer connects every piece
-  into one network fed from a source, with no loose ends and no loops. Blocked cells (a hatched square) shape
-  what the network can be. What is connected lights up as you go, so progress is always visible.
-- **Knobs:** grid size · blocked-cell count · how many pieces open already correct · piece mix (a straight
-  and a cross are rotationally ambiguous, an elbow and a T are not).
-- **Generation:** draw a spanning tree over the free cells, read each cell's stubs off it, then scramble
-  rotations. **Uniqueness needs care rather than a gate**: a straight piece reads the same in two rotations
-  and a cross in all four, so a board can have many rotation-answers that draw the same network. Either
-  accept network-equality as the win condition, or keep ambiguous pieces out of the mix.
-- **UI:** easy — one tap, one cell, no palette. The lit-up network is wordless feedback of the kind §5's
-  "the board teaches itself" asks for.
-- **The honest problem is §3.2, not overlap.** Net puzzles are **long rather than hard**: every cell needs a
-  decision, so an 8×8 is 64 rotations before the player has thought about anything, and the difficulty of the
-  hardest step barely moves as the grid grows. That is exactly the bookkeeping-versus-difficulty trap §3.2
-  names, and it is why this is proposed rather than designed. Mitigations to test before believing it: a
-  small grid (6×6), plenty of blocked cells, and opening a share of pieces already correct so the board is a
-  handful of decisions rather than a sweep.
-- **On sharing a verb with lightbeam:** both rotate pieces on a grid, and that is where it ends — lightbeam
-  reasons about where one beam goes, this reasons about stubs matching and loops closing. A shared verb is
-  already tolerated here (sumplete, eclipse and futoshiki all tap cells); a shared _deduction_ would not be,
-  which is what ruled out Akari (§4.15's deferred note) and the rotate-pipes reading of §4.22.
-- **Themes:** water (pipes), Trade (a road network), and a lit circuit reads as a temple's lamps — it wears
-  a role the same way §4.21 and §4.22 do.
-
 ### 4.24 Star Battle (two not touch)
 
 One star to every row, column and region, no two touching. The board opens empty: where the boundaries run is the whole clue.
@@ -417,7 +334,7 @@ Design doc: [puzzles/regionless-battle.md](puzzles/regionless-battle.md)
 
 ### 4.25b Pair puzzle (mummy rest, dung beetles)
 
-The Tents genre: every printed sarcophagus owns one mummy on an orthogonally adjacent square, no two mummies touch, and each row and column holds its printed count. Debut tier master (wizard adds the `wouldStrand` hypothesis rung); two skins: mummies beside sarcophagi (funerary, the burial room; default) and dung beetles beside dung balls (cosmos). **Lab-only** until bake integration: registered for the puzzle lab through `app/pairPuzzle/plugin.tsx`, not in `src/mods/puzzle/index.ts`.
+The Tents genre: every printed sarcophagus owns one mummy on an orthogonally adjacent square, no two mummies touch, and each row and column holds its printed count. Debut tier **expert** (designer, 2026-12-02 — moved down from master to carry the expert debut cadence, §7.1; the ladder's bottom shifts with it, and `wouldStrand` stays its top rung); two skins: mummies beside sarcophagi (funerary, the burial room; default) and dung beetles beside dung balls (cosmos). **Lab-only** until bake integration: registered for the puzzle lab through `app/pairPuzzle/plugin.tsx`, not in `src/mods/puzzle/index.ts`.
 
 Design doc: [puzzles/pair-puzzle.md](puzzles/pair-puzzle.md)
 
@@ -473,7 +390,13 @@ here every start is unknown and there is no move order at all.
 
 Design doc: [puzzles/procession.md](puzzles/procession.md)
 
-### 4.30 Region partition (the sealed chambers) — _(proposed; the deepest gap in §7)_
+### 4.30 Region partition (the sealed chambers) — _(proposed; master debut, §7.1)_
+
+- **Shape clues (designer, 2026-12-02, from LinkedIn's Patches):** a clue may carry a shape instead of, or
+  as well as, a number — square, wide, tall, or any. "This one is tall, so it cannot run left" is a rung of
+  its own and needs no area. It is also the scaling axis that costs no board: low tiers give number and
+  shape, later tiers drop one or the other, the top leaves some clues as "any". Shapes are drawn marks, so
+  P2 holds.
 
 - **Skill:** carving a grid into regions of a stated size — the Shikaku / Nurikabe / Fillomino family.
   **Nothing built makes regions.** Star battle and twin stars _read_ boundaries that are given to them;
@@ -493,7 +416,10 @@ Design doc: [puzzles/procession.md](puzzles/procession.md)
   one", "these four cells are owed to somebody and only the 4 can pay".
 - **Risk:** none identified beyond the size-distribution trap above. This is why it sits second in §9.
 
-### 4.31 Loop and enclosure (inside or outside) — _(proposed; overlap with §4.22 unresolved)_
+### 4.31 Loop and enclosure (inside or outside) — _(reserve; overlap with §4.22 unresolved)_
+
+**Reserve (designer, 2026-12-02):** canal already gives the player "draw a line from counts", and tapping
+the edges between cells is the smallest target in the game on a phone. Comes back only if a tier is short.
 
 - **Skill:** drawing one closed loop from edge counts, and reasoning about what the loop **encloses**.
   Slitherlink. Inside/outside parity appears in no built family.
@@ -511,7 +437,11 @@ Design doc: [puzzles/procession.md](puzzles/procession.md)
   not, so the probe has to answer whether "how many edges of this cell" and "how many cells of this line" are
   two deductions or one. Do not write the design doc before answering it.
 
-### 4.32 Cryptarithm (the scribe's sum) — _(proposed; risk is that it reads as drill)_
+### 4.32 Cryptarithm (the scribe's sum) — _(reserve; risk is that it reads as drill)_
+
+**Reserve (designer, 2026-12-02): "very cryptic".** Hints hold at the opening (the leading glyph, a
+column with a known glyph) and break in the middle, where most cryptarithms need a case split that reads
+as trying. The empty opening board also does not explain itself. Comes back only if a tier is short.
 
 - **Skill:** digit substitution **with carrying**. Balance scale substitutes unknowns; nothing in the game
   carries, and carrying is where a column's answer depends on the column beside it.
@@ -529,7 +459,10 @@ Design doc: [puzzles/procession.md](puzzles/procession.md)
 - **Risk:** the failure mode is arithmetic drill with a costume — the thing `arithmetic-reflex` already does
   as a trap. The carries have to be the deduction, not decoration on a sum.
 
-### 4.33 Deduction from absence — _(proposed; overlap with §4.20 unresolved)_
+### 4.33 Deduction from absence — _(proposed; wizard debut, §7.1)_
+
+**The designer plays it as different from eclipse** (2026-12-02), so the overlap below is answered for the
+player; the probe still measures it for the solver. Wizard because subset difference wants a big board.
 
 - **Skill:** proving what is **not** there. A number counts marked neighbours; the reasoning is subset
   difference — two clues whose neighbourhoods overlap settle the cells they do not share.
@@ -544,7 +477,7 @@ Design doc: [puzzles/procession.md](puzzles/procession.md)
 - **Risk:** **eclipse is the nearest neighbour** and also a binary grid settled by counting. The probe has to
   say whether "count my neighbours" and eclipse's row/column balance are two deductions or one dressed twice.
 
-### 4.34 Attribute matching (the scribe's register) — _(proposed; the transitive rung is why)_
+### 4.34 Attribute matching (the scribe's register) — _(proposed; master debut, §7.1)_
 
 Who stood where in a line of people, worked out from relations rather than told. The classic zebra grid,
 with the categories a register would hold.
@@ -588,7 +521,7 @@ propagation and becomes a case split.
   differ — this one matches and never does arithmetic, that one computes and never matches — and the
   ordinal axis keeps them apart on screen. The probe still has to confirm a player reads them as two rooms.
 
-### 4.35 Coupled durations (the meeting hour) — _(proposed; the family §4.4 wanted to be)_
+### 4.35 Coupled durations (the meeting hour) — _(proposed; expert debut, §7.1)_
 
 Two travellers, legs of known length, and one moment they share. Work out every clock time on both roads.
 
@@ -724,6 +657,101 @@ towers are what the game is named after.
   The designer plays a prototype first, and the debut tier is chosen from that.
 - **Theme:** open; it is a pyramid field, so it suits any site the expedition walks.
 
+### 4.40 Map colouring (the nomes) — _(proposed; expert debut, §7.1)_
+
+A map of irregular provinces, a few already painted. Paint the rest so no two neighbours share a colour;
+the board has one answer.
+
+- **Operates:** tap a province to cycle its colour. The board is a map, not a grid — the point of it in
+  expert, where three debuts are placement grids (§7.1).
+- **Deduction:** "this one touches red and blue, so it is yellow"; a province squeezed between two forced
+  neighbours; later, a chain where one choice forces a far one.
+- **Knobs:** province count · colour count (3, then 4) · givens · how irregular the borders are.
+- **Generation:** draw a map, colour it, thin givens while the technique solver still finishes unaided —
+  the eclipse shape. **Probe first** whether three- and four-colour maps carry a ladder past "touches two,
+  so the third".
+- **Risk:** colour is the whole board, so colour-blind play needs a second channel (pattern or glyph per
+  colour), as trios does (§4.36).
+- **Theme:** the nomes of Egypt; a mosaic floor works too.
+
+### 4.41 Packing (filling the burial chamber) — _(proposed; wizard debut, §7.1)_
+
+Drag block pieces (sarcophagi, chests, jars) into a chamber of fixed shape until it is exactly full.
+
+- **Operates:** drag to place, tap to rotate. The only drag family besides rush hour and the tile families.
+- **Deduction:** corners and narrow places first — "only the long piece reaches that alcove".
+- **Knobs:** chamber shape · piece count and variety · pieces given in place.
+- **Risk — P8:** packing slides into trial easily. The probe has to show boards whose hard step is a reason
+  (a cell only one piece can reach) and gate generation on that. Wizard so it has the longest run-up.
+- **Not in the same tier as region partition** (§4.30): both fill a space.
+
+### 4.42 Edge-matching tiles (painted tiles) — _(proposed; master debut, §7.1)_
+
+Square tiles with a colour or sign on each side. Drag them into a frame so every touching pair of sides
+matches. The Tetravex genre.
+
+- **Deduction:** unique sides — "this red side appears on only two tiles, so they are neighbours"; a frame
+  edge that only some tiles can face.
+- **Knobs:** frame size (3×3 up) · how many distinct side values · repeated values · tiles given.
+- **Generation:** paint a solved frame, read the tiles off it, shuffle; gate on the technique solver.
+- **Not in the same tier as paths** (§4.44): both drag tiles, though one matches sides and the other
+  reasons about connection.
+- **Theme:** a mosaic or painted wall.
+
+### 4.43 Gears (the water wheel) — _(proposed; master debut, §7.1)_
+
+A train of meshed gears, not a grid. Some turning directions and tooth counts are given; fill in the rest.
+
+- **Deduction:** neighbours turn opposite ways; a bigger wheel turns slower (ratios); a ring of an odd
+  number of gears locks, which is a rung of its own.
+- **Knobs:** gear count · branching · which quantities are asked (direction, then speed) · givens.
+- **Probe first:** whether direction alone is too thin and ratios too much arithmetic — the ladder sits
+  between them.
+- **Theme:** a water wheel or a shaduf's mechanism.
+
+### 4.44 Paths (connect these, keep those apart) — _(proposed; expert debut, §7.1)_
+
+**The core, in the designer's words: connect these, and not those.** Square tiles carrying path pieces sit
+on a courtyard; tap to rotate, drag to place. Figures stand around the edge. A challenge names groups of
+figures that must share one path network, and marks pairs of groups that must stay apart.
+
+Prior art is the designer's own copy of SmartGames' Magic Forest. **Ours is our own design in the genre**,
+and three choices keep it so that no board of ours can match one of theirs even by chance:
+
+- **An irregular courtyard** — an L, a plus, a rectangle with pillars (dead cells) — never their fixed 3×3.
+- **A shrine on a fixed cell** with its own openings, which a path must pass through or around, so figures
+  are not only on the edge.
+- **Generated boards and challenges**, never a fixed set: the edge figures, bridges and outer roads are
+  chosen per board.
+
+Elements, each serving the core:
+
+- **Bridges:** two paths cross a tile without joining, so "kept apart" can hold where paths look like they
+  touch.
+- **Outer roads:** a fixed road outside the courtyard joins two edge openings, so a path may leave the board
+  there and come back — the edge is not a dead end, and two distant tiles can connect.
+- **A tile carrying a figure** moves that figure with it, so its placement is a decision of its own.
+- **The challenge is symbols only:** an arrow from a figure to a group means "one network"; an arrow with a
+  ✕ means "never joined". Figures not named are free. P2 holds.
+
+- **Deduction:** "hat and frog sit on the same side, so a path between them has to end or pass under a
+  bridge"; "this edge opening leads to the outer road, so it joins the frog's side".
+- **Knobs:** courtyard shape and size (3×3 to 4×4 area) · group count and size · ✕ pairs · tiles given ·
+  bridges · outer roads · the shrine.
+- **Scaling:** one group and placed tiles low; two groups and a ✕ next; three groups across the board at
+  the top, where bridges and the figure tile decide.
+- **Generation:** lay a solution, read groups and separations off it, thin the challenge while exactly one
+  answer remains.
+- **Later variant, not now:** hexagonal tiles (hidato already draws hexes).
+- **IP note:** the genre is free to use; names, art, tile set and challenges are not. If wanted before a
+  release, an Espacenet search on SMART N.V. / Peeters around Magic Forest's launch settles patents.
+
+### 4.45 Hanging balance (the mobile) — _(reserve)_
+
+Several beams hung from each other; each beam balances weight × arm length. Kin to balance scale (§4.2)
+with a different board and multiplication instead of addition, so it would count as part of a family
+(§7.1). Kept in reserve for a tier that comes up short.
+
 ## 4.99 Considered and dropped
 
 **These are not a backlog.** Each was in §4 and was taken out, and the reason is recorded so the idea is
@@ -732,6 +760,105 @@ they were** so older references still resolve; nothing in §4 is renumbered when
 
 Each entry stands on its own reason. P6 (§2) is a heuristic and several of these fail it, but none was
 dropped for that alone.
+
+### 4.6 Eye of Horus fractions
+
+**Dropped (designer, 2026-12-02): filled greedily, nothing to deduce.** The six parts are halvings, so every target has one answer and it is found by trying the largest part that fits, then the next — the same step repeated, never harder. It may live on as lore or a trap; not as a puzzle room.
+
+- **Skill:** unit fractions (½, ¼, ⅛ … 1/64); summing to a target.
+- **Operates:** toggle the six Wedjat eye-parts (each a unit fraction) until they
+  sum to the target. Subset-toggle interaction.
+- **Knobs:** number of parts in play · target denominator · (to extend past the
+  ceiling) generalise beyond the six canonical eye-parts to arbitrary unit
+  fractions.
+- **Scaling:** limited while restricted to the six eye-parts; good if generalised.
+- **Generation:** trivial (subset-sum over a small fixed set).
+- **UI:** easy–medium (six fixed toggles).
+- **Bonus:** doubles as a sacred-symbol collectible — pedagogy and lore fused.
+
+### 4.7 Target number (the "24 game")
+
+**Dropped (designer, 2026-12-02): fiddling until it fits.** Combinations are searched, not deduced, so there is no ladder and a hint gives part of the answer away. The designer knows it and does not enjoy it; quick arithmetic is `arithmetic-reflex`'s job.
+
+- **Skill:** flexible operation selection; arithmetic fluency.
+- **Operates:** combine the given glyph-values with operators to reach a target.
+  Tap-number → tap-operator → tap-number to build an expression — no typing.
+- **Knobs:** operand count · allowed operators · whether fractions/negatives are
+  permitted · how tight the target (one solution vs many).
+- **Scaling:** good.
+- **Generation:** easy — generate operands, brute-force-verify at least one
+  solution exists (and optionally that it's appropriately hard).
+- **UI:** medium (expression builder).
+
+### 4.16 Sokoban (crate pushing)
+
+**Dropped (designer, 2026-12-02): it steers a figure.** Walking a pusher is a different control from every family (§2 P7: tap or drag on the board); a puzzle you walk through is a floor, and floors are the locks' job. The spatial planning it offered is carried by rush hour. The theme-tag prose below is kept where older references point.
+
+- **Skill:** spatial planning, move-order reasoning, undo-driven exploration.
+- **Operates:** push crates across a grid onto target tiles; a crate only moves
+  if the tile behind it (in the push direction) is empty — the classic
+  push-don't-pull constraint. Not yet designed beyond this — no knobs, scaling,
+  or generation approach locked yet.
+- **Note:** flagged here mainly to record the **theme pairing** below before it's
+  forgotten.
+  **A narrative cluster is a tag on `FamilyMeta`, and a journey asks for it by name.** `tags` already
+  carried `puzzle`/`trap`; a cluster is just another entry, and the gen-time allocator draws from
+  whatever carries it. The Lighthouse of Alexandria (`junior_4`) authors `{ encounter: "sky" }` on its
+  pyramids, so its main paths serve eclipse and lightbeam, and a star-map family would join that pool by
+  carrying the tag rather than by an edit to the journey.
+
+Two things this shape decides, both worth knowing before adding a cluster:
+
+- **A list of tags means "any of these".** `["light", "sky"]` draws from both pools. Narrowing is a
+  narrower tag's job — `sky` is the wide cluster and `light` the narrow one inside it — because a list that
+  meant "all of these" made every list a smaller pool than either of its entries, which is the opposite of
+  what authoring one is for.
+- **A pyramid's theme reaches its side paths too**, including the stairs up to a ward wing — half a themed
+  pyramid reads as an accident. Only where the path is silent: a trapped path authors `encounter: "trap"` and
+  keeps it. **Tombs never hand their role down**, and that is deliberate: a tomb's role is `tomb-puzzle`,
+  whose family reads `encounterArgs.runNr`, and handing that to a side path crashed world generation on the
+  first tableau. A role can require args, so only a caller that knows its rooms are plain puzzle rooms opts in.
+- **A site can hand down arguments as well as a role.** `encounterArgs` is opaque to world-gen: a family
+  declares what it wants and parses it with its own zod schema (`tableauEncounterArgsSchema` is the
+  reference), so a knob can be added to one family without any other layer learning about it. Floors and side
+  paths inherit it and either may override.
+
+- **Theme pairing — "Merchant":** groups with **balance scale** (§4.2) under a
+  shared visual/narrative wrapper — weighing goods and moving cargo are both
+  merchant-flavored actions, even though the two mechanics are unrelated
+  (algebra vs spatial push-block). This is the first example of a **theme as a
+  cross-family grouping** rather than a per-family visual skin — worth
+  revisiting once more families exist, to see if other natural theme clusters
+  emerge (e.g. a "sun god" cluster around mirror/lightbeam).
+
+### 4.23 Circuit (rotate the network)
+
+**Dropped (designer, 2026-12-02): trial, not deduction, and never hard.** The designer knows the genre: fun, but solved by rotating until it connects, and the hardest step does not grow with the board. Its network idea returns with a deduction attached as paths (§4.44), where some figures must connect and others must not.
+
+- **Skill:** local edge-matching and no-loop reasoning over a whole grid — the classic **Net / Pipes**.
+- **Operates:** every cell holds a piece with stubs, and a tap rotates it. The answer connects every piece
+  into one network fed from a source, with no loose ends and no loops. Blocked cells (a hatched square) shape
+  what the network can be. What is connected lights up as you go, so progress is always visible.
+- **Knobs:** grid size · blocked-cell count · how many pieces open already correct · piece mix (a straight
+  and a cross are rotationally ambiguous, an elbow and a T are not).
+- **Generation:** draw a spanning tree over the free cells, read each cell's stubs off it, then scramble
+  rotations. **Uniqueness needs care rather than a gate**: a straight piece reads the same in two rotations
+  and a cross in all four, so a board can have many rotation-answers that draw the same network. Either
+  accept network-equality as the win condition, or keep ambiguous pieces out of the mix.
+- **UI:** easy — one tap, one cell, no palette. The lit-up network is wordless feedback of the kind §5's
+  "the board teaches itself" asks for.
+- **The honest problem is §3.2, not overlap.** Net puzzles are **long rather than hard**: every cell needs a
+  decision, so an 8×8 is 64 rotations before the player has thought about anything, and the difficulty of the
+  hardest step barely moves as the grid grows. That is exactly the bookkeeping-versus-difficulty trap §3.2
+  names, and it is why this is proposed rather than designed. Mitigations to test before believing it: a
+  small grid (6×6), plenty of blocked cells, and opening a share of pieces already correct so the board is a
+  handful of decisions rather than a sweep.
+- **On sharing a verb with lightbeam:** both rotate pieces on a grid, and that is where it ends — lightbeam
+  reasons about where one beam goes, this reasons about stubs matching and loops closing. A shared verb is
+  already tolerated here (sumplete, eclipse and futoshiki all tap cells); a shared _deduction_ would not be,
+  which is what ruled out Akari (§4.15's deferred note) and the rotate-pipes reading of §4.22.
+- **Themes:** water (pipes), Trade (a road network), and a lit circuit reads as a temple's lamps — it wears
+  a role the same way §4.21 and §4.22 do.
 
 ### 4.3 Sundial / shadow clock (telling time)
 
@@ -837,6 +964,18 @@ Two things killed the puzzle-room version, and either is fatal on its own:
   chain of small steps; the designer judged it would not land between two and six minutes. Never built,
   never placed.
 
+### 4.46 Untangle (planarity)
+
+- **Was for:** drag the knots of a web of ropes or star lines until no line crosses another.
+- **The designer played it (in Puzzel-Express) and does not like it** (2026-12-02). It is also weak on
+  reasoning, has no ladder, and its hints are hard. Never built, never placed.
+
+### 4.47 Lights out (temple braziers)
+
+- **Was for:** tapping a brazier toggles it and its neighbours; light them all.
+- **A method, not a deduction (P8).** Chasing the lights down row by row solves every board; the player
+  carries out a procedure rather than reasoning to a square. Never built, never placed.
+
 ---
 
 ## 5. The shared grid engine
@@ -941,7 +1080,7 @@ Three placement rules make the table behave:
    what a puzzle _is_ reads a long one as a wall. So they debut at T2+, and §8's
    pacing rule governs whether a given long-pole instance is allowed to gate anything.
 
-**This table holds built and designed families only.** A proposed family (§4.30–§4.33, §4.16, §4.23) has no
+**This table holds built and designed families only.** A proposed family (§4.30–§4.45) has no
 row until a probe says what its tiers are — guessing a debut is how a ladder gets written before anyone
 knows the mechanic has one. §6 carries them with their solve time marked unmeasured; here they are absent.
 
@@ -994,8 +1133,21 @@ upper tiers also refresh by deepening (an 8×8 eclipse plays differently from a 
 known board counts for part of a family.
 
 **Target: the line tapers, each tier about half the one before** — expert ~8 new families, master ~4,
-wizard ~2, about 14 in all, which doubles the catalogue. Proposed and placed there so far: trios (§4.36,
-expert), pyramids (§4.38, expert or master after a playtest).
+wizard ~2, about 14 in all, which doubles the catalogue.
+
+**The plan (designer, 2026-12-02).** The aim is variety: every family already scales across tiers, so a
+debut tier says when the player meets something new, not how hard its reasoning is. Two rules shape it: no
+tier gets only grids, and families that feel alike (filling a space, dragging tiles) debut in different
+tiers. Junior is released and stays as it is.
+
+| Tier   | Debuts                                                                                                                                                                                                  |
+| ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| expert | pyramids (§4.38, in the world), regionless battle (§4.25a, lab), trios (§4.36), pair puzzle (§4.25b, moved from master), canal (§4.22), paths (§4.44), coupled durations (§4.35), map colouring (§4.40) |
+| master | attribute matching (§4.34), region partition (§4.30), edge-matching tiles (§4.42), gears (§4.43)                                                                                                        |
+| wizard | deduction from absence (§4.33), packing (§4.41)                                                                                                                                                         |
+
+**Reserve**, for a tier that comes up short: hanging balance (§4.45), cryptarithm (§4.32), loop and
+enclosure (§4.31). Every new family still gets a generation probe before its design doc (§9).
 
 ---
 
@@ -1033,28 +1185,30 @@ conversation.
 
 ## 9. Recommended build order (families)
 
-**Thirteen families are built** (§4), so this is the order for what is left. It is **readiness first, then
-the depth of the reasoning nothing else trains**, with the cheaper UI breaking ties. The families whose
-entries record an unresolved risk sit late deliberately: each is unblocked by a probe, not by arriving at
-the front of the queue.
+**The order follows §7.1's debut plan: the next release's tier first, and within a tier readiness, then
+the cheaper UI.** Releases go by tier and expert is next, so its debuts come before master's. The families
+whose entries record an unresolved risk are unblocked by a probe, not by arriving at the front of the queue.
 
 **A family is built for the reasoning it adds, not to fill anything.** A theme short of members is answered
 by a face or a tag on a family that already exists (§11.1), which costs a skin and a wording pass where a
 family costs a generator and a ladder.
 
-| #   | Family                             | Why here                                                                                                |
-| --- | ---------------------------------- | ------------------------------------------------------------------------------------------------------- |
-| 1   | **Canal** (§4.22)                  | The only one with a finished design doc and a solved generation plan. Nothing to decide, only to build  |
-| 2   | **Region partition** (§4.30)       | Deepest untrained reasoning — nothing built makes regions — and the cheapest UI of the new entries      |
-| 3   | **Coupled durations** (§4.35)      | Most of its UI already exists (`ClockFace`, `minuteStep`); it scales by precision at no cost in board   |
-| 4   | **Sokoban** (§4.16)                | Irreversibility: rush hour plans with every move undoable, this one has dead states                     |
-| 5   | **Attribute matching** (§4.34)     | The transitive rung, which nothing built has. Cheap UI; probe the 4×4×4 cap before believing five tiers |
-| 6   | **Cryptarithm** (§4.32)            | Carrying, which no family trains. Cheap UI; the open question is whether it has five tiers of rungs     |
-| 7   | **Loop and enclosure** (§4.31)     | Deep published ladder, but probe the overlap with canal (§4.31 risk) before writing its doc             |
-| 8   | **Deduction from absence** (§4.33) | Strong self-explaining rungs, but probe the overlap with eclipse (§4.33 risk) first                     |
-| 9   | **Circuit** (§4.23)                | Blocked on duration, not on overlap — long rather than hard. Test the mitigations before believing it   |
-| 10  | **Eye of Horus** (§4.6)            | Modest ceiling unless generalised past the six eye-parts, which is §10.1                                |
-| 11  | **Target number** (§4.7)           | A pace family — short and light by intent, with no ladder. Buildable at any point; it blocks nothing    |
+| #   | Family                             | Tier   | Why here                                                                                   |
+| --- | ---------------------------------- | ------ | ------------------------------------------------------------------------------------------ |
+| 1   | **Pair puzzle** (§4.25b)           | expert | Built; needs `minTier` expert and bake integration only                                    |
+| 2   | **Canal** (§4.22)                  | expert | Finished design doc and a solved generation plan. Nothing to decide, only to build         |
+| 3   | **Coupled durations** (§4.35)      | expert | Most of its UI already exists (`ClockFace`, `minuteStep`); scales by precision             |
+| 4   | **Paths** (§4.44)                  | expert | The designer's pick; probe connect/apart challenges on irregular courtyards first          |
+| 5   | **Map colouring** (§4.40)          | expert | Cheap UI; probe whether colour counts carry a ladder                                       |
+| 6   | **Region partition** (§4.30)       | master | Deepest untrained reasoning — nothing built makes regions; shape clues are its upper tiers |
+| 7   | **Attribute matching** (§4.34)     | master | The transitive rung; probe the 4×4×4 cap before believing five tiers                       |
+| 8   | **Edge-matching tiles** (§4.42)    | master | Drag UI shared with paths                                                                  |
+| 9   | **Gears** (§4.43)                  | master | Probe the ladder between direction and ratio                                               |
+| 10  | **Deduction from absence** (§4.33) | wizard | Subset difference needs a big board                                                        |
+| 11  | **Packing** (§4.41)                | wizard | Highest P8 risk; the probe must show reasons, not trial                                    |
+
+Regionless battle (§4.25a, lab-only) and trios (§4.36, in progress elsewhere) are expert debuts on their own
+tracks.
 
 **Probe generation before writing any design doc.** Two catalogue assumptions were wrong when star battle
 was built, and one wrong conclusion survived a correct measurement — the region-map idea was killed by a
