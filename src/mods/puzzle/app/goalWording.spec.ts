@@ -19,6 +19,7 @@ import { skinFor as rushHourSkinFor } from "./rushHour/skins"
 // so it is held to the same wording bar as the rest.
 const FAMILIES = [
   "balance",
+  "canal",
   "canisters",
   "constellation",
   "crocodile",

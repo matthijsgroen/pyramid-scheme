@@ -544,6 +544,68 @@
       "caseSplit": "Suppose this square held {{value}}: follow it through and the board breaks. So it cannot be {{value}}."
     }
   },
+  "canal": {
+    "name": "Irrigation Canal",
+    "goal": "One channel runs from the river to the field, through exactly as many squares of every row and column as its number says.",
+    "rules": {
+      "one": "The channel is one unbroken line: no branches, no crossings, no rings.",
+      "counts": "The number beside a row, or above a column, is how many of its squares the channel runs through.",
+      "given": "Stretches lined with stone are already dug, and the channel runs through them.",
+      "dig": "Drag from the channel into a neighbouring square to dig it. Drag back over a stretch to fill it in again."
+    },
+    "hint": {
+      "mistake": "This stretch is not part of the channel.",
+      "lineDone": {
+        "row_one": "This row already has its {{count}} square of channel, so the rest of it stays dry.",
+        "row_other": "This row already has its {{count}} squares of channel, so the rest of it stays dry.",
+        "col_one": "This column already has its {{count}} square of channel, so the rest of it stays dry.",
+        "col_other": "This column already has its {{count}} squares of channel, so the rest of it stays dry."
+      },
+      "lineFull": {
+        "row_one": "This row needs {{count}} more square of channel, and only {{count}} is left.",
+        "row_other": "This row needs {{count}} more squares of channel, and only {{count}} are left.",
+        "col_one": "This column needs {{count}} more square of channel, and only {{count}} is left.",
+        "col_other": "This column needs {{count}} more squares of channel, and only {{count}} are left."
+      },
+      "continue": {
+        "end": "This end of the channel has only one way left to go.",
+        "through": "The channel runs through the marked square, and it has only two ways in and out."
+      },
+      "deadEnd": "The channel could get into the marked square but never out again.",
+      "noLoop": {
+        "ring": "Joining these two ends would close a ring.",
+        "early": "Joining these two would finish the channel with squares still owed."
+      },
+      "lineParity": {
+        "odd": {
+          "row": "The river and the field lie on opposite sides of the border between these rows, so the channel crosses it an odd number of times. It crosses {{crossings}} so far, with one place left.",
+          "col": "The river and the field lie on opposite sides of the border between these columns, so the channel crosses it an odd number of times. It crosses {{crossings}} so far, with one place left."
+        },
+        "even": {
+          "row": "The river and the field lie on the same side of the border between these rows, so the channel crosses it an even number of times. It crosses {{crossings}} so far, with one place left.",
+          "col": "The river and the field lie on the same side of the border between these columns, so the channel crosses it an even number of times. It crosses {{crossings}} so far, with one place left."
+        }
+      },
+      "mustReach": {
+        "through": "Every way from the river to the field passes through the marked square.",
+        "unreachable": "Water from the river can never reach the marked squares."
+      },
+      "overspend": {
+        "row_one": "Dig the marked square and the channel is forced on until this row holds more than its {{count}} square.",
+        "row_other": "Dig the marked square and the channel is forced on until this row holds more than its {{count}} squares.",
+        "col_one": "Dig the marked square and the channel is forced on until this column holds more than its {{count}} square.",
+        "col_other": "Dig the marked square and the channel is forced on until this column holds more than its {{count}} squares."
+      },
+      "move_one": "Dig the hatched stretch.",
+      "move_other": "Dig the hatched stretches."
+    },
+    "controls": {
+      "move": "choose a square",
+      "grab": "pick up the channel there",
+      "dig": "dig on, or back to fill in",
+      "drop": "put it down"
+    }
+  },
   "lightbeam": {
     "rules": {
       "mirrors": "A mirror bends the light off either of its faces. The small marks around it show the other ways it can lie: most turn the light a quarter, and some stop short of that and send it off at a slant.",
