@@ -90,6 +90,15 @@ as in progress, with an open PR as review, with a merged PR as to test until it 
 - [ ] Walk: Piramide van Djoser (expert_4) level 4, `buildersLift`, side paths in the lock's corridors.
 - [ ] Art: `expert/wall-face`, `expert/threshold`; `door/ward-expert`.
 
+### Puzzle families (PUZZLE_FAMILIES §7.1: 8 debuts)
+
+- [ ] Pair puzzle (§4.25b) into the world at expert, re-baked.
+      branch: puzzle/pair-expert
+- [ ] Probes + concept docs: paths (§4.44), coupled durations (§4.35), map colouring (§4.40).
+      branch: puzzle/expert-probes
+- [ ] Canal (§4.22): generator, solver, screen, lab. Playtest in the lab.
+      branch: puzzle/canal
+
 ### Proposed
 
 - [ ] Lock: place counterweight on expert_3 site 1 (passes yarn lock; carve untried; its header says master).
