@@ -177,6 +177,7 @@ if (family === "all" || family.startsWith("paths")) {
   const settings: [Ends, PathRung, number][] = [
     ["closed", "stock", 8],
     ["closed", "trial", 8],
+    ["inner", "connect", 8],
     ["inner", "trial", 8],
     ["open", "trial", 6],
   ]
@@ -229,17 +230,18 @@ if (family === "all" || family.startsWith("paths")) {
         minGroup: 1,
       })
   if (family === "all" || family === "paths" || family === "paths-apart")
-    probePaths(`inner ends, 4×4 plus + shrine, apart rung required`, {
-      ...base,
-      ends: "inner",
-      cap: "trial",
-      hand: 8,
-      shape: "plus",
-      shrine: true,
-      groupsFirst: true,
-      minGroup: 1,
-      requiresApart: true,
-    })
+    for (const cap of ["connect", "trial"] as const)
+      probePaths(`inner ends, 4×4 plus + shrine, apart rung required, cap ${cap}`, {
+        ...base,
+        ends: "inner",
+        cap,
+        hand: 8,
+        shape: "plus",
+        shrine: true,
+        groupsFirst: true,
+        minGroup: 1,
+        requiresApart: true,
+      })
 }
 
 if (family === "map-oracle") {
