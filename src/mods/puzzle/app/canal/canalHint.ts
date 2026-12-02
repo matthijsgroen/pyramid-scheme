@@ -1,6 +1,6 @@
 import { edgeCells, linksOf, pathEdges } from "@/mods/puzzle/game/canal/canal"
 import type { CanalPuzzle } from "@/mods/puzzle/game/canal/generateCanal"
-import { channelEdges, type CanalState } from "@/mods/puzzle/game/canal/canalState"
+import { channelEdges, isCanalSolved, type CanalState } from "@/mods/puzzle/game/canal/canalState"
 import {
   applyDecision,
   createCanalBoard,
@@ -15,10 +15,15 @@ export type CanalHint = {
   /** Translation key under `canal.hint` for the reason. */
   key: string
   params: CanalStep["params"]
-  /** How many stretches the move digs; unset on a mistake, which asks for nothing. */
-  dig?: number
+  /**
+   * What the move asks, and of how many: dig stretches or mark squares dry. Unset on a mistake, which asks for
+   * nothing.
+   */
+  move?: { kind: "dig" | "dry"; count: number }
   /** The stretches the move digs — drawn hatched, the marking its words name. */
   hatched: ReadonlySet<number>
+  /** The squares the move marks dry — hatched too. */
+  hatchedCells: ReadonlySet<number>
   /** The squares the reason argues from — ringed, never hatched. */
   marked: ReadonlySet<number>
   /** The rows and columns whose counts the reason reads. */
@@ -38,46 +43,51 @@ const touches = (size: number, step: CanalStep, cells: ReadonlySet<number>) =>
     decision.kind === "cell" ? cells.has(decision.cell) : edgeCells(size, decision.edge).some(cell => cells.has(cell))
   )
 
+const mistake = (key: string, focus: number, hatched: number[], hatchedCells: number[]): CanalHint => ({
+  key,
+  params: {},
+  hatched: new Set(hatched),
+  hatchedCells: new Set(hatchedCells),
+  marked: new Set(),
+  lines: new Set(),
+  focus,
+})
+
 /**
- * The next thing to say to the player: a stretch dug where the answer has none first, because every rung reasons
- * from what is dug (canal.md, hints); otherwise the next stretch the ladder can dig, inside the board's own cap.
+ * The next thing to say to the player: a stretch dug or a square marked dry where the answer disagrees first,
+ * because every rung reasons from what is on the board (canal.md, hints); otherwise the next thing the ladder
+ * settles that the player can put on the board — a stretch to dig or a square to mark dry — inside the board's own
+ * cap.
  *
- * **The board only holds what was dug**, so a rung that settles a dry square or closes an edge leaves nothing
- * for the player to do. The solve runs past those to the first rung that digs, and the reason given is the
- * hardest of the ones before it that bear on the squares it digs from — the step a player has to see, with the
- * move they can make.
+ * **A dug square without its stretches, and a closed edge, cannot be drawn.** So the solve runs past rungs that
+ * only settle those to the first one the player can act on, and the reason given is the hardest of the rungs
+ * before it that bear on the squares it is about — the step a player has to see, with the move they can make.
  */
 export const buildCanalHint = (puzzle: CanalPuzzle, state: CanalState): CanalHint | undefined => {
   const { size } = puzzle
+  if (isCanalSolved(puzzle, state)) return undefined
   const answer = new Set(pathEdges(size, puzzle.solution))
   const wrong = state.dug.find(edge => !answer.has(edge))
-  if (wrong !== undefined) {
-    const cells = edgeCells(size, wrong)
-    return {
-      key: "mistake",
-      params: {},
-      hatched: new Set([wrong]),
-      marked: new Set(),
-      lines: new Set(),
-      focus: cells[0],
-    }
-  }
+  if (wrong !== undefined) return mistake("mistake.stretch", edgeCells(size, wrong)[0], [wrong], [])
+  const path = new Set(puzzle.solution)
+  const wet = state.dry.find(cell => path.has(cell))
+  if (wet !== undefined) return mistake("mistake.dry", wet, [], [wet])
 
   const allowed = techniquesFor(puzzle.techniqueCap)
-  const board = createCanalBoard(puzzle, channelEdges(puzzle, state))
+  const board = createCanalBoard(puzzle, channelEdges(puzzle, state), state.dry)
   const before: CanalStep[] = []
   for (let guard = 0; guard < 400; guard++) {
     const step = nextCanalStep(puzzle, board, allowed)
     if (!step) return undefined
-    const digs = step.decisions.flatMap(decision =>
-      decision.kind === "edge" && decision.to === "on" && stillChanges(board, decision) ? [decision.edge] : []
-    )
-    if (!digs.length) {
+    const live = step.decisions.filter(decision => stillChanges(board, decision))
+    const digs = live.flatMap(decision => (decision.kind === "edge" && decision.to === "on" ? [decision.edge] : []))
+    const dries = live.flatMap(decision => (decision.kind === "cell" && decision.to === "dry" ? [decision.cell] : []))
+    if (!digs.length && !dries.length) {
       for (const decision of step.decisions) applyDecision(puzzle, board, decision)
       before.push(step)
       continue
     }
-    // What the dig stands on: the squares it joins, and every way out of the square it starts from.
+    // What the move stands on: the squares it is about, and every way out of the first of them.
     const bearing = new Set([...step.cells, ...linksOf(size, step.cells[0]).map(link => link.other)])
     let cause: CanalStep | undefined
     for (const earlier of [...before].reverse()) {
@@ -93,9 +103,10 @@ export const buildCanalHint = (puzzle: CanalPuzzle, state: CanalState): CanalHin
     return {
       key: keyOf(size, reason),
       params: reason.params,
-      dig: digs.length,
+      move: digs.length ? { kind: "dig", count: digs.length } : { kind: "dry", count: dries.length },
       hatched: new Set(digs),
-      marked: new Set(reason === step ? [step.cells[0]] : reason.cells),
+      hatchedCells: new Set(digs.length ? [] : dries),
+      marked: new Set(reason === step ? (digs.length ? [step.cells[0]] : []) : reason.cells),
       lines: new Set(reason.lines),
       focus: step.cells[0],
     }

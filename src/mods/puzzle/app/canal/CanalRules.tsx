@@ -11,6 +11,7 @@ export const CanalRules: FC<{ given: boolean }> = ({ given }) => {
       <li>{t("canal.rules.counts")}</li>
       {given && <li>{t("canal.rules.given")}</li>}
       <li>{t("canal.rules.dig")}</li>
+      <li>{t("canal.rules.dry")}</li>
     </ul>
   )
 }

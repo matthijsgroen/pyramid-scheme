@@ -14,8 +14,12 @@ type Props = {
   channel: ReadonlySet<number>
   /** Per row, then per column: still owed, met, or past its count. */
   statuses: readonly LineStatus[]
+  /** Squares the player marked dry. */
+  dry: ReadonlySet<number>
   /** The stretches the current hint digs — hatched, the marking its words name. */
   hatched?: ReadonlySet<number>
+  /** The squares the current hint marks dry — hatched as well. */
+  hatchedCells?: ReadonlySet<number>
   /** Squares the current hint argues from — ringed. */
   marked?: ReadonlySet<number>
   /** Rows and columns whose counts the current hint reads. */
@@ -30,6 +34,8 @@ type Props = {
   goes: (from: number, to: number) => boolean
   /** The channel dragged from one cell into its neighbour. */
   onStep: (from: number, to: number) => void
+  /** A tap on a square, which marks it dry or takes the mark off. */
+  onTap: (cell: number) => void
   /** A finger landing on the board, which changes nothing by itself. */
   onTouch?: () => void
   /** The shell's `boardInput`: with it the board takes keys and pad, a cursor on the squares. */
@@ -74,13 +80,16 @@ export const CanalBoard: FC<Props> = ({
   skin,
   channel,
   statuses,
+  dry,
   hatched,
+  hatchedCells,
   marked,
   litLines,
   lit,
   path,
   goes,
   onStep,
+  onTap,
   onTouch,
   boardInput,
 }) => {
@@ -90,12 +99,8 @@ export const CanalBoard: FC<Props> = ({
   const surface = useRef<SVGSVGElement>(null)
   // The gesture lives in a ref, because a release has to act on where the finger last was rather than on whether
   // React re-rendered between two pointer events (canal.md, controls).
-  const drag = useRef<number | undefined>(undefined)
-  const onChannel = (cell: number) =>
-    cell === puzzle.inlet.cell ||
-    cell === puzzle.outlet.cell ||
-    [...channel].some(edge => edgeCells(size, edge).includes(cell))
-  const keys = useCanalCursor({ size, start: puzzle.inlet.cell, onChannel, goes, onStep })
+  const drag = useRef<{ start: number; at: number; moved: boolean } | undefined>(undefined)
+  const keys = useCanalCursor({ size, start: puzzle.inlet.cell, isDry: cell => dry.has(cell), goes, onStep, onTap })
   // Back puts a picked-up channel down before the shell hears it (and leaves); everything else goes through the shell.
   useInputLayer(
     signal => (signal.action.kind === "back" && keys.handle(signal)) || (boardInput?.(keys.handle)(signal) ?? false),
@@ -121,16 +126,18 @@ export const CanalBoard: FC<Props> = ({
     if (!hit) return
     onTouch?.()
     keys.point(hit.cell)
-    drag.current = hit.cell
+    drag.current = { start: hit.cell, at: hit.cell, moved: false }
     // Captured on the whole board, so the moves keep arriving once the finger has left the square it started on.
     surface.current?.setPointerCapture?.(event.pointerId)
   }
 
   const move = (event: PointerEvent<SVGSVGElement>) => {
-    const from = drag.current
-    if (from === undefined) return
+    const gesture = drag.current
+    if (gesture === undefined) return
+    const from = gesture.at
     const hit = under(event)
     if (!hit?.inner || hit.cell === from) return
+    gesture.moved = true
     // A quick finger can skip a square along a row or column; the ones between are dug in order. Off the line, the
     // finger has cut a corner, and nothing happens until it reaches a neighbour.
     const [dRow, dCol] = [rowOf(size, hit.cell) - rowOf(size, from), colOf(size, hit.cell) - colOf(size, from)]
@@ -143,11 +150,18 @@ export const CanalBoard: FC<Props> = ({
       onStep(at, next)
       at = next
     }
-    drag.current = at
+    gesture.at = at
     keys.point(at)
   }
 
+  // A press that never left its square is a tap, and only now is it known to be one.
   const end = () => {
+    const gesture = drag.current
+    drag.current = undefined
+    if (gesture && !gesture.moved) onTap(gesture.start)
+  }
+
+  const cancel = () => {
     drag.current = undefined
   }
 
@@ -185,7 +199,7 @@ export const CanalBoard: FC<Props> = ({
       onPointerDown={down}
       onPointerMove={move}
       onPointerUp={end}
-      onPointerCancel={end}
+      onPointerCancel={cancel}
     >
       <defs>
         {/* The hint's own marking, and the only thing on this board that is hatched (puzzle-screens.md §4.2). */}
@@ -204,6 +218,29 @@ export const CanalBoard: FC<Props> = ({
           rx={1.4}
           strokeWidth={0.3}
           className={skin.ground}
+        />
+      ))}
+      {[...dry].map(cell => {
+        const { x, y } = centre(size, cell)
+        const arm = CELL * 0.2
+        return (
+          <g key={`dry-${cell}`} data-dry={cell} className="pointer-events-none">
+            {stroke({ x: x - arm, y: y - arm }, { x: x + arm, y: y + arm }, 1.2, skin.dry)}
+            {stroke({ x: x + arm, y: y - arm }, { x: x - arm, y: y + arm }, 1.2, skin.dry)}
+          </g>
+        )
+      })}
+      {[...(hatchedCells ?? [])].map(cell => (
+        <rect
+          key={`hatched-${cell}`}
+          data-hatched-cell={cell}
+          x={colOf(size, cell) * CELL + 0.5}
+          y={rowOf(size, cell) * CELL + 0.5}
+          width={CELL - 1}
+          height={CELL - 1}
+          rx={1.4}
+          fill="url(#canal-hatch)"
+          className="pointer-events-none"
         />
       ))}
       {statuses.map((status, line) => {

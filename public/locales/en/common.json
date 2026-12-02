@@ -551,10 +551,14 @@
       "one": "The channel is one unbroken line: no branches, no crossings, no rings.",
       "counts": "The number beside a row, or above a column, is how many of its squares the channel runs through.",
       "given": "Stretches lined with stone are already dug, and the channel runs through them.",
-      "dig": "Drag from the channel into a neighbouring square to dig it. Drag back over a stretch to fill it in again."
+      "dig": "Drag across neighbouring squares to dig a stretch of channel. Drag back over a stretch to fill it in again.",
+      "dry": "Tap a square to mark it dry with an X, and tap it again to take the mark off. The channel stays out of a dry square."
     },
     "hint": {
-      "mistake": "This stretch is not part of the channel.",
+      "mistake": {
+        "stretch": "This stretch is not part of the channel.",
+        "dry": "This square is marked dry, but the channel runs through it."
+      },
       "lineDone": {
         "row_one": "This row already has its {{count}} square of channel, so the rest of it stays dry.",
         "row_other": "This row already has its {{count}} squares of channel, so the rest of it stays dry.",
@@ -596,14 +600,19 @@
         "col_one": "Dig the marked square and the channel is forced on until this column holds more than its {{count}} square.",
         "col_other": "Dig the marked square and the channel is forced on until this column holds more than its {{count}} squares."
       },
-      "move_one": "Dig the hatched stretch.",
-      "move_other": "Dig the hatched stretches."
+      "move": {
+        "dig_one": "Dig the hatched stretch.",
+        "dig_other": "Dig the hatched stretches.",
+        "dry_one": "Mark the hatched square dry.",
+        "dry_other": "Mark the hatched squares dry."
+      }
     },
     "controls": {
       "move": "choose a square",
-      "grab": "pick up the channel there",
+      "grab": "pick up the square",
       "dig": "dig on, or back to fill in",
-      "drop": "put it down"
+      "drop": "put it down",
+      "dry": "mark the square dry"
     }
   },
   "lightbeam": {

@@ -24,9 +24,12 @@ describe("canal soundness", () => {
           : (decision.to === "on") === answer.has(decision.edge)
       const random = mulberry32(index * 31 + 7)
       for (let trial = 0; trial < 4; trial++) {
-        // A state a player can be in: the given stretches, plus any of the answer's, dug in any order.
+        // A state a player can be in: the given stretches, plus any of the answer's dug and any dry ground marked.
         const dug = [...answer].filter(edge => board.given.includes(edge) || random() < 0.4)
-        const solving = createCanalBoard(board, dug)
+        const dry = Array.from({ length: board.size * board.size }, (_, cell) => cell).filter(
+          cell => !path.has(cell) && random() < 0.3
+        )
+        const solving = createCanalBoard(board, dug, dry)
         for (let guard = 0; guard < 400; guard++) {
           const step = nextCanalStep(board, solving, TECHNIQUES)
           if (!step) break

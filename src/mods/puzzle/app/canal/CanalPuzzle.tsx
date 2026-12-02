@@ -15,6 +15,7 @@ import {
   isCanalSolved,
   lineStatuses,
   stepCanal,
+  toggleDry,
   undoCanal,
 } from "@/mods/puzzle/game/canal/canalState"
 import type { CanalPuzzle as CanalPuzzleData } from "@/mods/puzzle/game/canal/generateCanal"
@@ -38,6 +39,7 @@ export const CanalPuzzle: FC<Props> = ({ puzzle, difficulty, onSolved, onCancel 
   const [state, setState] = usePuzzleState(createCanalState, puzzle)
   const channel = useMemo(() => channelEdges(puzzle, state), [puzzle, state])
   const statuses = useMemo(() => lineStatuses(puzzle, state), [puzzle, state])
+  const dry = useMemo(() => new Set(state.dry), [state.dry])
 
   // Derived on every change: whether there is a hint at all is what shows the button. What the player is shown
   // is the one from the moment they asked, held until a move ends it.
@@ -52,7 +54,10 @@ export const CanalPuzzle: FC<Props> = ({ puzzle, difficulty, onSolved, onCancel 
   const lit = celebration.progress > 0 ? Math.round(celebration.progress * path.length) : undefined
 
   const say = (shown: CanalHint) =>
-    [t(`canal.hint.${shown.key}`, shown.params), shown.dig !== undefined && t("canal.hint.move", { count: shown.dig })]
+    [
+      t(`canal.hint.${shown.key}`, shown.params),
+      shown.move && t(`canal.hint.move.${shown.move.kind}`, { count: shown.move.count }),
+    ]
       .filter(Boolean)
       .join("\n")
 
@@ -87,6 +92,21 @@ export const CanalPuzzle: FC<Props> = ({ puzzle, difficulty, onSolved, onCancel 
     setState(next)
   }
 
+  const tap = (cell: number, reportInput: (effect: InputEffect) => void) => {
+    if (finished) return
+    const before = working.current
+    const next = toggleDry(before, puzzle, cell)
+    // Marking one of the squares the hint asks for, with more of them left, carries the hint out.
+    const following =
+      hint?.hatchedCells.has(cell) === true &&
+      next.dry.includes(cell) &&
+      [...hint.hatchedCells].some(other => !next.dry.includes(other))
+    reportInput(next === before ? "look" : following ? "follows" : "move")
+    if (next === before) return
+    working.current = next
+    setState(next)
+  }
+
   return (
     <PuzzleFamilyShell
       onSolved={onSolved}
@@ -110,13 +130,16 @@ export const CanalPuzzle: FC<Props> = ({ puzzle, difficulty, onSolved, onCancel 
           skin={skin}
           channel={channel}
           statuses={statuses}
+          dry={dry}
           hatched={hintVisible ? hint?.hatched : undefined}
+          hatchedCells={hintVisible ? hint?.hatchedCells : undefined}
           marked={hintVisible ? hint?.marked : undefined}
           litLines={hintVisible ? hint?.lines : undefined}
           lit={lit}
           path={path}
           goes={(from, to) => !finished && goes(from, to)}
           onStep={(from, to) => step(from, to, reportInput)}
+          onTap={cell => tap(cell, reportInput)}
           onTouch={() => reportInput("look")}
           boardInput={boardInput}
         />

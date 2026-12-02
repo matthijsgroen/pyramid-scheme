@@ -144,8 +144,12 @@ export const applyDecision = (puzzle: CanalPuzzleData, board: CanalBoard, decisi
 export const stillChanges = (board: CanalBoard, decision: CanalDecision): boolean =>
   decision.kind === "cell" ? board.cells[decision.cell] === UNKNOWN : board.edges[decision.edge] === UNKNOWN
 
-/** The board a player's channel leaves: every stretch on it carried, the river's and the field's cells dug. */
-export const createCanalBoard = (puzzle: CanalPuzzleData, channel: Iterable<number>): CanalBoard => {
+/** The board a player leaves: every stretch carried, the river's and the field's cells dug, every marked square dry. */
+export const createCanalBoard = (
+  puzzle: CanalPuzzleData,
+  channel: Iterable<number>,
+  dry: Iterable<number> = []
+): CanalBoard => {
   const board: CanalBoard = {
     cells: new Array<number>(puzzle.size * puzzle.size).fill(UNKNOWN),
     edges: new Array<number>(edgeCount(puzzle.size)).fill(UNKNOWN),
@@ -154,6 +158,7 @@ export const createCanalBoard = (puzzle: CanalPuzzleData, channel: Iterable<numb
   setCell(puzzle, board, puzzle.inlet.cell, DUG)
   setCell(puzzle, board, puzzle.outlet.cell, DUG)
   for (const edge of channel) setEdge(puzzle, board, edge, ON)
+  for (const cell of dry) setCell(puzzle, board, cell, DRY)
   return board
 }
 
@@ -531,10 +536,12 @@ export type CanalSolveResult = {
 
 export const solveCanalByTechniques = (
   puzzle: CanalPuzzleData,
-  allowed: readonly DemandId[] = TECHNIQUES
+  allowed: readonly DemandId[] = TECHNIQUES,
+  /** Off only where the board is known to hold a channel, so a sound ladder cannot break it: thinning. */
+  checked = true
 ): CanalSolveResult => {
   const board = createCanalBoard(puzzle, puzzle.given)
-  const { steps, broken } = propagate(puzzle, board, allowed)
+  const { steps, broken } = propagate(puzzle, board, allowed, checked)
   return {
     board,
     settled: !broken && isSettled(puzzle, board),

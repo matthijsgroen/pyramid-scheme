@@ -7,6 +7,7 @@ import {
   isCanalSolved,
   lineStatuses,
   stepCanal,
+  toggleDry,
   undoCanal,
   type CanalState,
 } from "./canalState"
@@ -53,8 +54,29 @@ describe("digging", () => {
     expect(channelFromInlet(SNAKE, state)).toEqual([0, 1])
   })
 
-  it("will not start a stretch on ground the channel does not reach", () => {
-    expect(dig(SNAKE, [4, 5]).dug).toEqual([])
+  it("digs a stretch anywhere, so a stretch settled away from the channel can be put down", () => {
+    expect(dig(SNAKE, [4, 5]).dug).toEqual([edgeBetween(3, 4, 5)])
+  })
+
+  it("keeps the channel out of a square marked dry", () => {
+    const marked = toggleDry(createCanalState(), SNAKE, 1)
+    expect(stepCanal(marked, SNAKE, 0, 1)).toBe(marked)
+    expect(stepCanal(marked, SNAKE, 1, 2)).toBe(marked)
+  })
+
+  it("marks a square dry and takes the mark off again", () => {
+    const marked = toggleDry(createCanalState(), SNAKE, 4)
+    expect(marked.dry).toEqual([4])
+    expect(toggleDry(marked, SNAKE, 4).dry).toEqual([])
+  })
+
+  it("will not mark a square the channel runs through", () => {
+    const state = dig(SNAKE, [0, 1])
+    expect(toggleDry(state, SNAKE, 1)).toBe(state)
+  })
+
+  it("takes a dry mark back on undo", () => {
+    expect(undoCanal(toggleDry(dig(SNAKE, [0, 1]), SNAKE, 4))).toMatchObject({ dug: [edgeBetween(3, 0, 1)], dry: [] })
   })
 
   it("refuses a third way into one square", () => {

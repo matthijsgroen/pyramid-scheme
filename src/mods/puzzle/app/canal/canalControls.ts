@@ -10,5 +10,6 @@ export const useCanalControls = (): ControlStep[] => {
     { keys: [key("Enter")], pad: [pad("a")], label: t("canal.controls.grab") },
     { keys: [arrows], pad: [pad("dpad")], label: t("canal.controls.dig") },
     { keys: [key("Esc")], pad: [pad("b")], label: t("canal.controls.drop") },
+    { keys: [key("N")], pad: [pad("y")], label: t("canal.controls.dry") },
   ]
 }

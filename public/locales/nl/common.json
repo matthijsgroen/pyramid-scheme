@@ -551,10 +551,14 @@
       "one": "Het kanaal is één ononderbroken lijn: geen vertakkingen, geen kruisingen, geen kringen.",
       "counts": "Het getal naast een rij, of boven een kolom, zegt door hoeveel van zijn vakjes het kanaal loopt.",
       "given": "Stukken met stenen oevers zijn al gegraven, en het kanaal loopt erdoor.",
-      "dig": "Sleep vanaf het kanaal naar een vakje ernaast om het te graven. Sleep terug over een stuk om het weer dicht te gooien."
+      "dig": "Sleep over aangrenzende vakjes om een stuk kanaal te graven. Sleep terug over een stuk om het weer dicht te gooien.",
+      "dry": "Tik op een vakje om het met een X droog te markeren, en tik nog eens om de markering weg te halen. Het kanaal blijft uit een droog vakje."
     },
     "hint": {
-      "mistake": "Dit stuk hoort niet bij het kanaal.",
+      "mistake": {
+        "stretch": "Dit stuk hoort niet bij het kanaal.",
+        "dry": "Dit vakje is droog gemarkeerd, maar het kanaal loopt erdoor."
+      },
       "lineDone": {
         "row_one": "Deze rij heeft zijn {{count}} vakje kanaal al, dus de rest blijft droog.",
         "row_other": "Deze rij heeft zijn {{count}} vakjes kanaal al, dus de rest blijft droog.",
@@ -596,14 +600,19 @@
         "col_one": "Graaf het gemarkeerde vakje en het kanaal moet doorlopen tot deze kolom meer dan zijn {{count}} vakje heeft.",
         "col_other": "Graaf het gemarkeerde vakje en het kanaal moet doorlopen tot deze kolom meer dan zijn {{count}} vakjes heeft."
       },
-      "move_one": "Graaf het gearceerde stuk.",
-      "move_other": "Graaf de gearceerde stukken."
+      "move": {
+        "dig_one": "Graaf het gearceerde stuk.",
+        "dig_other": "Graaf de gearceerde stukken.",
+        "dry_one": "Markeer het gearceerde vakje als droog.",
+        "dry_other": "Markeer de gearceerde vakjes als droog."
+      }
     },
     "controls": {
       "move": "kies een vakje",
-      "grab": "pak het kanaal daar op",
+      "grab": "pak het vakje op",
       "dig": "graaf verder, of terug om dicht te gooien",
-      "drop": "leg het neer"
+      "drop": "leg het neer",
+      "dry": "markeer het vakje droog"
     }
   },
   "lightbeam": {

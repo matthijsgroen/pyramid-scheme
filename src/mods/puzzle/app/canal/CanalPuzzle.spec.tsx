@@ -64,6 +64,8 @@ const open = (puzzle = PUZZLE) => {
     /** The stretches the player has dug, by edge id. */
     dug: () =>
       [...container.querySelectorAll('[data-kind="dug"]')].map(node => Number(node.getAttribute("data-stretch"))),
+    /** The squares marked dry. */
+    dry: () => [...container.querySelectorAll("[data-dry]")].map(node => Number(node.getAttribute("data-dry"))),
     drag: (cells: number[]) => {
       act(() => void fireEvent.pointerDown(svg, { pointerId: 1, ...pointAt(cells[0]) }))
       for (const cell of cells.slice(1)) act(() => void fireEvent.pointerMove(svg, { pointerId: 1, ...pointAt(cell) }))
@@ -95,10 +97,20 @@ describe("the canal screen", () => {
     expect(board.dug()).toEqual([e(0, 1)])
   })
 
-  it("digs nothing from ground the channel does not reach", () => {
+  it("marks a square dry with a tap, and keeps the channel out of it", () => {
+    const board = open()
+    board.drag([4])
+    expect(board.dry()).toEqual([4])
+    board.drag([3, 4])
+    expect(board.dug()).toEqual([])
+    board.drag([4])
+    expect(board.dry()).toEqual([])
+  })
+
+  it("digs a stretch away from the channel", () => {
     const board = open()
     board.drag([4, 7])
-    expect(board.dug()).toEqual([])
+    expect(board.dug()).toEqual([e(4, 7)])
   })
 
   it("undoes one dig at a time", () => {
@@ -129,18 +141,20 @@ describe("the canal screen", () => {
         .getByRole("button", { name: /hint|💡/i })
         .click()
     )
-    expect(board.container.textContent).toContain("canal.hint.mistake")
+    expect(board.container.textContent).toContain("canal.hint.mistake.stretch")
   })
 
-  it("names the reason and the stretch to dig", () => {
+  it("asks for the squares a finished row leaves dry, hatched, with its reason", () => {
     const board = open()
     act(() =>
       within(board.container)
         .getByRole("button", { name: /hint|💡/i })
         .click()
     )
-    expect(board.container.textContent).toContain("canal.hint.move")
-    expect(board.container.querySelectorAll('[data-kind="hatched"]').length).toBeGreaterThan(0)
+    expect(board.container.textContent).toContain("canal.hint.lineDone.row")
+    expect(board.container.textContent).toContain("canal.hint.move.dry")
+    const hatched = [...board.container.querySelectorAll("[data-hatched-cell]")]
+    expect(hatched.map(node => Number(node.getAttribute("data-hatched-cell"))).sort()).toEqual([6, 7])
   })
 })
 
@@ -164,12 +178,13 @@ describe("the canal screen by keys", () => {
     expect(board.container.querySelector("[data-cursor]")!.getAttribute("data-cursor")).toBe("4")
   })
 
-  it("will not pick the channel up on dry ground", () => {
+  it("marks the square under the cursor dry, and Enter there takes the mark off", () => {
     const board = open()
     press("ArrowDown")
+    press("KeyN")
+    expect(board.dry()).toEqual([3])
     press("Enter")
-    press("ArrowRight")
-    expect(board.dug()).toEqual([])
+    expect(board.dry()).toEqual([])
   })
 
   it("puts the channel down on Escape, so the arrows move again", () => {

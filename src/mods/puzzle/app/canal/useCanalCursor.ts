@@ -7,20 +7,23 @@ type Options = {
   size: number
   /** Where the cursor starts. Read once. */
   start: number
-  /** Whether a cell is on the channel, so the channel can be picked up there. */
-  onChannel: (cell: number) => boolean
+  /** Whether the player marked a cell dry: confirm there takes the mark off rather than picking anything up. */
+  isDry: (cell: number) => boolean
   /** Whether the channel picked up at `from` can be dug, carried along a given stretch, or filled back into `to`. */
   goes: (from: number, to: number) => boolean
   /** The channel dragged from one cell into its neighbour. */
   onStep: (from: number, to: number) => void
+  /** A tap on a square: marks it dry, or takes the mark off. */
+  onTap: (cell: number) => void
 }
 
 /**
- * Keys and pad on the canal. A direction moves the cursor one square. Confirm on the channel picks its end up, and
- * then a direction digs the way a finger drags: on into fresh ground, along a given stretch, or back over the
- * last stretch to fill it in — and the cursor goes only as far as the channel does. Confirm or back puts it down.
+ * Keys and pad on the canal. A direction moves the cursor one square. Confirm picks the square up, and then a
+ * direction digs the way a finger drags: on into fresh ground, along a given stretch, or back over the last stretch
+ * to fill it in — and the cursor goes only as far as the channel does. Confirm or back puts it down. Alt marks the
+ * square dry, and confirm on a dry square takes the mark off.
  */
-export const useCanalCursor = ({ size, start, onChannel, goes, onStep }: Options) => {
+export const useCanalCursor = ({ size, start, isDry, goes, onStep, onTap }: Options) => {
   const [at, setAt] = useState(start)
   const [held, setHeld] = useState(false)
 
@@ -45,7 +48,17 @@ export const useCanalCursor = ({ size, start, onChannel, goes, onStep }: Options
       return true
     }
     if (action.kind === "confirm") {
-      if (!repeat) setHeld(was => !was && onChannel(at))
+      if (repeat) return true
+      if (held) setHeld(false)
+      else if (isDry(at)) onTap(at)
+      else setHeld(true)
+      return true
+    }
+    if (action.kind === "alt") {
+      if (!repeat) {
+        setHeld(false)
+        onTap(at)
+      }
       return true
     }
     if (action.kind === "back" && held) {
