@@ -47,9 +47,42 @@ import { cellSlot, legacyCellSlot } from "./cellSlot"
 export const cellAddress = (grid: FloorGrid, floor: number, row: number, col: number): string | null => {
   const cell = grid.cells[row]?.[col]
   if (!cell || cell.type === "empty") return null
-  const slot = cellSlot(grid, row, col) ?? (cell.ordinal ? `~${cell.ordinal}` : null)
+  const slot = cellSlot(grid, row, col) ?? (cell.ordinal ? ordinalSlot(grid, row, col, cell.ordinal) : null)
   if (!slot || cell.sectionAddress === undefined) return null
   return `${cell.sectionAddress}#${floor}/${slot}`
+}
+
+/**
+ * A SLOTLESS CELL'S NAME IS ITS ORDINAL, AND AN ORDINAL IS NOT ALWAYS ITS OWN. A connector is named by the steps of
+ * the two nodes it joins, and one into another section takes that node's step bare, so a door's two sides can both be
+ * `~0|1` — the corridor in front of the bars and the one behind them. A save standing in front then resolves behind.
+ * The first in reading order keeps the bare name, the one every save already resolves it to; each later one adds
+ * `+k`, its place among the cells sharing that name.
+ */
+const ordinalSlot = (grid: FloorGrid, row: number, col: number, ordinal: string): string => {
+  const twin = twinIndexOf(grid).get(`${row},${col}`)
+  return twin ? `~${ordinal}+${twin}` : `~${ordinal}`
+}
+
+const twinIndexes = new WeakMap<FloorGrid["cells"], ReadonlyMap<string, number>>()
+/** For every slotless cell after the first to carry its section's ordinal, its place among them (1, 2, …). Read off
+ * the carve once per grid: a whole floor asks it cell by cell. */
+const twinIndexOf = (grid: FloorGrid): ReadonlyMap<string, number> => {
+  const known = twinIndexes.get(grid.cells)
+  if (known) return known
+  const seen = new Map<string, number>()
+  const twins = new Map<string, number>()
+  for (let r = 0; r < grid.rows; r++)
+    for (let c = 0; c < grid.cols; c++) {
+      const cell = grid.cells[r][c]
+      if (cell.type === "empty" || !cell.ordinal || cellSlot(grid, r, c) !== null) continue
+      const name = `${cell.sectionAddress}/${cell.ordinal}`
+      const before = seen.get(name) ?? 0
+      if (before > 0) twins.set(`${r},${c}`, before)
+      seen.set(name, before + 1)
+    }
+  twinIndexes.set(grid.cells, twins)
+  return twins
 }
 
 /**
