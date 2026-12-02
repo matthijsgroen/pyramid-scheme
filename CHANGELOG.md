@@ -34,7 +34,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Pinch-zooming the camp on iPhone no longer crashes the browser.
 - A shut door can no longer be walked through when the ground behind it was explored before.
 - A door beside or behind you no longer turns see-through.
-- An open gate is drawn up into the wall, the whole width of its passage, instead of standing in the corridor as a thin post.
+- An open gate lies sunk in the floor across the whole width of its passage, behind the wall in front of it, instead of standing up as a thin post.
 
 ## 0.48.4 - 2026-11-23
 

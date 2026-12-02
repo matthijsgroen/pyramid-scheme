@@ -1,6 +1,5 @@
 import type { Direction } from "@/game/siteTypes"
 import type { Mark } from "./mark"
-import type { Rect } from "./tileRegions"
 import { CELL } from "./mapScale"
 
 /** How far a node's own furniture stands out of the way of its marker, across and up the cell.
@@ -85,10 +84,9 @@ export type NodeSprite = {
    * and appeared in the corridor on the other side. A room's own footprint is the only shape that both
    * lets a chest overlap the paving beside it and stops it at the masonry. */
   footprint: readonly string[]
-  /** An OPEN gate: its grille hauled up into the wall over its own cell. Clipped to that cell's floor, so the wall
-   * band stands in front of it and only the grille's foot shows, the whole cell wide. Sorted with the furniture,
-   * so the explorer walks in front of it rather than under a leaf hung in the doorway. */
-  lifted?: { clip: Rect }
+  /** Lies flush in the floor — an open gate's sunk bar — so it is painted with the floor, under every wall that
+   * rises in front of it and under the explorer walking across it, never with what stands. */
+  sunk?: true
   /** Drawn somewhere other than standing on its cell's floor: a hole in the back wall, or a drop, whose hole and
    * cable are one picture. Water or sand covering the cell leaves it whole. */
   offFloor?: true
