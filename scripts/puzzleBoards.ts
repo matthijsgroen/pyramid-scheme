@@ -11,6 +11,8 @@ import { CONSTELLATION_CONFIG } from "../src/mods/puzzle/game/constellation/cons
 import { generateConstellation } from "../src/mods/puzzle/game/constellation/generateConstellation"
 import { RUSH_HOUR_CONFIG } from "../src/mods/puzzle/game/rushHour/rushHourConfig"
 import { generateRushHour } from "../src/mods/puzzle/game/rushHour/generateRushHour"
+import { CANAL_CONFIG } from "../src/mods/puzzle/game/canal/canalConfig"
+import { generateCanal } from "../src/mods/puzzle/game/canal/generateCanal"
 
 // THE BOARDS A TEST READS, BUILT ONCE AND CHECKED IN. Generation is a job, not a unit test: a generator
 // that searches has no runtime worth asserting, so running one inside `vitest run` makes every run a
@@ -45,12 +47,15 @@ export const constellationFixture = () =>
 
 export const rushHourFixture = () => perTier((tier, seed) => generateRushHour(seed, RUSH_HOUR_CONFIG[tier]))
 
+export const canalFixture = () => perTier((tier, seed) => generateCanal(seed, CANAL_CONFIG[tier]))
+
 const FIXTURES = {
   lightbeam: { build: lightbeamFixture, at: "src/mods/topology/game/lightbeam/boards.fixture.json" },
   sudoku: { build: sudokuFixture, at: "src/mods/puzzle/game/sudoku/boards.fixture.json" },
   eclipse: { build: eclipseFixture, at: "src/mods/puzzle/game/eclipse/boards.fixture.json" },
   constellation: { build: constellationFixture, at: "src/mods/puzzle/game/constellation/boards.fixture.json" },
   rushHour: { build: rushHourFixture, at: "src/mods/puzzle/game/rushHour/boards.fixture.json" },
+  canal: { build: canalFixture, at: "src/mods/puzzle/game/canal/boards.fixture.json" },
 }
 
 const main = () => {

@@ -36,6 +36,7 @@ const MOD_FAMILY_IDS = [
   "futoshiki",
   "pyramids",
   "pair-puzzle",
+  "canal",
   "balance-scale",
   "fez-shop",
   "crocodile",

@@ -23,6 +23,7 @@ const FAMILIES = [
   "futoshiki",
   "pyramids",
   "pair-puzzle",
+  "canal",
   "balance-scale",
   "lightbeam",
 ]
