@@ -161,7 +161,7 @@ describe("the canal screen by keys", () => {
     press("ArrowRight")
     press("ArrowDown")
     expect(board.dug()).toEqual([])
-    expect(board.container.querySelector("[data-cell]")!.getAttribute("data-cell")).toBe("4")
+    expect(board.container.querySelector("[data-cursor]")!.getAttribute("data-cursor")).toBe("4")
   })
 
   it("will not pick the channel up on dry ground", () => {
@@ -179,7 +179,7 @@ describe("the canal screen by keys", () => {
     press("Escape")
     press("ArrowDown")
     expect(board.dug()).toEqual([e(0, 1)])
-    expect(board.container.querySelector("[data-cell]")!.getAttribute("data-cell")).toBe("4")
+    expect(board.container.querySelector("[data-cursor]")!.getAttribute("data-cursor")).toBe("4")
   })
 
   it("fills the last stretch back in when the arrows go back over it", () => {

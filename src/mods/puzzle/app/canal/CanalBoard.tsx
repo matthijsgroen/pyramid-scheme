@@ -212,8 +212,8 @@ export const CanalBoard: FC<Props> = ({
         return (
           <text
             key={line}
-            x={row ? -NEAR * 0.62 : at}
-            y={row ? at : -NEAR * 0.62}
+            x={row ? -NEAR * 0.7 : at}
+            y={row ? at : -NEAR * 0.7}
             textAnchor="middle"
             dominantBaseline="central"
             fontSize={5.6}
@@ -228,12 +228,30 @@ export const CanalBoard: FC<Props> = ({
           </text>
         )
       })}
-      {/* The river comes in from a short reach beyond the edge; the field waits on the far side of its own. */}
-      {stroke(centre(size, puzzle.inlet.cell), portEnd(size, puzzle.inlet, 3.2), 4, skin.inlet)}
-      {stroke(centre(size, puzzle.outlet.cell), portEnd(size, puzzle.outlet, 2), 4, skin.water)}
-      {(({ x, y }) => (
-        <rect x={x - 1.8} y={y - 1.8} width={3.6} height={3.6} rx={0.6} strokeWidth={0.6} className={skin.outlet} />
-      ))(portEnd(size, puzzle.outlet, 2.6))}
+      {/* The river and the field are marks just beyond the edge, not squares (canal.md, board requirements), each
+          with the stub of channel that opens onto it. */}
+      {(
+        [
+          ["inlet", puzzle.inlet, skin.inlet],
+          ["outlet", puzzle.outlet, skin.outlet],
+        ] as const
+      ).map(([kind, port, className]) => {
+        const mark = portEnd(size, port, 2.4)
+        return (
+          <g key={kind} data-port={kind} data-cell={port.cell} data-side={port.side} className="pointer-events-none">
+            {stroke(centre(size, port.cell), portEnd(size, port, 1.4), 4, skin.water)}
+            <rect
+              x={mark.x - 1.7}
+              y={mark.y - 1.7}
+              width={3.4}
+              height={3.4}
+              rx={0.7}
+              strokeWidth={0.6}
+              className={className}
+            />
+          </g>
+        )
+      })}
       {puzzle.given.map(edge => edgeLine(edge, 5.6, skin.givenBed, "bed"))}
       {puzzle.given.map(edge => edgeLine(edge, 3.6, skin.given, "given"))}
       {[...channel].filter(edge => !given.has(edge)).map(edge => edgeLine(edge, 4, skin.water, "dug"))}
@@ -254,7 +272,7 @@ export const CanalBoard: FC<Props> = ({
       {/* The water running the finished channel, from the river along every square to the field. */}
       {flowing.length > 0 && (
         <polyline
-          points={[portEnd(size, puzzle.inlet, 3.2), ...flowing.map(cell => centre(size, cell))]
+          points={[portEnd(size, puzzle.inlet, 1.4), ...flowing.map(cell => centre(size, cell))]
             .map(({ x, y }) => `${x},${y}`)
             .join(" ")}
           fill="none"
@@ -269,7 +287,7 @@ export const CanalBoard: FC<Props> = ({
       {cursor !== undefined && (
         <rect
           data-held={keys.held || undefined}
-          data-cell={cursor}
+          data-cursor={cursor}
           x={colOf(size, cursor) * CELL + 0.2}
           y={rowOf(size, cursor) * CELL + 0.2}
           width={CELL - 0.4}

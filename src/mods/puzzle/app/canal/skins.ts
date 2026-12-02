@@ -40,7 +40,7 @@ const CANAL: CanalSkin = {
   givenBed: "stroke-stone-400",
   given: "stroke-sky-600",
   flowing: "stroke-cyan-200",
-  inlet: "stroke-sky-400",
+  inlet: "fill-sky-400 stroke-sky-800",
   outlet: "fill-lime-500 stroke-lime-700",
   count: { open: "fill-amber-100", met: "fill-amber-100/35", over: "fill-red-400" },
   litCount: "fill-amber-300",
