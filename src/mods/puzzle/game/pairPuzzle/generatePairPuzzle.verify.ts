@@ -5,7 +5,7 @@ import { pairSolved } from "./pairPuzzle"
 import { PAIR_PUZZLE_CONFIG } from "./pairPuzzleConfig"
 import { PAIR_TECHNIQUES, pairTechniquesUpTo, solvePairByTechniques, type PairTechniqueId } from "./techniques"
 
-const TIERS: Difficulty[] = ["master", "wizard"]
+const TIERS: Difficulty[] = ["expert", "master", "wizard"]
 const SEEDS = [1, 2, 3, 4, 5, 6, 7, 8]
 const fired = new Set<PairTechniqueId>()
 

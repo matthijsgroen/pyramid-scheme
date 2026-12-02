@@ -1,11 +1,10 @@
 # Pair Puzzle
 
-Family doc for the lab-only `pair-puzzle` (the Tents genre). The screen bar is
+Family doc for `pair-puzzle` (the Tents genre). The screen bar is
 `docs/instructions/puzzle-screens.md`; the doc outline follows `star-battle.md`.
 
-> **Built and measured, lab-only.** The generator, ladder and tiers exist; the family is not registered in
-> `src/mods/puzzle/index.ts`, so no site is dealt it and there is no seed list yet. Every number below comes
-> from the shipped generator.
+> **In the world from expert.** Registered in `src/mods/puzzle/index.ts`, so funerary and cosmos sites from
+> expert up are dealt it from its seed list. Every number below comes from the shipped generator.
 
 ## 1. Rules
 
@@ -47,25 +46,31 @@ counter runs.
 
 | tier   | size | density | cap         | requires                | firstPieceAfter |
 | ------ | ---- | ------- | ----------- | ----------------------- | --------------- |
+| expert | 7    | 0.17    | claimed     | claimed x1              | 1               |
 | master | 8    | 0.17    | lineBlock   | claimed or lineBlock x2 | 1               |
 | wizard | 9    | 0.17    | wouldStrand | wouldStrand x3          | none            |
 
-Below master the table points at master's settings: unreachable, but total. No board is above 9×9.
+Each tier adds one rung: expert brings `claimed`, master `lineBlock`, wizard `wouldStrand`. Below expert the
+table points at expert's settings: unreachable, but total. No board is above 9×9.
 
 Measured over seeds 1 to 24:
 
 | tier   | pieces | steps    | first piece at step    | time a board |
 | ------ | ------ | -------- | ---------------------- | ------------ |
+| expert | 8      | 14 to 19 | 2 to 7 (mostly 4 to 5) | about 10ms   |
 | master | 11     | 18 to 25 | 1 to 7 (mostly 2 to 4) | about 20ms   |
 | wizard | 14     | 25 to 34 | 1 to 7 (mostly 2 to 3) | about 40ms   |
 
-**Master gates the first piece at step 1**, so the entry tier never opens with a piece: a deduction comes
+**Expert and master gate the first piece at step 1**, so neither opens with a piece: a deduction comes
 before the first placement. Every measured board already meets it, so the gate rejects no seed of the table
 above. A gate of 2 would refuse the 3 of 24 master boards that place their first piece at step 1 for little
 gain. Wizard carries no gate; its measured boards open with an elimination all the same.
 
-**Every rung fires on generated boards.** Across the master and wizard seeds of the verify file, each of the
-nine techniques turns on at least one board.
+**One draw in about 35 meets the expert gate** (17 of 600 seeds on the first attempt), so the seed list costs a
+search but no play-time wait.
+
+**Every rung fires on generated boards.** Across the expert, master and wizard seeds of the verify file, each
+of the nine techniques turns on at least one board.
 
 **Long `lineBlock` runs do not appear.** Over 24 seeds each, master fires `lineBlock` 34 times (32 with a
 block of one line, 2 with two lines) and wizard 27 times (22 with one, 5 with two); no block of three.
@@ -102,15 +107,14 @@ Tags `puzzle`, `funerary` and `cosmos`; faces `funerary: ["default"]` and `cosmo
 `beetles` (the lab picks a skin by theme). The icon is a coffin on stone. Two skins, resolved by `pairSkinFor` through
 `faceFor` like every family:
 
-| skin | role | anchor (printed) | piece | solve animation |
-| --- | --- | --- | --- | --- |
-| `mummies` (default; "Mummy Rest" / "Mummierust") | `funerary` | sarcophagus | mummy | the mummy walks into its sarcophagus, which flares |
-| `beetles` ("Dung Beetles" / "Mestkevers") | `cosmos` | dung ball | dung beetle | the beetle walks up to its ball and the ball turns once |
+| skin                                             | role       | anchor (printed) | piece       | solve animation                                         |
+| ------------------------------------------------ | ---------- | ---------------- | ----------- | ------------------------------------------------------- |
+| `mummies` (default; "Mummy Rest" / "Mummierust") | `funerary` | sarcophagus      | mummy       | the mummy walks into its sarcophagus, which flares      |
+| `beetles` ("Dung Beetles" / "Mestkevers")        | `cosmos`   | dung ball        | dung beetle | the beetle walks up to its ball and the ball turns once |
 
 `mummies` is a pyramid burial room in sandstone: sarcophagi drawn as an outlined lidded case, mummies as a wrapped
 figure with the bands cut out of the silhouette. `beetles` is dark desert earth: a muted brown ball with pits on a
 darker tile, and a pale teal beetle with a split wing-case and three legs a side, so ball and beetle differ in
 outline and hue. Glyphs are inline SVG in `app/pairPuzzle/glyphs.tsx`; every colour lives in `skins.ts`, including the
 three count colours. The copy lives under `pairPuzzle.*`, keyed by skin name.
-The screen is registered in `app/pairPuzzle/plugin.tsx` and reachable in the puzzle lab only: the family stays
-out of the mod's family list until a site is meant to deal it.
+The screen is registered in `app/pairPuzzle/plugin.tsx`.
