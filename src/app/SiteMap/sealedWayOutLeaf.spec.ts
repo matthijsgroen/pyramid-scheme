@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest"
 import { nodeSpritesFor } from "./SiteMapView"
 import { buildRoomClaims } from "./roomClaims"
-import { CELL, SIDE_W, cellLeft } from "./mapScale"
+import { CELL, SIDE_W, cellLeft, cellTop } from "./mapScale"
 import type { Direction, FloorGrid, GridCell } from "@/game/siteTypes"
 import "@/mods/registerModApps"
 
@@ -47,11 +47,10 @@ describe("a way out a switch shut", () => {
     expect(leaf?.x).toBe(cellLeft(2) + CELL + SIDE_W / 2 - CELL / 2)
   })
 
-  it("hangs its shut leaf exactly where the open door hangs", () => {
-    const shut = leafAt(floorWith(shutWayOut), "wall:0,2")
+  it("draws its open door hauled up over its own cell, the whole cell wide and cut at that cell's floor", () => {
     const open = leafAt(floorWith(openWayOut), "gate:0,2")
-    expect(open).toBeDefined()
-    expect({ x: shut?.x, y: shut?.y }).toEqual({ x: open?.x, y: open?.y })
+    expect(open?.x).toBe(cellLeft(2))
+    expect(open?.lifted?.clip).toEqual([cellLeft(2), cellTop(0), CELL, CELL])
   })
 })
 
