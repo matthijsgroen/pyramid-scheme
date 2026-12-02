@@ -1,6 +1,6 @@
 import { RELAID_FLOORS_VERSION } from "../SiteMap/relaidPyramids"
 import { SAVE_EPOCH } from "../saveEpoch"
-import { INITIAL_STORAGE_VERSIONS, MECHANISM_SLOT_VERSION } from "../state/useJourneys"
+import { INITIAL_STORAGE_VERSIONS, MECHANISM_SLOT_VERSION, STANDING_TWINS_VERSION } from "../state/useJourneys"
 
 type Json = Record<string, unknown>
 type Cells = Record<string, string[]>
@@ -82,6 +82,7 @@ export type ImportCheck = { ok: true } | { ok: false; reason: "otherEpoch" | "ne
 const JOURNEY_VERSIONS: Record<string, number> = {
   mechanismSlotVersion: MECHANISM_SLOT_VERSION,
   relaidFloorsVersion: RELAID_FLOORS_VERSION,
+  standingTwinsVersion: STANDING_TWINS_VERSION,
 }
 
 const isNewer = (versions: Record<string, unknown>, known: Record<string, number>) =>

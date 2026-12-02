@@ -1,5 +1,10 @@
 import { describe, expect, it, vi } from "vitest"
-import { createJourneysV3Api, MECHANISM_AT_REST, type StoredJourneyStateV3 } from "./useJourneys"
+import {
+  createJourneysV3Api,
+  MECHANISM_AT_REST,
+  STANDING_TWINS_VERSION,
+  type StoredJourneyStateV3,
+} from "./useJourneys"
 import type { TranslatedJourney } from "@/app/translations/useJourneyTranslations"
 import { journeys as allJourneys } from "@/data/journeys"
 import { RELAID_FLOORS_VERSION } from "@/app/SiteMap/relaidPyramids"
@@ -843,6 +848,70 @@ describe("the re-laid pyramids step", () => {
     await api.startJourney({ id: REAL_ID, levelCount: REAL_LEVEL_COUNT } as Parameters<typeof api.startJourney>[0])
 
     expect(state[0].relaidFloorsVersion).toBe(RELAID_FLOORS_VERSION)
+  })
+})
+
+describe("the standing twins step", () => {
+  const stateful = (stored: StoredJourneyStateV3) => {
+    let state = [stored]
+    const api = createJourneysV3Api({
+      journeys: state,
+      setJourneys: updater => {
+        state = typeof updater === "function" ? updater(state) : updater
+      },
+      journeyData: [makeJourneyData(REAL_ID)],
+    })
+    return { api, current: () => state[0] }
+  }
+
+  const standing = makeStoredJourney({
+    levelNr: 2,
+    interiorLevelNr: 2,
+    positionKey: "main#0/p2",
+    standingKey: "main#0/~0|1",
+    pyramidPositions: { 1: { positionKey: "main#0/p0", standingKey: "main#0/~3|4" } },
+  })
+
+  it("offers every save not yet stamped", () => {
+    expect(
+      stateful(standing)
+        .api.journeysNeedingStandingTwins()
+        .map(j => j.journeyId)
+    ).toEqual([REAL_ID])
+  })
+
+  it("leaves a save already stamped alone", () => {
+    const { api } = stateful({ ...standing, standingTwinsVersion: STANDING_TWINS_VERSION })
+
+    expect(api.journeysNeedingStandingTwins()).toEqual([])
+  })
+
+  it("forgets the cell a save stands on and keeps the place it resumes at", () => {
+    const { api, current } = stateful(standing)
+
+    api.setStandingTwins(REAL_ID, { current: true, levels: [] })
+
+    expect(current()).toEqual({ ...standing, standingKey: null, standingTwinsVersion: STANDING_TWINS_VERSION })
+  })
+
+  it("forgets the cell a save remembers in another pyramid and keeps that pyramid's place", () => {
+    const { api, current } = stateful(standing)
+
+    api.setStandingTwins(REAL_ID, { current: false, levels: [1] })
+
+    expect(current()).toEqual({
+      ...standing,
+      pyramidPositions: { 1: { positionKey: "main#0/p0", standingKey: null } },
+      standingTwinsVersion: STANDING_TWINS_VERSION,
+    })
+  })
+
+  it("only stamps a save standing on no twin", () => {
+    const { api, current } = stateful(standing)
+
+    api.setStandingTwins(REAL_ID, { current: false, levels: [] })
+
+    expect(current()).toEqual({ ...standing, standingTwinsVersion: STANDING_TWINS_VERSION })
   })
 })
 

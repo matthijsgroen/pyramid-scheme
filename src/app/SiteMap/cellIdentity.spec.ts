@@ -5,7 +5,7 @@ import { resolveEncounter, getFamilyPlugin } from "@/app/families/familyRegistry
 import { journeys } from "@/data/journeys"
 import { floorAssemblySeed, persistentInteriorSeed } from "@/game/siteSeed"
 import { boardIndexesForFloor } from "./boardIndexes"
-import { cellAddress, cellSlot, isPlaceAddress, walkPosition } from "./cellIdentity"
+import { cellAddress, cellSlot, findByAddress, isPlaceAddress, walkPosition } from "./cellIdentity"
 import "@/mods/registerModApps"
 
 const resolveKeyRequirements: ResolveKeyRequirements = (familyId, ctx) =>
@@ -104,6 +104,42 @@ describe("naming a cell", () => {
   it("puts the floor in the address, so two floors of one section never answer to each other", () => {
     const { row, col } = someRoom(grid)
     expect(cellAddress(grid, 0, row, col)).not.toBe(cellAddress(grid, 1, row, col))
+  })
+
+  // A connector is named by the steps of the two nodes it joins, and a connector into another section takes the
+  // other node's step bare: one door's two sides can carry the same `~0|1`, in front of the bars and behind them.
+  const twinConnectors = (): FloorGrid => {
+    const corridor = (dirs: Direction[]) => ({
+      type: "corridor" as const,
+      dirs: new Set<Direction>(dirs),
+      state: "fogged" as const,
+      sectionAddress: "lock:west",
+      ordinal: "0|1",
+    })
+    return {
+      cells: [[corridor(["e"]), { type: "empty" }, corridor(["w"])]],
+      rows: 1,
+      cols: 3,
+      entrancePos: [0, 0],
+      exitPos: [0, 2],
+      siteId: "hand-built",
+      staircases: {},
+    }
+  }
+
+  it("gives two cells of one section that share an ordinal addresses of their own", () => {
+    const twins = twinConnectors()
+    expect(cellAddress(twins, 0, 0, 0)).not.toBe(cellAddress(twins, 0, 0, 2))
+  })
+
+  it("finds each of two cells sharing an ordinal back at its own place, so a save stands where it stood", () => {
+    const twins = twinConnectors()
+    expect(findByAddress(twins, 0, cellAddress(twins, 0, 0, 0)!)).toEqual([0, 0])
+    expect(findByAddress(twins, 0, cellAddress(twins, 0, 0, 2)!)).toEqual([0, 2])
+  })
+
+  it("keeps the bare ordinal for the first of the two in reading order, the one a save named it by", () => {
+    expect(cellAddress(twinConnectors(), 0, 0, 0)).toBe("lock:west#0/~0|1")
   })
 })
 
