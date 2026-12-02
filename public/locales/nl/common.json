@@ -1984,11 +1984,11 @@
       "trio": "Drie amuletten vormen een trio als elk van die dingen op alle drie gelijk is, of op alle drie verschillend.",
       "rows": "Er is één rij voor elk trio op tafel, dus een lege rij is een trio dat je nog moet vinden.",
       "overlap": "Een amulet kan bij meer dan één trio horen.",
-      "enter": "Tik drie amuletten aan om ze in een rij te leggen. Drie die geen trio zijn gaan terug naar tafel; een trio dat je al hebt laat zijn rij oplichten."
+      "enter": "Tik een amulet aan om hem op te laten lichten, en tik nog eens om hem te doven. Zodra drie oplichtende amuletten een trio zijn, gaan ze samen in een rij; drie die geen trio zijn doven weer, en een trio dat je al hebt laat zijn rij oplichten."
     },
     "controls": {
       "move": "kies een amulet",
-      "pick": "pak hem op of leg hem terug"
+      "pick": "laat hem oplichten of doof hem"
     },
     "hint": {
       "card": "De gemarkeerde amulet hoort bij een trio dat nog niet in een rij ligt.\nZoek het paar dat het trio compleet maakt.",

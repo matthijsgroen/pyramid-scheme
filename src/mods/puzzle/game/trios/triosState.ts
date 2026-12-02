@@ -4,7 +4,7 @@ import { isTrio, trioKey, type Trio } from "./trios"
 export type TriosState = {
   /** The trios boxed so far, one per row, in the order they were found. */
   found: Trio[]
-  /** The cards tapped toward the next row, at most two between taps. */
+  /** The cards lit on the table, at most two between taps: a row takes them only once a third makes a trio. */
   picked: number[]
 }
 

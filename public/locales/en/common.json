@@ -1984,11 +1984,11 @@
       "trio": "Three amulets are a trio when each of those things is the same on all three, or different on all three.",
       "rows": "There is one row for every trio on the table, so an empty row is a trio still to find.",
       "overlap": "An amulet may belong to more than one trio.",
-      "enter": "Tap three amulets to lay them in a row. Three that are not a trio go back to the table; a trio you already have lights up its row."
+      "enter": "Tap an amulet to light it up, and tap it again to put it out. Once three lit amulets are a trio they move into a row; three that are not a trio go dark again, and a trio you already have lights up its row."
     },
     "controls": {
       "move": "choose an amulet",
-      "pick": "pick it up or put it back"
+      "pick": "light it up or put it out"
     },
     "hint": {
       "card": "The marked amulet belongs to a trio you have not laid in a row yet.\nFind the pair that completes it.",
