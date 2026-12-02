@@ -97,7 +97,7 @@ describe("a plate on the map", () => {
 })
 
 describe("a door under the explorer's weight", () => {
-  it("draws its leaf swung open while he presses its plate, and shut once he steps off", () => {
+  it("draws its gate hauled up into the wall while he presses its plate, and shut once he steps off", () => {
     const p = plateNamed(lit, "p")
     const door = lit.cells.flatMap((row, r) =>
       row.flatMap((cell, c) => (cell.type === "room" && cell.tags?.includes("gate") ? [[r, c] as const] : []))
@@ -106,8 +106,8 @@ describe("a door under the explorer's weight", () => {
       nodeSpritesFor(lit, buildRoomClaims(lit), "expert", new Map(), 0, p, weight).find(
         s => s.key === `gate:${door[0]},${door[1]}` || s.key === `wall:${door[0]},${door[1]}`
       )
-    expect(leaf(explorerWeight(lit, 0, p, new Map()))?.url).toMatch(/gate-open/)
-    expect(leaf(undefined)?.url).not.toMatch(/gate-open/)
+    expect(leaf(explorerWeight(lit, 0, p, new Map()))?.lifted).toBeDefined()
+    expect(leaf(undefined)?.lifted).toBeUndefined()
   })
 
   it("draws a way the lever holds open shut while his weight shuts it, and open again once he steps off", () => {
@@ -134,8 +134,8 @@ describe("a door under the explorer's weight", () => {
       nodeSpritesFor(opened, buildRoomClaims(opened), "expert", thrown, 0, p, weight).find(s =>
         s.key.startsWith("gate:")
       )
-    expect(leaf(undefined)?.url).toMatch(/gate-open/)
-    expect(leaf(explorerWeight(opened, 0, p, thrown))?.url).not.toMatch(/gate-open/)
+    expect(leaf(undefined)?.lifted).toBeDefined()
+    expect(leaf(explorerWeight(opened, 0, p, thrown))?.lifted).toBeUndefined()
   })
 })
 

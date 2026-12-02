@@ -205,6 +205,9 @@ const TORCH_FLAME_X = CELL * 0.45
 /** How far behind its floor line the torch's foot stands: the middle of its painted base, so the pool sits
  * round the foot rather than in front of it. */
 const TORCH_FOOT_DEPTH = CELL * 0.1
+/** How much of a lifted gate hangs below the wall band onto its cell's floor: the grille's foot, enough bars
+ * to read as a gate drawn up, not one standing in the way. */
+const LIFTED_GATE_SHOWS = CELL * 0.5
 
 const playFootstep = () => playSound(CORE_SOUNDS.footstep)
 
@@ -229,6 +232,8 @@ type StandingSprite = {
   atExplorer?: boolean
   /** A gate leaf hung beside or behind the explorer's own cell: drawn under him, not over him. */
   besideExplorer?: boolean
+  /** An open gate drawn up into the wall (`NodeSprite.lifted`): sorted with the furniture, not hung with the archways. */
+  lifted?: true
   /** The box the sprite is drawn in, in map space, where it can cross a front wall (`FrontWalls`). */
   box?: Rect
   /** The cell whose floor it stands on, as "r,c", where it stands in water or sand covering that cell. Unset for what
@@ -508,8 +513,7 @@ export const nodeSpritesFor = (
     dirs: ReadonlySet<Direction>,
     { open, wall, facesApproach = false }: { open: boolean; wall: boolean; facesApproach?: boolean }
   ): void => {
-    // `gate` is shut and `gate-open` is the same leaf swung back or sunk into the floor; a rank with
-    // neither draws the marker alone, exactly as a stairhead did before its flights were painted.
+    // A rank with no `gate` art draws the marker alone, exactly as a stairhead did before its flights were painted.
     //
     // THE LEAF STANDS ONE CELL IN FRONT, in the passage it shuts (`approachCells`) — the MARKER keeps
     // the gate's own square, because its colour is the only thing that says which key, and moving it
@@ -522,16 +526,34 @@ export const nodeSpritesFor = (
     if (!seam) return
     const [dr, dc] = seam
 
+    // AN OPEN GATE IS HAULED UP INTO THE WALL over its own cell: the shut grille, face on and the whole cell wide
+    // whichever way the passage runs, cut at the cell's floor so the wall band stands in front of it and only its
+    // foot shows. It keeps the shut leaf's footprint, so the doorway it hangs in still stands no arch.
+    if (open) {
+      const liftedUrl = mechanismTileOrPlaceholder(tier, "gate", mechanismStyle)
+      if (!liftedUrl) return
+      out.push({
+        footprint: [`${r},${c}`, `${r + dr},${c + dc}`],
+        lifted: { clip: [cellLeft(c), cellTop(r), CELL, CELL] },
+        key: `gate:${r},${c}`,
+        url: liftedUrl,
+        x: cellLeft(c),
+        y: cellTop(r) + LIFTED_GATE_SHOWS - PROP_H,
+        mirrored: false,
+        // It hangs from the wall rather than standing on the floor, so water over the cell leaves it whole.
+        offFloor: true,
+      })
+      return
+    }
+
     // A GATE IS AIMED BY WHICH ONE IS DRAWN, the same as a flight. Shutting a way walked ACROSS, the
     // grille's own plane is the y-z one and this projection draws that as a line, so `-side` is a
     // second drawing: narrow and tall where the face-on one is broad, because that is the shape this
     // projection actually makes of it. Turning the tile instead would be a skew — a reflection is a
     // real oblique view and a rotation is not (`NodeSprite`).
-    const name = `${open ? "gate-open" : "gate"}${dc !== 0 ? "-side" : ""}`
     const url =
-      mechanismTileOrPlaceholder(tier, name, mechanismStyle) ??
-      mechanismTileOrPlaceholder(tier, open ? "gate-open" : "gate", mechanismStyle) ??
-      (open ? mechanismTileOrPlaceholder(tier, "gate", mechanismStyle) : undefined)
+      mechanismTileOrPlaceholder(tier, dc !== 0 ? "gate-side" : "gate", mechanismStyle) ??
+      mechanismTileOrPlaceholder(tier, "gate", mechanismStyle)
     if (!url) return
 
     // THE BARS STAND ON THE SILL. Wherever one rank's stone meets another's across a way the player
@@ -1855,7 +1877,8 @@ export const SiteMapView = ({
       // A drop is sorted by its run's floor line, not its bottom edge: the art hangs below the floor, and
       // sorted by its edge it would be drawn over the player standing on it.
       baseY: sprite.key.startsWith("drop:") ? dropFloorLine(sprite) : sprite.y + (sprite.h ?? PROP_H),
-      box: [sprite.x, sprite.y, sprite.w ?? CELL, sprite.h ?? PROP_H],
+      box: sprite.lifted ? sprite.lifted.clip : [sprite.x, sprite.y, sprite.w ?? CELL, sprite.h ?? PROP_H],
+      ...(sprite.lifted ? { lifted: true as const } : {}),
       ...(sprite.light ? { light: sprite.light } : {}),
       // A node sprite is keyed by the cell of the node it stands for.
       ...(sprite.offFloor ? {} : { standsOn: sprite.key.slice(sprite.key.indexOf(":") + 1) }),
@@ -1888,7 +1911,7 @@ export const SiteMapView = ({
               filter={STANDING_RELIEF[tier]}
               // ITS OWN ROOM AND NOT THE WHOLE FLOOR: furniture stands off-centre and a sprite is a cell
               // wide, so it reaches past its cell. See NodeSprite.footprint.
-              clipTo={footprintRects(sprite.footprint)}
+              clipTo={sprite.lifted ? [sprite.lifted.clip] : footprintRects(sprite.footprint)}
               opacity={
                 fades(sprite) ? OCCLUDER_FADE : sprite.badge === "taken" || sprite.spent ? LOOTED_OPACITY : undefined
               }
@@ -2070,7 +2093,7 @@ export const SiteMapView = ({
   // it is fitted into, which put the gate's own head behind a beam. It fades only while it hangs in front of
   // the explorer (`fadeAt`); beside or behind him it is drawn under him instead (`besideExplorer`).
   // A way a switch shut is keyed `wall:` instead and stays with the furniture — see nodeSpritesFor.
-  const isGate = (s: StandingSprite) => s.key.startsWith("gate:") && !s.besideExplorer
+  const isGate = (s: StandingSprite) => s.key.startsWith("gate:") && !s.besideExplorer && !s.lifted
   const gateSprites = standing.filter(isGate)
   const seated = standing.filter(s => !isGate(s))
   // A RIDER HANGS FROM THE CABLE, so while a ride is drawn the zipline art is behind him whatever its floor
