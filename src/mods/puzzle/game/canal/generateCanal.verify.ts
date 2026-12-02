@@ -57,6 +57,10 @@ describe("canal generation", () => {
       }
     })
 
+    it("opens with at least the stretches its tier keeps dug", () => {
+      for (const board of boards) expect(board.given.length).toBeGreaterThanOrEqual(options.keepGiven ?? 0)
+    })
+
     it("can be dug to the end by dragging along the answer", () => {
       for (const board of boards) {
         let state = createCanalState()

@@ -24,9 +24,12 @@ export type CanalOptions = {
   /** The share of the grid the channel covers, at least and at most. */
   fill?: [number, number]
   placement?: Placement
+  /** Thinning stops before fewer than this many stretches are left dug: a gentle board opens with a few (canal.md). */
+  keepGiven?: number
 }
 
-const MAX_ATTEMPTS = 400
+// Master asks for two `mustReach` a board, which about one draw in 350 delivers; the build machine pays for it.
+const MAX_ATTEMPTS = 3000
 
 /** How many orders one channel is thinned in before another channel is drawn. */
 const THINNINGS = 3
@@ -125,7 +128,7 @@ export const gradeCanal = (board: CanalPuzzle, options: CanalOptions): Grade | n
  * accepted solve was forced, so the board has exactly one channel.
  */
 export const generateCanal = (seed: number, options: CanalOptions, attempts: number = MAX_ATTEMPTS): CanalPuzzle => {
-  const { size, techniqueCap = "overspend" } = options
+  const { size, techniqueCap = "overspend", keepGiven = 0 } = options
   const allowed = techniquesFor(techniqueCap)
   for (let attempt = 0; attempt < attempts; attempt++) {
     const random = mulberry32(seed * 7919 + attempt)
@@ -137,8 +140,10 @@ export const generateCanal = (seed: number, options: CanalOptions, attempts: num
     for (let order = 0; order < THINNINGS; order++) {
       let given = pathEdges(size, path)
       for (const edge of shuffle([...given], random)) {
+        if (given.length <= keepGiven) break
         const trial = given.filter(other => other !== edge)
-        if (solveCanalByTechniques({ size, inlet, outlet, rows, cols, given: trial }, allowed).settled) given = trial
+        if (solveCanalByTechniques({ size, inlet, outlet, rows, cols, given: trial }, allowed, false).settled)
+          given = trial
       }
       const board: CanalPuzzle = {
         size,
