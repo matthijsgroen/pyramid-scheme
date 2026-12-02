@@ -13,12 +13,11 @@ const SIDES = 4
 const opposite = (side: number) => (side + 2) % SIDES
 
 /**
- * Our own tile set: each tile splits its four open sides into joined strands. A side alone in its strand is a
- * stub: it meets the neighbour and goes nowhere inside the tile.
+ * The tile set: each tile splits its four open sides into joined strands, and no side is ever alone (no stubs), so
+ * a path only ends at the rim. These three are every such split of four sides there is.
  */
 export const TILES = {
   crossroads: [[0, 1, 2, 3]],
-  fork: [[0, 1, 2], [3]],
   bridge: [
     [0, 2],
     [1, 3],
@@ -27,8 +26,6 @@ export const TILES = {
     [0, 1],
     [2, 3],
   ],
-  bend: [[0, 1], [2], [3]],
-  straight: [[0, 2], [1], [3]],
 } as const satisfies Record<string, readonly (readonly number[])[]>
 export type TileKind = keyof typeof TILES
 
@@ -37,7 +34,7 @@ export type Placement = { kind: TileKind; strands: number[][] }
 const rotate = (strands: readonly (readonly number[])[], turns: number) =>
   strands.map(strand => strand.map(side => (side + turns) % SIDES).sort((a, b) => a - b))
 
-/** The distinct ways a tile can lie: a straight has two, a bridge one. */
+/** The distinct ways a tile can lie: hairpins have two, a bridge one. */
 export const placementsOf = (kind: TileKind): Placement[] => {
   const seen = new Set<string>()
   return [0, 1, 2, 3].flatMap(turns => {

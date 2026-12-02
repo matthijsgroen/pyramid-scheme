@@ -161,45 +161,62 @@ describe("coupled durations probe", () => {
 })
 
 describe("paths probe", () => {
-  // Two cells side by side; a figure at the far west and the far east must share one network.
-  const corridor: PathBoard = {
+  // Two cells side by side. Sides are numbered clockwise from the top, so the west figure stands at 0 * 4 + 3, the
+  // east one at 1 * 4 + 1, and a figure on the first cell's north side at 0.
+  const corridor = (hand: TileKind[], figures: number[], groups: number[][], apart: [number, number][] = []) => ({
     width: 2,
     height: 1,
     live: [true, true],
     fixed: [undefined, undefined],
-    hand: ["straight", "straight"],
-    figures: [3, 5],
+    hand,
+    figures,
     roads: [],
-    groups: [[3, 5]],
-    apart: [],
-  }
+    groups,
+    apart,
+  })
   const joins = (sides: number[]) => (placement: Placement) =>
     placement.strands.some(strand => sides.every(side => strand.includes(side)))
-  const across = placementsOf("straight").find(joins([1, 3]))!
-  const upright = placementsOf("straight").find(joins([0, 2]))!
 
   it("lays each tile only as its distinct turns", () => {
-    const kinds = ["crossroads", "fork", "bridge", "hairpins", "bend", "straight"] as const
-    expect(kinds.map(kind => placementsOf(kind).length)).toEqual([1, 4, 1, 2, 4, 2])
+    expect((["crossroads", "bridge", "hairpins"] as const).map(kind => placementsOf(kind).length)).toEqual([1, 1, 2])
   })
 
-  it("opens every tile on all four sides", () => {
+  it("joins every side of every tile to another side, so no path ends inside the courtyard", () => {
     for (const kind of Object.keys(TILES) as TileKind[])
-      for (const placement of placementsOf(kind)) expect(placement.strands.flat().sort()).toEqual([0, 1, 2, 3])
+      for (const placement of placementsOf(kind)) {
+        expect(placement.strands.flat().sort()).toEqual([0, 1, 2, 3])
+        expect(placement.strands.every(strand => strand.length > 1)).toBe(true)
+      }
   })
 
   it("settles the lay through the connect rung when only the group decides it", () => {
-    const solve = solvePaths(corridor)
+    // West to the east cell's north: only a crossroads crosses the first cell, then a hairpin turns north.
+    const board = corridor(["crossroads", "hairpins"], [3, 4], [[3, 4]])
+    const solve = solvePaths(board)
     expect(solve.solved).toBe(true)
     expect(solve.steps.map(step => step.rung)).toContain("connect")
-    expect(countLays(corridor, 10)).toBe(1)
-    expect(countLays({ ...corridor, groups: [] }, 10)).toBe(4)
+    expect(solve.lay![1]).toEqual(placementsOf("hairpins").find(joins([0, 3])))
+    expect(countLays(board, 10)).toBe(1)
+    expect(countLays({ ...board, groups: [] }, 10)).toBe(4)
+  })
+
+  it("keeps a group apart by striking the tile that would join it", () => {
+    // West and east share one network; the north figure is never joined to it, so the bridge goes first.
+    const board: PathBoard = corridor(["crossroads", "bridge"], [3, 5, 0], [[3, 5], [0]], [[0, 1]])
+    const solve = solvePaths(board)
+    expect(solve.solved).toBe(true)
+    expect(solve.steps.map(step => step.rung)).toContain("apart")
+    expect(solve.lay![0]?.kind).toBe("bridge")
+    expect(countLays(board, 10)).toBe(1)
+    expect(countLays({ ...board, groups: [], apart: [] }, 10)).toBe(2)
+    expect(statements(board)).toBe(2)
   })
 
   it("refuses a lay that joins two groups kept apart", () => {
-    const board: PathBoard = { ...corridor, groups: [[3], [5]], apart: [[0, 1]] }
-    expect(challengeHolds(board, [across, across])).toBe(false)
-    expect(challengeHolds(board, [across, upright])).toBe(true)
-    expect(statements(board)).toBe(1)
+    const board: PathBoard = corridor(["crossroads", "bridge"], [3, 5, 0], [[3, 5], [0]], [[0, 1]])
+    const [crossroads] = placementsOf("crossroads")
+    const [bridge] = placementsOf("bridge")
+    expect(challengeHolds(board, [crossroads, bridge])).toBe(false)
+    expect(challengeHolds(board, [bridge, crossroads])).toBe(true)
   })
 })

@@ -33,7 +33,6 @@ import {
   statements,
   type PathOptions,
   type PathRung,
-  type TileKind,
 } from "../src/mods/puzzle/game/probes/paths"
 
 const [family = "all", boardsArg = "200"] = process.argv.slice(2)
@@ -201,6 +200,7 @@ const probePaths = (label: string, options: PathOptions) => {
   let failed = 0
   let bare = 0
   let unsolved = 0
+  let unsolvedByTrial = 0
   const used: PathRung[][] = []
   const steps: number[] = []
   const hands: number[] = []
@@ -217,7 +217,8 @@ const probePaths = (label: string, options: PathOptions) => {
     // The challenge carries the board only when the tiles alone would lay more than one way.
     if (countLays({ ...drawn.board, groups: [], apart: [] }) === 1) bare++
     const solve = solvePaths(drawn.board, options.cap)
-    if (!solve.solved) unsolved++
+    if (!solvePaths(drawn.board, "connect").solved) unsolved++
+    if (!solvePaths(drawn.board, "trial").solved) unsolvedByTrial++
     used.push(solve.steps.map(step => step.rung))
     steps.push(solve.steps.length)
     hands.push(drawn.board.hand.length)
@@ -230,7 +231,7 @@ const probePaths = (label: string, options: PathOptions) => {
   console.log(`\n## paths ${label}`)
   console.log(`boards ${used.length}/${BOARDS} (${attempts} draws, ${failed} seeds gave up), unique ${unique}`)
   console.log(
-    `unique with the challenge struck: ${bare}; left unsolved by the ladder up to ${options.cap}: ${unsolved}`
+    `unique with the challenge struck: ${bare}; ladder leaves unsolved: ${unsolved} up to connect, ${unsolvedByTrial} up to trial`
   )
   console.log(`hand ${spread(hands)}; steps ${spread(steps)}`)
   console.log(`group statements ${spread(said)}; figures named ${spread(named)}`)
@@ -238,63 +239,33 @@ const probePaths = (label: string, options: PathOptions) => {
 }
 
 if (runs("paths")) {
-  const base = { width: 4, height: 4, pillars: 0, shrine: false, roads: 0, figureShare: 0.5, hand: 8, minHand: 3 }
-  const shapes: [string, Partial<PathOptions>][] = [
-    ["3×4 rect + 1 pillar", { shape: "rect", height: 3, pillars: 1 }],
-    ["4×4 ell + shrine + road", { shape: "ell", shrine: true, roads: 1 }],
-    ["4×4 plus + shrine", { shape: "plus", shrine: true }],
-    ["4×4 rect + 2 pillars + shrine", { shape: "rect", pillars: 2, shrine: true }],
-  ]
-  for (const cap of ["connect", "trial"] as const)
-    for (const [label, shape] of shapes) probePaths(`${label}, cap ${cap}`, { ...base, shape: "rect", ...shape, cap })
-  const plus = shapes[2][1]
-  probePaths("4×4 plus + shrine, thinned by the oracle", {
-    ...base,
-    shape: "rect",
-    ...plus,
-    cap: "trial",
-    thinByOracle: true,
-  })
-  const lean: TileKind[] = ["crossroads", "fork", "bridge", "hairpins"]
-  probePaths(`4×4 plus + shrine, cap connect, tiles ${lean.join("/")}`, {
-    ...base,
-    shape: "rect",
-    ...plus,
+  // Figures on every rim opening, `apart` required, cap `connect`: the expert setting, varied one knob a row.
+  const expert: PathOptions = {
+    shape: "plus",
+    width: 4,
+    height: 4,
+    pillars: 0,
+    shrine: true,
+    roads: 0,
+    figureShare: 1,
+    hand: 8,
+    minHand: 3,
     cap: "connect",
-    kinds: lean,
-  })
-  probePaths(`4×4 plus + shrine, thinned by the oracle, tiles ${lean.join("/")}`, {
-    ...base,
-    shape: "rect",
-    ...plus,
-    cap: "trial",
-    kinds: lean,
-    thinByOracle: true,
-  })
-  for (const kinds of [undefined, lean])
-    probePaths(`4×4 plus + shrine, cap connect, figures at every rim side, tiles ${(kinds ?? ["all"]).join("/")}`, {
-      ...base,
-      shape: "rect",
-      ...plus,
-      cap: "connect",
-      figureShare: 1,
-      kinds,
-    })
-  for (const [label, shape] of shapes.slice(1, 3))
-    probePaths(`expert: ${label}, cap connect, figures at every rim side, apart required`, {
-      ...base,
-      shape: "rect",
-      ...shape,
-      cap: "connect",
-      figureShare: 1,
-      requiresApart: true,
-    })
-  for (const [label, shape] of shapes)
-    probePaths(`${label}, cap connect, apart required`, {
-      ...base,
-      shape: "rect",
-      ...shape,
-      cap: "connect",
-      requiresApart: true,
-    })
+    requiresApart: true,
+  }
+  const rows: [string, Partial<PathOptions>][] = [
+    ["plus + shrine", {}],
+    ["ell + shrine + road", { shape: "ell", roads: 1 }],
+    ["3×4 rect + 1 pillar", { shape: "rect", height: 3, pillars: 1, shrine: false }],
+    ["4×4 rect + 2 pillars + shrine", { shape: "rect", pillars: 2 }],
+    ["4×4 rect + 2 pillars + shrine, hand up to 12", { shape: "rect", pillars: 2, hand: 12 }],
+    ["plus, no shrine", { shrine: false }],
+    ["plus + shrine + 2 roads", { roads: 2 }],
+    ["plus + shrine, figures on half the rim", { figureShare: 0.5 }],
+    ["plus + shrine, apart not required", { requiresApart: false }],
+    ["plus + shrine, cap trial", { cap: "trial" }],
+    ["plus + shrine, hand of at least 5", { minHand: 5 }],
+    ["plus + shrine, thinned by the oracle", { thinByOracle: true }],
+  ]
+  for (const [label, change] of rows) probePaths(label, { ...expert, ...change })
 }
