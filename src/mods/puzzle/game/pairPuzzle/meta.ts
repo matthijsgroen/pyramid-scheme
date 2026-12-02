@@ -8,13 +8,11 @@ export const PAIR_PUZZLE_META: FamilyMeta = {
   tags: ["puzzle", "funerary", "cosmos"],
   faces: { funerary: ["default"], cosmos: ["beetles"] },
   themes: ["default", "beetles"],
-  // The entry tier per docs/game-design/puzzles/pair-puzzle.md; the tier session may move it. Lab-only because
-  // it is not in `puzzleMod.families`.
-  minTier: "master",
+  minTier: "expert",
   icon: "⚰️",
   color: "stone",
   seedable: seedable({
-    resolveOptions: ({ difficulty }) => PAIR_PUZZLE_CONFIG[difficulty ?? "master"],
+    resolveOptions: ({ difficulty }) => PAIR_PUZZLE_CONFIG[difficulty ?? "expert"],
     generate: generatePairPuzzle,
     grade: gradePairPuzzle,
   }),
