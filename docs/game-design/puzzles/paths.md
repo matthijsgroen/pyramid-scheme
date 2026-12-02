@@ -1,8 +1,8 @@
 # Paths (connect these, keep those apart)
 
-Concept doc for the proposed expert family in `PUZZLE_FAMILIES.md` §4.44. Square path tiles fill an irregular
-courtyard; figures stand at its edge openings and on a shrine. A challenge names groups of figures that must
-share one path network, and pairs of groups that must never join. **The core: connect these, and not those.**
+Concept doc for the proposed expert family in `PUZZLE_FAMILIES.md` §4.44. Square tiles fill an irregular
+courtyard. Figures stand around its rim and on a shrine. A challenge says which figures share one path network
+and which groups are never joined. **The core: connect these, and not those.**
 
 > **Probed, not built.** A generator, a technique solver and a brute-force oracle exist in
 > `src/mods/puzzle/game/probes/paths.ts`; there is no UI, no registration and no seed list. Every number below
@@ -10,139 +10,149 @@ share one path network, and pairs of groups that must never join. **The core: co
 
 ## 1. Rules
 
-- The courtyard is an irregular shape inside a 4×4 box: a **plus** (corners cut), an **ell**, or a 3×4
-  rectangle with a **pillar**. Never a plain square.
+- The courtyard is an irregular shape inside a 4×4 box: a **plus** (corners cut), an **ell**, or a rectangle with
+  **pillars** (dead squares). Never a plain square.
+- **Every tile is open on all four sides.** Tiles differ only in which sides join inside them. So a path never
+  ends inside the courtyard: two neighbouring sides always meet. **Loose ends exist only at the rim.** A side
+  facing a pillar is rim too.
 - Some cells hold fixed tiles. The player holds the rest, one tile per open cell, and places and turns them.
-- **A shrine** may stand on one cell: fixed openings on two or three inward sides, a figure on it. It is a
-  figure that is not on the edge.
-- **Figures** stand at outer sides of the courtyard. **An outer road** joins two outer sides outside the
-  courtyard, so a path can leave and come back.
-- The challenge, in symbols only: each **group** of figures must share one network; each **apart** pair of groups
-  must never join. A figure in no group is free.
-- **Where a path may end loose** is the rule this probe tested three ways (§4):
-  - `closed`: nowhere. Every open side meets a path, a figure or a road.
-  - `inner`: inside the courtyard sides must meet, but a path may run out over the edge.
-  - `open`: anywhere.
+- **A shrine** may stand on one cell: a figure whose path leaves by two or three of the shrine's sides; its
+  other sides are stubs. It is the one figure not on the rim.
+- **Figures** stand at rim openings. **An outer road** joins two rim openings outside the courtyard.
+- **The challenge is groups, never pair lines.** A group statement says "these figures are one network". An
+  apart statement says "these two groups are never joined", where a group can be a single figure. A figure in no
+  statement is free.
+- **The figure tile** (a tile carrying a figure, so placing it moves the figure) comes in at **master**. It is not
+  part of expert and is not probed.
 
-**The tile set is ours**: straight, bend, tee, bridge (two straights crossing unjoined) and hairpins (two bends
-in opposite corners, unjoined). The bridge and the hairpins are the two-network tiles that let "apart" hold
-where paths look like they touch. No name, tile, layout or challenge comes from Magic Forest; the shapes are
-never its 3×3 and every board is generated.
+## 2. The tile set
 
-## 2. The rung ladder
+Four open sides can be split into joined strands in fifteen ways, which fall into seven shapes up to turning. A
+side alone in its strand is a **stub**: it meets the neighbour and goes nowhere inside the tile.
 
-`PATH_RUNGS`, cheapest first. The solver keeps, per open cell, the tile-and-turn options still possible.
+| tile         | strands                  | turns | in our set |
+| ------------ | ------------------------ | ----: | ---------- |
+| `crossroads` | all four joined          |     1 | yes        |
+| `fork`       | three joined + a stub    |     4 | yes        |
+| `bridge`     | two straights, apart     |     1 | yes        |
+| `hairpins`   | two bends, apart         |     2 | yes        |
+| `bend`       | one bend + two stubs     |     4 | yes        |
+| `straight`   | one straight + two stubs |     2 | yes        |
+| all stubs    | four stubs               |     1 | **no**     |
+
+**Why the set is ours.** It is derived, not copied: it is every way to split four open sides, less the one that
+joins nothing. That gives three things a tile can be (a hub, a pair of crossings, a single path with stubs), and
+the stub is its own idea: a dead stub still meets its neighbour, so a path can reach a tile and stop at its
+edge. The "every side open" rule is the genre; this set and its stubs are our choice. **The probe could not
+compare it with Magic Forest's set** (no copy at hand): the designer should check the seven rows above against
+the box before art starts. The lean set (crossroads, fork, bridge, hairpins: no stubs) was probed too (§4).
+
+## 3. The rung ladder
+
+`PATH_RUNGS`, cheapest first. The solver keeps, per open cell, the tile-and-turn options still possible. There
+is no fitting rung: every side is open, so no tile ever fits worse than another at a seam.
 
 | rung      | the move                                                                                                         |
 | --------- | ---------------------------------------------------------------------------------------------------------------- |
-| `fit`     | a side must be open (or shut) because the neighbour, the shrine, or the edge says so (not under `open`)          |
 | `stock`   | every tile of a kind is spoken for, so no other cell takes one; or exactly as many cells can take it as are held |
 | `apart`   | this option would join two groups kept apart, given what is already settled                                      |
 | `connect` | with this option some group could never join, however the rest is laid                                           |
 | `trial`   | lay one option and run the rungs above; if the courtyard breaks, strike it                                       |
 
-`apart` is "hat and frog are on different sides, so a path between them has to pass under a bridge"; `connect`
-is "this edge opening leads to the outer road, so it joins the frog's side". A step is one rung striking options
-in one cell, so a board's step count is several times its number of tiles.
+A step is one rung striking options in one cell.
 
-## 3. Generation
+## 4. Generation
 
-1. Cut the courtyard, place the shrine (if any) and choose which outer sides a path reaches.
-2. Fill every other cell with a random tile and turn (a randomised backtracking fill under the rule).
-3. Stand figures at the outer sides a path reaches; turn some pairs of them into an outer road.
-4. Every network with two or more figures becomes a group; every pair of groups starts as an apart pair.
-5. Move tiles from the courtyard into the hand in random order while the capped ladder still finishes, up to the
-   hand size. Then strike apart pairs, then group members, while it still finishes.
+1. Cut the courtyard, place the shrine (if any), lay a random tile and turn in every other cell.
+2. Turn some rim openings into an outer road; stand figures at a share of the rest (`figureShare`).
+3. Every network with a figure becomes a group; every pair of groups starts as an apart statement.
+4. Move tiles from the courtyard into the hand in random order while the capped ladder still finishes.
+5. **Strike whole statements** in random order while it still finishes: an apart statement goes, a group is cut
+   back to the one figure an apart statement names. Then drop group members while it still finishes. What is
+   left is **irreducible**: no statement can go. It is not proven the smallest possible.
 6. Optionally redraw a board whose solve never uses `apart` (`requiresApart`).
 
-The oracle (`countLays`) searches every lay of the hand into the open cells. It also answers the second
-question: **is the board still unique with the challenge struck?** If so, the tiles alone decided it.
+The oracle (`countLays`) searches every lay of the hand, cutting a partial lay once it joins an apart pair or a
+group can no longer join with every empty cell a crossroads.
 
-## 4. Measured
+## 5. Measured
 
-50 boards per row, 4×4 box. Every board in every row was unique by the oracle; no seed gave up.
+50 boards per row, full tile set unless named. Every board in every row was unique by the oracle; no seed gave
+up. "Bare unique" counts boards still unique with the challenge struck.
 
-| ends     | courtyard                                      | hand | cap       | draws | unique w/o challenge | apart lines kept | steps           | `apart` | `connect` | `trial` |
-| -------- | ---------------------------------------------- | ---- | --------- | ----: | -------------------: | ---------------- | --------------- | ------: | --------: | ------: |
-| `closed` | 3×4 + pillar                                   | 7–8  | `stock`   |    54 |               **50** | 0                | 16–30 (mean 26) |       0 |         0 |       0 |
-| `closed` | ell + shrine + road                            | 6–8  | `stock`   |    87 |               **50** | 0                | 18–31 (mean 26) |       0 |         0 |       0 |
-| `closed` | plus + shrine                                  | 5–8  | `stock`   |    59 |               **50** | 0                | 15–31 (mean 26) |       0 |         0 |       0 |
-| `closed` | 3×4 + pillar                                   | 8    | `trial`   |    54 |                   15 | 0–2 (mean 0.2)   | 22–35 (mean 28) |       5 |        34 |      18 |
-| `closed` | ell + shrine + road                            | 8    | `trial`   |    87 |                   20 | 0–1 (mean 0.1)   | 22–35 (mean 29) |       4 |        28 |      24 |
-| `closed` | plus + shrine                                  | 8    | `trial`   |    59 |                    8 | 0–2 (mean 0.3)   | 23–39 (mean 30) |       7 |        36 |      30 |
-| `inner`  | 3×4 + pillar                                   | 6–8  | `connect` |    51 |                    1 | 0–1 (mean 0.0)   | 17–33 (mean 26) |       2 |        49 |       — |
-| `inner`  | ell + shrine + road                            | 6–8  | `connect` |    55 |                    1 | 0–2 (mean 0.2)   | 17–33 (mean 26) |       7 |        49 |       — |
-| `inner`  | plus + shrine                                  | 6–8  | `connect` |    53 |                    0 | 0–2 (mean 0.4)   | 14–35 (mean 26) |      13 |        50 |       — |
-| `inner`  | 3×4 + pillar                                   | 7–8  | `trial`   |    51 |                    1 | 0–1 (mean 0.0)   | 18–33 (mean 26) |       1 |        49 |      26 |
-| `inner`  | ell + shrine + road                            | 6–8  | `trial`   |    55 |                    1 | 0–3 (mean 0.2)   | 20–38 (mean 29) |       4 |        50 |      40 |
-| `inner`  | plus + shrine                                  | 7–8  | `trial`   |    53 |                    0 | 0–1 (mean 0.1)   | 20–42 (mean 28) |       6 |        50 |      36 |
-| `open`   | 3×4 + pillar                                   | 5–6  | `trial`   |    51 |                    0 | 0–1 (mean 0.0)   | 6–19 (mean 12)  |       1 |        50 |      10 |
-| `open`   | ell + shrine + road                            | 3–6  | `trial`   |    55 |                    0 | 0–1 (mean 0.0)   | 3–21 (mean 13)  |       2 |        50 |      22 |
-| `open`   | plus + shrine                                  | 5–6  | `trial`   |    53 |                    0 | 0–1 (mean 0.1)   | 8–22 (mean 14)  |       4 |        50 |      24 |
-| `inner`  | plus + shrine, groups may shrink to one figure | 7–8  | `trial`   |    53 |                    0 | 0–3 (mean 0.5)   | 20–38 (mean 28) |      11 |        50 |      39 |
-| `inner`  | plus + shrine, **`apart` required**            | 6–8  | `connect` |   165 |                    0 | 1–15 (mean 2.8)  | 13–33 (mean 26) |  **50** |        50 |       — |
-| `inner`  | plus + shrine, **`apart` required**            | 7–8  | `trial`   |   209 |                    0 | 1–5 (mean 1.6)   | 20–38 (mean 29) |  **50** |        50 |      43 |
+| setting                                                          | draws | bare unique | hand           | steps            | statements (min–max, median) | figures named | `apart` | `connect` | `trial` |
+| ---------------------------------------------------------------- | ----: | ----------: | -------------- | ---------------- | ---------------------------- | ------------- | ------: | --------: | ------: |
+| 3×4 + pillar, cap `connect`                                      |   227 |           1 | 3–8 (median 4) | 0–16 (median 6)  | 0–6, 2                       | median 4      |      34 |        45 |       — |
+| ell + shrine + road, cap `connect`                               |   113 |           2 | 3–6 (median 4) | 0–12 (median 5)  | 0–5, 2                       | median 4      |      30 |        43 |       — |
+| plus + shrine, cap `connect`                                     |   113 |           4 | 3–6 (median 4) | 0–16 (median 7)  | 0–6, 3                       | median 5      |      35 |        45 |       — |
+| 4×4 + 2 pillars + shrine, cap `connect`                          |   122 |           2 | 3–8 (median 5) | 0–15 (median 6)  | 0–6, 2                       | median 5      |      30 |        41 |       — |
+| plus + shrine, cap `trial`                                       |   110 |           2 | 3–7 (median 5) | 0–17 (median 8)  | 0–6, 3                       | median 5      |      36 |        46 |      20 |
+| plus + shrine, thinned by the oracle                             |   110 |           2 | 3–8 (median 5) | 0–17 (median 7)  | 0–6, 3                       | median 5      |      35 |        46 |      20 |
+| plus + shrine, lean set, cap `connect`                           |    70 |           1 | 3–8 (median 5) | 0–16 (median 7)  | 0–7, 2                       | median 4      |      34 |        40 |       — |
+| plus + shrine, lean set, thinned by the oracle                   |    69 |           0 | 3–8 (median 6) | 2–22 (median 9)  | 1–8, 3                       | median 5      |      27 |        46 |      37 |
+| plus + shrine, figures on every rim opening                      |    50 |           0 | 3–8 (median 6) | 4–22 (median 12) | 2–9, 5                       | median 9      |      41 |        49 |       — |
+| plus + shrine, lean set, figures on every opening                |    51 |           0 | 4–8 (median 6) | 5–20 (median 11) | 1–11, 3                      | median 7      |      37 |        47 |       — |
+| plus + shrine, cap `connect`, `apart` required                   |   164 |           0 | 3–7 (median 4) | 3–16 (median 8)  | 1–6, 3                       | median 6      |  **50** |        46 |       — |
+| **expert**: ell + shrine + road, every opening, `apart` required |    66 |           0 | 3–8 (median 5) | 4–22 (median 10) | 1–8, 4                       | median 8      |  **50** |        48 |       — |
+| **expert**: plus + shrine, every opening, `apart` required       |    61 |           0 | 3–8 (median 6) | 4–22 (median 12) | 2–10, 5                      | median 9      |  **50** |        49 |       — |
 
-The rung columns count boards (of 50) whose solve used the rung. The hand cap was 8 for `closed` and `inner` and
-6 for `open`, where the oracle has no `fit` to prune with; every row reached its cap on nearly every board.
+Rows not shown (the other three shapes under `trial`, and under `apart` required) sit within one tile and one
+statement of the plus rows. Rung columns count boards (of 50) whose solve used the rung.
 
 What it says:
 
-- **Unique boards are easy at expert size.** Every row generated 50 of 50, at about one draw a board (three to four with
-  `apart` required), with a hand of eight tiles of the eleven open cells.
-- **With `closed` ends the challenge is decoration.** Below `apart` (cap `stock`) the ladder finishes every board
-  from edge fitting and tile counting alone, and all 150 boards stay unique with the challenge struck: it is a
-  pipe puzzle. Even at cap `trial`, 8 to 20 of 50 are. `fit` makes up four fifths of the steps.
-- **With `inner` ends the challenge carries the board.** Paths may leave over the edge, so the tiles alone no
-  longer decide it: 2 of 150 boards are unique without the challenge, and `connect` fires on 149 of 150.
-- **`open` ends work too but make shorter boards**, and the oracle cannot check hands above six without `fit`
-  to prune, so `open` costs generation time where `inner` does not.
-- **"Keep apart" does not carry a board by itself.** Under every rule the thinning strikes nearly all apart
-  pairs (0.0 to 0.5 kept per board) and `apart` fires on 2% to 22% of boards. Striking group members first or
-  letting groups shrink to one figure barely moves it. Connecting the groups with exactly the held tiles
-  already keeps them apart. **Requiring `apart`** (redraw until the solve uses it) works: `apart` on every
-  board, at 3.3 draws a board under cap `connect` and 4.2 under `trial`.
-- **`trial` is not needed.** Capped at `connect`, `inner` boards come out just as unique with the same hand
-  (mean 7.5 to 7.9 tiles). Allowed, `trial` fires on half to four in five boards, so it is a choice, not a
-  necessity: it belongs to a higher tier.
-- **Requiring `apart` under cap `connect` lengthens the challenge**: 3 to 21 lines (mean 7.1), because groups
-  shrunk to one figure keep many pairwise apart lines. Under `trial` it stays at 3 to 10.
+- **The challenge now carries every board.** With every side open nothing local decides a tile, so a board is
+  unique with the challenge struck only when stock alone settles it (0 to 4 boards of 50, all with a hand of
+  identical tiles). Those boards print no statement at all and generation should refuse them; requiring `apart`
+  does.
+- **Both halves of the core fire.** `connect` on 80% to 98% of boards and `apart` on 60% to 82% without asking;
+  requiring `apart` costs 61 to 66 draws for 50 boards once figures stand on every rim opening.
+- **`trial` is not needed.** Capped at `connect` the boards are as unique and the hand as big.
+- **The board, not the ladder, limits the hand.** Thinning against the oracle gives the same hand (median 5)
+  as thinning against the ladder. A courtyard of 11 open cells hands over 4 to 6 tiles; the rest stay fixed.
+- **More figures make bigger hands and longer challenges.** Figures on every rim opening raise the hand to median
+  6 and the steps to median 12, and the challenge to median 5 statements (2 to 10), naming about 9 figures.
+- **The lean set** (no stubs) hands over the same number of tiles with fewer statements (median 3 against 5),
+  but the oracle finds boards the ladder up to `trial` cannot finish (8 of 50), so it asks for deeper reasoning.
+- **Shapes barely matter** to any of these numbers: the 3×4 with a pillar costs the most draws (227 for 50),
+  the plus the fewest.
 
-## 5. Proposed expert size
+## 6. Proposed expert size
 
-| knob        | expert                                  |
-| ----------- | --------------------------------------- |
-| rule        | `inner` ends                            |
-| courtyard   | plus or ell in a 4×4 box, with a shrine |
-| outer roads | 0–1                                     |
-| hand        | 8 of 11 open cells, 3 fixed             |
-| challenge   | 2–3 groups, at least one apart pair     |
-| cap         | `connect`, with `apart` required        |
+| knob      | expert                                                  |
+| --------- | ------------------------------------------------------- |
+| courtyard | plus or ell in a 4×4 box, with a shrine; 0–1 outer road |
+| figures   | on every rim opening                                    |
+| tile set  | all six                                                 |
+| hand      | what generation leaves, median 6 of 11 (3–8)            |
+| challenge | irreducible grouping, median 5 statements, ≥1 apart     |
+| cap       | `connect`, with `apart` required                        |
 
-About 26 rung steps a board over eight tiles placed, and no supposition; `trial` is the master rung. Starter-sized boards (one group, placed tiles) come from
-a smaller hand on the same rule.
+About twelve steps over six tiles placed, and no supposition: `trial` is a master rung, with the figure tile.
 
-## 6. Risks
+## 7. Risks
 
-- **The rule decides the family.** `closed` (the classic pipe rule) leaves the challenge unused; the family only
-  is "connect these, not those" under `inner` or `open` ends. That is a rules change from §4.44's picture.
-- **`apart` has to be forced.** Half the core ("not those") appears only when generation requires it.
-- **A long challenge.** With `apart` forced and no `trial`, a board can print up to 21 challenge lines. A cap
-  on challenge lines (redraw above it) is the obvious fix, not yet measured.
-- **`trial` at master.** Whether a hint can say a supposition in a sentence (P6) is not probed.
-- **The figure tile** (§4.44: a tile carrying a figure moves it) is not probed.
-- **Placement plus turning** is two gestures per tile; at eight tiles that is a busy board on a phone.
-- **IP**: the tile set and shapes are our own and every board is generated, but §4.44's patent check is still
-  open.
+- **A small hand.** Six tiles of eleven is the typical handover; a board with a hand of three is short. A minimum
+  hand above 3 costs draws not measured here.
+- **Many figures.** About a dozen figures stand on the rim and nine are named. The challenge is symbols, but it is
+  a long legend on a phone.
+- **Placement plus turning** is two gestures per tile.
+- **The tile set check against Magic Forest is open** (§2), as is §4.44's patent search.
 
-## 7. Verdict
+## 8. Verdict
 
-**Needs a change**, and the change is known. Under `inner` ends with `apart` required, boards generate unique at
-about three draws each and use every rung up to `connect`, with `trial` left for master. Under the classic `closed` rule the challenge does not
-matter, so the family as pictured in §4.44 would play as a pipe puzzle.
+**Buildable, with the new tile model.** Every side open makes the challenge carry every board, both "connect"
+and "apart" fire, generation is unique at about 1.2 draws a board with `apart` required, and no supposition is
+needed at expert.
 
-## 8. Open questions
+## 9. Resolved
 
-- `inner` ends (paths may run out over the edge) or `open` ends (loose anywhere)? The probe prefers `inner`.
-- How many challenge lines may a board print before it reads as a list rather than a picture?
-- Should the figure tile come in at expert or later?
+- Loose ends: only at the rim (every tile open on all four sides).
+- The challenge is groups, not pair lines.
+- The figure tile comes in at master.
+
+## 10. Open questions
+
+- Does the seven-row tile table (§2) differ from Magic Forest's box? The probe could not check.
+- Six tiles or four (with or without stubs)?
+- How long may the challenge legend be before it reads as a list?
