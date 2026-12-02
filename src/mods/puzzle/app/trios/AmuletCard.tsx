@@ -34,7 +34,13 @@ export const AmuletCard: FC<{ card: Card }> = ({ card }) => {
   const paint = fill === 0 ? "none" : fill === 1 ? `url(#${stripes})` : "currentColor"
   const first = WIDTH / 2 - ((count - 1) * SPACING) / 2
   return (
-    <svg viewBox={`0 0 ${WIDTH} ${HEIGHT}`} className="size-full" style={{ color: ink }} aria-hidden focusable="false">
+    <svg
+      viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
+      className="block h-auto w-full"
+      style={{ color: ink }}
+      aria-hidden
+      focusable="false"
+    >
       <defs>
         <pattern id={stripes} width={4} height={5} patternUnits="userSpaceOnUse">
           <rect width={4} height={2.2} fill="currentColor" />

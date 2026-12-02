@@ -24,6 +24,12 @@ const tapAll = (state: TriosState, taps: number[]) =>
   )
 
 describe("tapping cards into a row", () => {
+  it("lights the first two cards of a trio without boxing anything", () => {
+    const { state, kinds } = tapAll(createTriosState(), [0, 1])
+    expect(kinds).toEqual(["picked", "picked"])
+    expect(state).toEqual({ found: [], picked: [0, 1] })
+  })
+
   it("boxes three cards that are a trio into the next row, in any tap order", () => {
     const { state, kinds } = tapAll(createTriosState(), [2, 0, 1])
     expect(kinds).toEqual(["picked", "picked", "found"])

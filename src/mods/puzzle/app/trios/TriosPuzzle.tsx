@@ -20,8 +20,11 @@ type Props = {
   onCancel: () => void
 }
 
-/** Long enough for the light or the head-shake to be seen; the row is usable again at once. */
+/** Long enough for a row's light to be seen; the board is usable again at once. */
 const FLASH_MS = 900
+
+/** Three lit cards that are not a trio stay lit for their head-shake, then go dark: an answer, not a penalty. */
+const REFUSE_MS = 450
 
 export const TriosPuzzle: FC<Props> = ({ puzzle, difficulty, onSolved, onCancel }) => {
   const { t } = useTranslation("common")
@@ -41,7 +44,7 @@ export const TriosPuzzle: FC<Props> = ({ puzzle, difficulty, onSolved, onCancel 
 
   const show = (next: TriosFlash) => {
     setFlash(next)
-    clearFlashLater(FLASH_MS, () => setFlash(undefined))
+    clearFlashLater(next.kind === "refused" ? REFUSE_MS : FLASH_MS, () => setFlash(undefined))
   }
 
   const hintText = useCallback(() => hint && t(`trios.hint.${hint.key}`), [hint, t])
@@ -81,7 +84,7 @@ export const TriosPuzzle: FC<Props> = ({ puzzle, difficulty, onSolved, onCancel 
           onTapCard={card => {
             if (finished) return
             const { state: next, tap } = tapTriosCard(puzzle, state, card)
-            // Only a new row changes the board; a pick, a refusal or a row lit again is a look.
+            // Only a new row changes the board; lighting a card, a refusal or a row lit again is a look.
             reportInput(tap.kind === "found" ? "move" : "look")
             if (tap.kind === "again") show({ kind: "again", row: tap.row, nonce: Date.now() })
             if (tap.kind === "refused") show({ kind: "refused", cards: tap.cards, nonce: Date.now() })
