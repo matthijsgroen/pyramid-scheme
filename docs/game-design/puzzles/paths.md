@@ -90,6 +90,7 @@ gave up. "Bare unique" counts boards still unique with the challenge struck.
 | ell + shrine + road                     |    73 |           0 | 3–8 (median 6)   | 3–18 (median 10) | 1–6, 3                       | median 5      |      50 |        43 |              0 |
 | 3×4 rect + 1 pillar                     |   113 |           0 | 6–8 (median 8)   | 7–18 (median 14) | 2–8, 4                       | median 8      |      50 |        49 |              0 |
 | **4×4 rect + 2 pillars + shrine**       |    97 |           0 | 6–8 (median 8)   | 6–19 (median 15) | 2–8, 5                       | median 9      |      50 |        50 |              0 |
+| **expert: same, at most 5 statements**  |   132 |           0 | 4–8 (median 8)   | 6–19 (median 14) | 2–5, 4                       | median 8      |      50 |        50 |              0 |
 | 4×4 + 2 pillars + shrine, hand up to 12 |    73 |           0 | 6–11 (median 10) | 6–26 (median 18) | 2–9, 5                       | median 10     |      50 |        50 |              0 |
 | plus, no shrine                         |   105 |           0 | 4–8 (median 7)   | 5–20 (median 11) | 1–10, 3                      | median 6      |      50 |        48 |              0 |
 | plus + shrine + 2 roads                 |    91 |           0 | 3–8 (median 6)   | 3–19 (median 7)  | 1–5, 2                       | median 4      |      50 |        35 |              0 |
@@ -117,13 +118,16 @@ What it says:
 - **Outer roads take load off the challenge but not onto the player**: with two roads the statements fall to a
   median of 2 and `connect` fires on fewer boards (35 of 50), and the hand does not grow.
 - **The shrine helps a little**: without it the plus hands over 7 instead of 6, at 105 draws instead of 82.
+- **Capping the legend at 5 statements costs 35 draws**: 132 for 50 boards against 97 uncapped on the pillar
+  courtyard, about 2.6 draws a board. The kept boards name 4 statements at median and the hand stays at 8.
 
 ### Why the oracle's boards defeat `trial`
 
 Thinned against the brute-force count, a board keeps handing over tiles until it reaches the cap of 8, and the
 ladder cannot follow: 45 of 50 need more than `connect`, and 15 of 50 more than one supposition (`trial`). Every
 stuck board has the full hand of 8. Giving back one tile (fixing one cell to its answer) is often enough: on a
-stuck board inspected by hand, fixing a single cell let `trial` finish for most of the cells tried. The cause is the `connect` bound: an undecided cell is assumed to join whatever any of its options
+stuck board inspected by hand, fixing a single cell let `trial` finish for most of the cells tried. The cause is
+the `connect` bound: an undecided cell is assumed to join whatever any of its options
 joins, and with crossroads, bridge and hairpins all still possible that is all four sides, so an undecided cell
 counts as a crossroads. With eight undecided cells the bound joins nearly everything and strikes nothing; the
 argument only bites once most neighbours are fixed. The fix is in the generator, as above: thin against the
@@ -131,24 +135,25 @@ ladder capped at `connect`. It needs no redraws.
 
 ## 6. Proposed expert size
 
-| knob      | expert                                                    |
-| --------- | --------------------------------------------------------- |
-| courtyard | 4×4 with two pillars and a shrine (plus or ell also work) |
-| figures   | on every edge opening                                     |
-| tile set  | crossroads, bridge, hairpins                              |
-| hand      | up to 8, typically 8 of 13 (6–8)                          |
-| challenge | irreducible grouping, median 5 statements (2–8), ≥1 apart |
-| cap       | `connect`, with `apart` required                          |
+| knob      | expert                                                                 |
+| --------- | ---------------------------------------------------------------------- |
+| courtyard | 4×4 with two pillars and a shrine; plus and ell courtyards for variety |
+| figures   | on every edge opening                                                  |
+| tile set  | crossroads, bridge, hairpins                                           |
+| hand      | up to 8, typically 8 of 13 (4–8)                                       |
+| challenge | irreducible grouping, **at most 5 statements** (median 4), ≥1 apart    |
+| cap       | `connect`, with `apart` required                                       |
 
-About 15 steps over eight tiles placed, no supposition, at about two draws a board. `trial` and the figure tile
-are master.
+About 14 steps over eight tiles placed, no supposition, at about 2.6 draws a board. A board needing more than five
+statements is redrawn. `trial` and the figure tile are master.
 
 ## 7. Risks
 
 - **Three tile kinds, four ways to lie.** A cell has at most four options, so the hand's mix (how many of each
   kind) is a big part of the clue. Boards where most of the hand is one kind may read as counting rather than
   routing; not measured.
-- **A long legend.** About nine figures are named in five statements on the pillar courtyard.
+- **The legend.** Capped at five statements, naming about eight figures. The cap is a redraw, so it holds by
+  construction; whether eight named figures still read at a glance is for the playtest.
 - **Placement plus turning**, though only the hairpins have a turn that matters.
 - **Magic Forest comparison and §4.44's patent search are open.**
 
@@ -163,8 +168,9 @@ both "connect" and "apart" fire, and no expert board needs a supposition.
 - The tile set: crossroads, bridge, hairpins (the designer's choice; also every stub-free split there is).
 - The challenge is groups, not pair lines.
 - The figure tile comes in at master.
+- The expert courtyard is the 4×4 with two pillars and a shrine; plus and ell courtyards add variety.
+- The legend is capped at five statements at expert; a board that needs more is redrawn.
 
 ## 10. Open questions
 
-- Pillars hand over the most tiles. Should pillars be the expert courtyard, with the plus and ell as variety?
-- How long may the challenge legend be before it reads as a list?
+- Does the three-tile table differ from Magic Forest's box? Not yet compared.
