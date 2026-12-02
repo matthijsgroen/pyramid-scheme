@@ -98,6 +98,8 @@ as in progress, with an open PR as review, with a merged PR as to test until it 
       branch: puzzle/expert-probes
 - [ ] Canal (§4.22): generator, solver, screen, lab. Playtest in the lab.
       branch: puzzle/canal
+- [ ] Canal looks: haul road (trade) and corridor (tomb), after the lab playtest.
+- [ ] Playtest pair puzzle at expert (7×7, `claimed` required): too gentle or too hard?
 
 ### Proposed
 
