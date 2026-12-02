@@ -4,8 +4,21 @@ import { mulberry32, shuffle } from "@/game/random"
 // registration. Times are minutes since midnight; a board is a small graph of places where travellers' legs
 // meet. It answers whether thinned boards stay unique and whether `meet` is a rung boards actually need.
 
-export const DURATION_RUNGS = ["forward", "backward", "gap", "meet", "total", "split"] as const
+export const DURATION_RUNGS = ["forward", "backward", "gap", "meet", "total", "boundary", "split"] as const
 export type DurationRung = (typeof DURATION_RUNGS)[number]
+
+const rankOf = (rung: DurationRung) => DURATION_RUNGS.indexOf(rung)
+const BOUNDARY = rankOf("boundary")
+const hourOf = (minutes: number) => Math.floor(minutes / 60)
+
+/**
+ * A step's own rung, plus `boundary` when its sum counts across the hour (10:45 + 30 = 11:15). Counting across
+ * the hour is a rung of its own, below which a board keeps every such time printed.
+ */
+export const rungsUsed = (steps: readonly DurationStep[]): DurationRung[] =>
+  steps.flatMap(step => (step.crosses ? [step.rung, "boundary" as const] : [step.rung]))
+
+const allowed = (step: DurationStep, rank: number) => rankOf(step.rung) <= rank && (!step.crosses || rank >= BOUNDARY)
 
 export type Leg = {
   from: number
@@ -35,6 +48,8 @@ export type DurationStep = {
   minutes: number
   /** The traveller whose road carried the time here. */
   by?: number
+  /** The sum or difference counts across the hour. */
+  crosses?: boolean
 }
 
 /** The daylight window a board lives in, so no time wraps the face. */
@@ -75,8 +90,8 @@ const inDay = (minutes: number) => minutes >= DAY.from && minutes <= DAY.to
 
 /** A known time carried along a leg, labelled `meet` when it crosses from one traveller's road to another's. */
 const carry = (board: DurationBoard, state: State, meeting: boolean[], rank: number): DurationStep | undefined => {
-  const steps = carries(board, state, meeting).filter(step => DURATION_RUNGS.indexOf(step.rung) <= rank)
-  return steps.sort((a, b) => DURATION_RUNGS.indexOf(a.rung) - DURATION_RUNGS.indexOf(b.rung))[0]
+  const steps = carries(board, state, meeting).filter(step => allowed(step, rank))
+  return steps.sort((a, b) => rankOf(a.rung) - rankOf(b.rung))[0]
 }
 
 const carries = (board: DurationBoard, state: State, meeting: boolean[]) =>
@@ -96,35 +111,42 @@ const carries = (board: DurationBoard, state: State, meeting: boolean[]) =>
       state.setBy[source] !== leg.traveller
     const time = forward ? state.time[source]! + minutes : state.time[source]! - minutes
     const rung = crossed ? "meet" : forward ? "forward" : "backward"
-    return [{ rung, stop, leg: index, minutes: time, by: leg.traveller }]
+    const crosses = hourOf(time) !== hourOf(state.time[source]!)
+    return [{ rung, stop, leg: index, minutes: time, by: leg.traveller, crosses }]
   })
 
 /** Two known times bracket a leg, so its length is their difference — or picks one of its two lengths. */
-const gap = (board: DurationBoard, state: State): DurationStep | undefined => {
-  for (const [index, leg] of board.legs.entries()) {
-    if (state.length[index] !== undefined) continue
-    const from = state.time[leg.from]
-    const to = state.time[leg.to]
-    if (from === undefined || to === undefined) continue
-    return { rung: "gap", leg: index, minutes: to - from }
-  }
-  return undefined
-}
+const gap = (board: DurationBoard, state: State, rank: number): DurationStep | undefined =>
+  board.legs
+    .flatMap((leg, index): DurationStep[] => {
+      const from = state.time[leg.from]
+      const to = state.time[leg.to]
+      if (state.length[index] !== undefined || from === undefined || to === undefined) return []
+      return [{ rung: "gap", leg: index, minutes: to - from, crosses: hourOf(from) !== hourOf(to) }]
+    })
+    .find(step => allowed(step, rank))
 
 /** A printed span less the legs already known: the remainder is the last leg, or the far end of the trip. */
-const total = (board: DurationBoard, state: State): DurationStep | undefined => {
-  for (const span of board.totals) {
-    const legs = spanOf(board, span)
-    const open = legs.filter(index => state.length[index] === undefined)
-    const known = legs.reduce((sum, index) => sum + (state.length[index] ?? 0), 0)
-    if (state.time[span.from] !== undefined && state.time[span.to] === undefined)
-      return { rung: "total", stop: span.to, minutes: state.time[span.from]! + span.minutes, by: span.traveller }
-    if (state.time[span.to] !== undefined && state.time[span.from] === undefined)
-      return { rung: "total", stop: span.from, minutes: state.time[span.to]! - span.minutes, by: span.traveller }
-    if (open.length === 1) return { rung: "total", leg: open[0], minutes: span.minutes - known }
-  }
-  return undefined
-}
+const total = (board: DurationBoard, state: State, rank: number): DurationStep | undefined =>
+  board.totals
+    .flatMap((span): DurationStep[] => {
+      const legs = spanOf(board, span)
+      const open = legs.filter(index => state.length[index] === undefined)
+      const known = legs.reduce((sum, index) => sum + (state.length[index] ?? 0), 0)
+      const from = state.time[span.from]
+      const to = state.time[span.to]
+      const by = span.traveller
+      if (from !== undefined && to === undefined) {
+        const minutes = from + span.minutes
+        return [{ rung: "total", stop: span.to, minutes, by, crosses: hourOf(minutes) !== hourOf(from) }]
+      }
+      if (to !== undefined && from === undefined) {
+        const minutes = to - span.minutes
+        return [{ rung: "total", stop: span.from, minutes, by, crosses: hourOf(minutes) !== hourOf(to) }]
+      }
+      return open.length === 1 ? [{ rung: "total", leg: open[0], minutes: span.minutes - known }] : []
+    })
+    .find(step => allowed(step, rank))
 
 const apply = (state: State, step: DurationStep) => {
   if (step.stop !== undefined) {
@@ -158,12 +180,14 @@ const broken = (board: DurationBoard, state: State) =>
 const cheaper = (board: DurationBoard, state: State, meeting: boolean[], rank: number) => {
   const step = carry(board, state, meeting, rank)
   if (step?.rung !== "meet")
-    return step ?? (rank >= 2 ? gap(board, state) : undefined) ?? (rank >= 4 ? total(board, state) : undefined)
-  return (rank >= 2 ? gap(board, state) : undefined) ?? step
+    return (
+      step ?? (rank >= 2 ? gap(board, state, rank) : undefined) ?? (rank >= 4 ? total(board, state, rank) : undefined)
+    )
+  return (rank >= 2 ? gap(board, state, rank) : undefined) ?? step
 }
 
 /** Carry both lengths of a two-length leg until one breaks the board; the survivor is the leg's length. */
-const split = (board: DurationBoard, state: State, meeting: boolean[]): DurationStep | undefined => {
+const split = (board: DurationBoard, state: State, meeting: boolean[], rank: number): DurationStep | undefined => {
   for (const [index, leg] of board.legs.entries()) {
     if (!leg.either || state.length[index] !== undefined) continue
     const alive = leg.either.filter(minutes => {
@@ -171,7 +195,7 @@ const split = (board: DurationBoard, state: State, meeting: boolean[]): Duration
       trial.length[index] = minutes
       for (;;) {
         if (broken(board, trial)) return false
-        const step = cheaper(board, trial, meeting, 4)
+        const step = cheaper(board, trial, meeting, Math.min(rank, BOUNDARY))
         if (!step) return true
         apply(trial, step)
       }
@@ -189,7 +213,8 @@ export const solveDurations = (board: DurationBoard, cap: DurationRung = "split"
   for (;;) {
     if (broken(board, state)) return { solved: false, steps, state }
     if (state.time.every(time => time !== undefined)) return { solved: true, steps, state }
-    const step = cheaper(board, state, meeting, rank) ?? (rank >= 5 ? split(board, state, meeting) : undefined)
+    const step =
+      cheaper(board, state, meeting, rank) ?? (rank > BOUNDARY ? split(board, state, meeting, rank) : undefined)
     if (!step) return { solved: false, steps, state }
     steps.push(step)
     apply(state, step)
@@ -283,6 +308,8 @@ export type DurationOptions = {
   eitherChance: number
   /** Rungs the solve must use; a board without them is redrawn. */
   requires?: DurationRung[]
+  /** Redraw a schedule with any time after 12:00. */
+  beforeNoon?: boolean
 }
 
 const between = (random: () => number, [low, high]: [number, number]) => low + Math.floor(random() * (high - low + 1))
@@ -332,6 +359,7 @@ export const generateDurations = (seed: number, options: DurationOptions) => {
     if (joined) walkOn(-1)
     else roads.forEach((_, traveller) => walkOn(traveller))
     if (!times.every(inDay)) continue
+    if (options.beforeNoon && times.some(time => time > NOON)) continue
 
     const board: DurationBoard = { given: [...times], legs, totals: [] }
     starts.forEach((start, traveller) => {
@@ -369,18 +397,23 @@ export const generateDurations = (seed: number, options: DurationOptions) => {
         if (!solveDurations(board, options.cap).solved) Object.assign(leg, kept)
       }
     }
-    const used = new Set(solveDurations(board, options.cap).steps.map(step => step.rung))
+    const used = new Set(rungsUsed(solveDurations(board, options.cap).steps))
     if (!(options.requires ?? []).every(rung => used.has(rung))) continue
     return { board, times, joined, attempts: attempt + 1 }
   }
   return undefined
 }
 
-/** How many of the solve's carried times land in another hour than the stop they came from. */
-export const hourCrossings = (board: DurationBoard, steps: DurationStep[], times: readonly number[]) =>
+const NOON = 12 * 60
+
+/** Whether a board's day runs past 12 o'clock, where a twelve-hour face reads 12 and then 1. */
+export const passesNoon = (times: readonly number[]) => times.some(time => time > NOON)
+
+/** Steps whose time lands on the other side of noon from the time it came from. */
+export const noonCrossings = (board: DurationBoard, steps: readonly DurationStep[], times: readonly number[]) =>
   steps.filter(step => {
     if (step.stop === undefined || step.leg === undefined) return false
     const leg = board.legs[step.leg]
     const source = step.stop === leg.to ? leg.from : leg.to
-    return Math.floor(times[step.stop] / 60) !== Math.floor(times[source] / 60)
+    return times[step.stop] > NOON !== times[source] > NOON
   }).length
