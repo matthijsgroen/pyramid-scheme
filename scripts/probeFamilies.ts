@@ -259,6 +259,7 @@ if (runs("paths")) {
     ["3×4 rect + 1 pillar", { shape: "rect", height: 3, pillars: 1, shrine: false }],
     ["4×4 rect + 2 pillars + shrine", { shape: "rect", pillars: 2 }],
     ["4×4 rect + 2 pillars + shrine, hand up to 12", { shape: "rect", pillars: 2, hand: 12 }],
+    ["4×4 rect + 2 pillars + shrine, at most 5 statements", { shape: "rect", pillars: 2, maxStatements: 5 }],
     ["plus, no shrine", { shrine: false }],
     ["plus + shrine + 2 roads", { roads: 2 }],
     ["plus + shrine, figures on half the rim", { figureShare: 0.5 }],

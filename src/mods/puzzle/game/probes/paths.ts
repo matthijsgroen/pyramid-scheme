@@ -336,6 +336,8 @@ export type PathOptions = {
   cap: PathRung
   /** Redraw a board whose solve never uses the apart rung. */
   requiresApart?: boolean
+  /** Redraw a board whose irreducible challenge needs more statements than this. */
+  maxStatements?: number
   /** The tile kinds dealt; all of `TILES` when absent. */
   kinds?: TileKind[]
   /** Thin against the plain search instead of the ladder, to see whether the ladder or the board is the limit. */
@@ -443,6 +445,7 @@ export const generatePaths = (seed: number, options: PathOptions) => {
         board.groups[index] = board.groups[index].filter(at => at !== figure)
         if (!unique()) board.groups[index] = [...board.groups[index], figure]
       }
+    if (options.maxStatements !== undefined && statements(board) > options.maxStatements) continue
     if (options.requiresApart && !solvePaths(board, options.cap).steps.some(step => step.rung === "apart")) continue
     return { board, solution: lay, attempts: attempt }
   }
