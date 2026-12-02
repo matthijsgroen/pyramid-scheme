@@ -17,6 +17,7 @@ vi.mock("@/app/homecomingRegistry", () => ({ useHomecoming: () => homecoming }))
 vi.mock("@/app/SiteMap/useFloorExplorationBackfill", () => ({ useFloorExplorationBackfill: () => {} }))
 vi.mock("@/app/SiteMap/useMechanismSlotBackfill", () => ({ useMechanismSlotBackfill: () => {} }))
 vi.mock("@/app/SiteMap/useRelaidFloorsBackfill", () => ({ useRelaidFloorsBackfill: () => {} }))
+vi.mock("@/app/SiteMap/useStandingTwinsBackfill", () => ({ useStandingTwinsBackfill: () => {} }))
 vi.mock("./app/fez/FezCompanion", () => ({ FezCompanion: ({ children }: { children: unknown }) => children }))
 vi.mock("./PWABadge", () => ({ default: () => null }))
 vi.mock("@/app/Base", () => ({

@@ -5,6 +5,7 @@ import { useJourneys } from "@/app/state/useJourneys"
 import { useFloorExplorationBackfill } from "@/app/SiteMap/useFloorExplorationBackfill"
 import { useMechanismSlotBackfill } from "@/app/SiteMap/useMechanismSlotBackfill"
 import { useRelaidFloorsBackfill } from "@/app/SiteMap/useRelaidFloorsBackfill"
+import { useStandingTwinsBackfill } from "@/app/SiteMap/useStandingTwinsBackfill"
 import { FezCompanion } from "./app/fez/FezCompanion"
 import { DevelopModeProvider } from "./contexts/DevelopMode"
 import PWABadge from "./PWABadge"
@@ -35,6 +36,8 @@ function App({ newVersion = false }: { newVersion?: boolean }) {
   useMechanismSlotBackfill(journeys)
   // Last, so the places it forgets are forgotten after every write above.
   useRelaidFloorsBackfill(journeys)
+  // Forgets only a standing cell, which nothing above writes.
+  useStandingTwinsBackfill(journeys)
 
   const journeyInfo = activeJourneyId ? getJourney(activeJourneyId) : null
 
