@@ -13,6 +13,7 @@ import { isPlaceAddress, keyOfAddress, sectionOfAddress } from "@/app/SiteMap/ce
 import type { RepairedExploration } from "@/app/SiteMap/repairFloorExploration"
 import type { MechanismSlotBackfill } from "@/app/SiteMap/backfillMechanismSlots"
 import { RELAID_FLOORS_VERSION } from "@/app/SiteMap/relaidPyramids"
+import type { StandingTwins } from "@/app/SiteMap/standingTwins"
 
 /** Bumped whenever stored floor summaries have to be re-derived from the floors themselves — because
  * the way they are computed changed, or because a release wrote wrong ones. 1 clears the summaries a
@@ -23,6 +24,10 @@ export const FLOOR_EXPLORATION_VERSION = 1
 /** Bumped when a mechanism room's address changes, so its stored state and explored mark are copied to
  * the new address (backfillMechanismSlots). 1 is the slot that names the mechanism, not its family. */
 export const MECHANISM_SLOT_VERSION = 1
+
+/** Bumped when a standing cell a save wrote may name another cell now, so it is forgotten (standingTwinsOf). 1 is the
+ * corridor in front of a door that was filed under the name of the corridor behind it. */
+export const STANDING_TWINS_VERSION = 1
 
 /** The position a mechanism sits in when it opens nothing — see src/game/siteTypes.ts, where it lives
  * because the assembler writes it onto cells and the domain layer holds no React. Re-exported here so
@@ -107,6 +112,8 @@ export type StoredJourneyStateV3 = {
   /** Which re-laying of shipped pyramids this save has been through (RELAID_FLOORS_VERSION), so the step that
    *  forgets a place on a re-laid floor runs once per save. */
   relaidFloorsVersion?: number
+  /** Which standing-cell repair this save has been through (STANDING_TWINS_VERSION), so it runs once per save. */
+  standingTwinsVersion?: number
 }
 
 export type CombinedJourneyState = StoredJourneyStateV3 & {
@@ -165,6 +172,10 @@ export type JourneyAPI = {
     relaidLevels?: readonly number[],
     exploredCells?: Record<string, string[]>
   ) => void
+  /** Saves not yet through the current standing-cell repair — see useStandingTwinsBackfill. */
+  journeysNeedingStandingTwins: () => StoredJourneyStateV3[]
+  /** Stamps the save, and forgets the standing cell of each one `twins` names; the place it resumes at stays. */
+  setStandingTwins: (journeyId: string, twins: StandingTwins) => void
   /** This level's exploration, by section: the cell keys the map restores from. */
   getExploredCells: (journeyId: string) => Record<string, string[]>
   /** Records `address` as the live cell the player is standing on (`standingKey`), and — unless it
@@ -284,6 +295,7 @@ const freshJourney = (journeyId: string): StoredJourneyStateV3 => ({
   // Born current: a journey started under this release has never been keyed any other way.
   mechanismSlotVersion: MECHANISM_SLOT_VERSION,
   relaidFloorsVersion: RELAID_FLOORS_VERSION,
+  standingTwinsVersion: STANDING_TWINS_VERSION,
 })
 
 export const useJourneys = (): JourneyAPI => {
@@ -567,6 +579,27 @@ export const createJourneysV3Api = ({
             }
           : j
       )
+    )
+  }
+
+  // Stamped on every journey, standing or not, so the stamp is the exact record of which saves came through.
+  const journeysNeedingStandingTwins = () => journeys.filter(j => j.standingTwinsVersion !== STANDING_TWINS_VERSION)
+
+  const setStandingTwins = (journeyId: string, twins: StandingTwins) => {
+    setJourneys(prev =>
+      prev.map(j => {
+        if (j.journeyId !== journeyId) return j
+        const pyramidPositions = j.pyramidPositions && { ...j.pyramidPositions }
+        for (const levelNr of twins.levels)
+          if (pyramidPositions?.[levelNr])
+            pyramidPositions[levelNr] = { ...pyramidPositions[levelNr], standingKey: null }
+        return {
+          ...j,
+          ...(twins.current ? { standingKey: null } : {}),
+          ...(pyramidPositions ? { pyramidPositions } : {}),
+          standingTwinsVersion: STANDING_TWINS_VERSION,
+        }
+      })
     )
   }
 
@@ -861,5 +894,7 @@ export const createJourneysV3Api = ({
     setMechanismSlotBackfill,
     journeysNeedingRelaidFloors,
     setRelaidFloors,
+    journeysNeedingStandingTwins,
+    setStandingTwins,
   }
 }

@@ -3,7 +3,7 @@ import type { FloorGrid } from "@/game/siteTypes"
 import { RELAID_FLOORS_VERSION } from "../SiteMap/relaidPyramids"
 import { repairFloorExploration } from "../SiteMap/repairFloorExploration"
 import { SAVE_EPOCH } from "../saveEpoch"
-import { INITIAL_STORAGE_VERSIONS, MECHANISM_SLOT_VERSION } from "../state/useJourneys"
+import { INITIAL_STORAGE_VERSIONS, MECHANISM_SLOT_VERSION, STANDING_TWINS_VERSION } from "../state/useJourneys"
 import { checkImport, expandSave, trimSave } from "./trimSave"
 
 const journeyOf = (data: Record<string, unknown>) => (data.journeys as Record<string, unknown>[])[0]
@@ -123,6 +123,7 @@ describe("checkImport", () => {
   it.each([
     ["mechanismSlotVersion", MECHANISM_SLOT_VERSION + 1],
     ["relaidFloorsVersion", RELAID_FLOORS_VERSION + 1],
+    ["standingTwinsVersion", STANDING_TWINS_VERSION + 1],
   ])("refuses a journey from a newer game: %s", (key, value) => {
     const data = save()
     journeyOf(data)[key] = value

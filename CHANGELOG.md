@@ -33,6 +33,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The canister hint no longer crashes when the amount asked for is a canister’s own size.
 - Pinch-zooming the camp on iPhone no longer crashes the browser.
 - A shut door can no longer be walked through when the ground behind it was explored before.
+- Walking up to a shut door no longer puts you behind it; a save stuck there resumes at your last stop.
 - A door beside or behind you no longer turns see-through.
 
 ## 0.48.4 - 2026-11-23
