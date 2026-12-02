@@ -205,6 +205,8 @@ const TORCH_FLAME_X = CELL * 0.45
 /** How far behind its floor line the torch's foot stands: the middle of its painted base, so the pool sits
  * round the foot rather than in front of it. */
 const TORCH_FOOT_DEPTH = CELL * 0.1
+/** How much of `gate-open-side`'s height its bar fills, read off the tile: 72 of its 168 rows, ending at the foot. */
+const OPEN_SIDE_BAR_SHARE = 72 / 168
 
 const playFootstep = () => playSound(CORE_SOUNDS.footstep)
 
@@ -562,6 +564,11 @@ export const nodeSpritesFor = (
           ? cellTop(r) - (banded ? WALL_H / 2 : 0)
           : cellTop(r) + CELL
     const left = seamCx - CELL / 2
+    // AN OPEN GATE'S SUNK BAR SPANS THE WHOLE PASSAGE, because the door it was blocked all of it. Face on the bar
+    // already runs the tile's full width, which is the cell's; aimed into depth it is drawn short, so the frame is
+    // stretched until the bar reaches from the cell's back edge to its front one.
+    const alongDepth = open && dc !== 0
+    const h = alongDepth ? CELL / OPEN_SIDE_BAR_SHARE : PROP_H
     out.push({
       // The gate's cell AND the one beyond it, because the clip is what keeps furniture inside its
       // own walls and this deliberately spans one: clipped to either alone, half the gate is cut.
@@ -574,8 +581,10 @@ export const nodeSpritesFor = (
       key: `${wall ? "wall" : "gate"}:${r},${c}`,
       url,
       x: left,
-      y: base - PROP_H,
+      y: base - h,
+      ...(alongDepth ? { h } : {}),
       mirrored: false,
+      ...(open ? { sunk: true as const } : {}),
     })
   }
   for (let r = 0; r < grid.rows; r++) {
@@ -1850,7 +1859,9 @@ export const SiteMapView = ({
     const squeezing = squeeze && `${squeeze.traversal.via[0]},${squeeze.traversal.via[1]}`
     const fades = (sprite: NodeSprite) =>
       !!standingOn && !!sprite.fadeAt?.includes(standingOn) && sprite.key.split(":").pop() !== squeezing
-    const sprites: StandingSprite[] = nodeSprites.map(sprite => ({
+    // A sunk bar is floor, drawn with the floor (see the render), never sorted among what stands.
+    const standingNodes = nodeSprites.filter(sprite => !sprite.sunk)
+    const sprites: StandingSprite[] = standingNodes.map(sprite => ({
       key: sprite.key,
       // A drop is sorted by its run's floor line, not its bottom edge: the art hangs below the floor, and
       // sorted by its edge it would be drawn over the player standing on it.
@@ -2571,6 +2582,22 @@ export const SiteMapView = ({
             {/* Under everything else that stands or lies here: the rock is the wall's own foot. */}
             <CornerRocks rocks={cornerRocks} walls={walls} front={false} />
             <FloorScatter grid={grid} claims={claims} scatter={scatter} tier={tier} />
+            {/* AN OPEN GATE'S SUNK BAR IS FLOOR: under the walls rising in front of it and the explorer crossing it. */}
+            {nodeSprites.map(sprite =>
+              sprite.sunk && sprite.url ? (
+                <Sprite
+                  key={sprite.key}
+                  data-node-sprite={sprite.key}
+                  url={sprite.url}
+                  x={sprite.x}
+                  y={sprite.y}
+                  w={sprite.w ?? CELL}
+                  h={sprite.h ?? PROP_H}
+                  mirrored={sprite.mirrored}
+                  clipTo={footprintRects(sprite.footprint)}
+                />
+              ) : null
+            )}
             <ArchShadows doorways={doorways} />
             <MapLife
               mood={mood}

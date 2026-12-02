@@ -351,7 +351,7 @@ describe("an open gate keeps its symbol and colour", () => {
         }))
 
     forEachScenarioState((name, wanted) => {
-      it(`${name}: in ${wanted}, each open gate draws the open leaf, each shut one the shut leaf, none wearing a mark`, () => {
+      it(`${name}: in ${wanted}, each open gate lays its sunk bar under the walls, each shut one the shut leaf, none wearing a mark`, () => {
         const state = resolveState(name, wanted)
         const grid = revealed(hookGrid(name, state))
         const { container } = render(<SiteMapView grid={grid} />)
@@ -372,6 +372,12 @@ describe("an open gate keeps its symbol and colour", () => {
               openSeen++
               expect(leaf, `${where}: the open gate drew no leaf`).not.toBeNull()
               expect(urlOf(leaf!), where).toMatch(/gate-open/)
+              // Sunk in the floor: painted before the walls that rise in front of it, so they hide what they cover.
+              const walls = container.querySelector("[data-front-walls]")!
+              expect(
+                leaf!.compareDocumentPosition(walls) & Node.DOCUMENT_POSITION_FOLLOWING,
+                `${where}: the open gate is painted over the walls`
+              ).toBeTruthy()
               // One control opens it, so it shows no marks.
               const badge = badges.find(b => Math.abs(b.left - (leftOf(leaf!) + CELL / 2)) < 0.01)
               expect(badge, `${where}: a door one control opens wears a mark`).toBeUndefined()

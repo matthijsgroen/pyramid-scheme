@@ -84,6 +84,9 @@ export type NodeSprite = {
    * and appeared in the corridor on the other side. A room's own footprint is the only shape that both
    * lets a chest overlap the paving beside it and stops it at the masonry. */
   footprint: readonly string[]
+  /** Lies flush in the floor — an open gate's sunk bar — so it is painted with the floor, under every wall that
+   * rises in front of it and under the explorer walking across it, never with what stands. */
+  sunk?: true
   /** Drawn somewhere other than standing on its cell's floor: a hole in the back wall, or a drop, whose hole and
    * cable are one picture. Water or sand covering the cell leaves it whole. */
   offFloor?: true

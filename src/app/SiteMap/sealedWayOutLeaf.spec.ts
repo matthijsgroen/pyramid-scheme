@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest"
 import { nodeSpritesFor } from "./SiteMapView"
 import { buildRoomClaims } from "./roomClaims"
-import { CELL, SIDE_W, cellLeft } from "./mapScale"
+import { CELL, PROP_H, SIDE_W, cellLeft, cellTop } from "./mapScale"
 import type { Direction, FloorGrid, GridCell } from "@/game/siteTypes"
 import "@/mods/registerModApps"
 
@@ -47,11 +47,19 @@ describe("a way out a switch shut", () => {
     expect(leaf?.x).toBe(cellLeft(2) + CELL + SIDE_W / 2 - CELL / 2)
   })
 
-  it("hangs its shut leaf exactly where the open door hangs", () => {
-    const shut = leafAt(floorWith(shutWayOut), "wall:0,2")
-    const open = leafAt(floorWith(openWayOut), "gate:0,2")
-    expect(open).toBeDefined()
-    expect({ x: shut?.x, y: shut?.y }).toEqual({ x: open?.x, y: open?.y })
+  it("lays the open door's sunk bar on the seam the shut leaf hangs in, on the same floor line", () => {
+    const shut = leafAt(floorWith(shutWayOut), "wall:0,2")!
+    const open = leafAt(floorWith(openWayOut), "gate:0,2")!
+    expect(open.x).toBe(shut.x)
+    expect(open.y + (open.h ?? PROP_H)).toBe(shut.y + PROP_H)
+  })
+
+  it("lays the open door's sunk bar in the floor, across the passage's whole width", () => {
+    const open = leafAt(floorWith(openWayOut), "gate:0,2")!
+    expect(open.sunk).toBe(true)
+    // The tile's bar fills its bottom 72 of 168 rows: stretched, that is the cell's own depth.
+    expect(((open.h ?? PROP_H) * 72) / 168).toBeCloseTo(CELL)
+    expect(open.y + (open.h ?? PROP_H)).toBe(cellTop(0) + CELL)
   })
 })
 
