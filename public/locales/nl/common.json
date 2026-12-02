@@ -544,6 +544,26 @@
       "caseSplit": "Stel dat dit vakje {{value}} was: volg het door en het bord loopt vast. Dus het is geen {{value}}."
     }
   },
+  "trios": {
+    "name": "Amulettrio's",
+    "goal": "Elk trio onder de amuletten ligt in een eigen rij.",
+    "rules": {
+      "pieces": "Elke amulet draagt één, twee of drie piramides, zonneschijven of stenen blokken: open, gestreept of massief.",
+      "piecesColour": "Elke amulet draagt één, twee of drie piramides, zonneschijven of stenen blokken: open, gestreept of massief, in lapis, terracotta of goud.",
+      "trio": "Drie amuletten vormen een trio als elk van die dingen op alle drie gelijk is, of op alle drie verschillend.",
+      "rows": "Er is één rij voor elk trio op tafel, dus een lege rij is een trio dat je nog moet vinden.",
+      "overlap": "Een amulet kan bij meer dan één trio horen.",
+      "enter": "Tik een amulet aan om hem op te laten lichten, en tik nog eens om hem te doven. Zodra drie oplichtende amuletten een trio zijn, gaan ze samen in een rij; drie die geen trio zijn doven weer, en een trio dat je al hebt laat zijn rij oplichten."
+    },
+    "controls": {
+      "move": "kies een amulet",
+      "pick": "laat hem oplichten of doof hem"
+    },
+    "hint": {
+      "card": "De gemarkeerde amulet hoort bij een trio dat nog niet in een rij ligt.\nZoek het paar dat het trio compleet maakt.",
+      "partner": "De gemarkeerde amuletten horen samen bij een trio dat nog niet in een rij ligt.\nZoek de amulet die ze compleet maakt."
+    }
+  },
   "lightbeam": {
     "rules": {
       "mirrors": "Een spiegel buigt het licht langs elk van zijn kanten. De streepjes eromheen laten zien hoe hij nog kan liggen: de meeste geven een kwartslag, sommige blijven daar net onder en sturen het licht schuin weg.",

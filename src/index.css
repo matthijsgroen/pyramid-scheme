@@ -439,6 +439,21 @@ body {
     }
   }
 
+  /* A trio picked a second time: the row already holding it catches the light, once, and settles. It says
+     "you have this one" and nothing about the trios still missing. */
+  --animate-trio-again: trio-again 900ms ease-out;
+  @keyframes trio-again {
+    0%,
+    100% {
+      box-shadow: 0 0 0 0 rgba(253, 230, 138, 0);
+      filter: brightness(1);
+    }
+    30% {
+      box-shadow: 0 0 0 4px rgba(253, 230, 138, 0.75);
+      filter: brightness(1.6);
+    }
+  }
+
   /* A blossom arriving on a plant that has its water. Opacity alone: the flower appears, it does not
      inflate. */
   --animate-flower-in: flower-in 320ms ease-out;
