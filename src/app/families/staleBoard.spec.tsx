@@ -22,6 +22,7 @@ const FAMILIES = [
   "procession",
   "futoshiki",
   "pyramids",
+  "canal",
   "balance-scale",
   "lightbeam",
 ]

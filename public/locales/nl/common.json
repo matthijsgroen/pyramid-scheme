@@ -544,6 +544,77 @@
       "caseSplit": "Stel dat dit vakje {{value}} was: volg het door en het bord loopt vast. Dus het is geen {{value}}."
     }
   },
+  "canal": {
+    "name": "Irrigatiekanaal",
+    "goal": "Eén kanaal loopt van de rivier naar het veld, door precies zoveel vakjes van elke rij en kolom als het getal zegt.",
+    "rules": {
+      "one": "Het kanaal is één ononderbroken lijn: geen vertakkingen, geen kruisingen, geen kringen.",
+      "counts": "Het getal naast een rij, of boven een kolom, zegt door hoeveel van zijn vakjes het kanaal loopt.",
+      "given": "Stukken met stenen oevers zijn al gegraven, en het kanaal loopt erdoor.",
+      "dig": "Sleep over aangrenzende vakjes om een stuk kanaal te graven. Sleep terug over een stuk om het weer dicht te gooien.",
+      "dry": "Tik op een vakje om het met een X droog te markeren, en tik nog eens om de markering weg te halen. Het kanaal blijft uit een droog vakje."
+    },
+    "hint": {
+      "mistake": {
+        "stretch": "Dit stuk hoort niet bij het kanaal.",
+        "dry": "Dit vakje is droog gemarkeerd, maar het kanaal loopt erdoor."
+      },
+      "lineDone": {
+        "row_one": "Deze rij heeft zijn {{count}} vakje kanaal al, dus de rest blijft droog.",
+        "row_other": "Deze rij heeft zijn {{count}} vakjes kanaal al, dus de rest blijft droog.",
+        "col_one": "Deze kolom heeft zijn {{count}} vakje kanaal al, dus de rest blijft droog.",
+        "col_other": "Deze kolom heeft zijn {{count}} vakjes kanaal al, dus de rest blijft droog."
+      },
+      "lineFull": {
+        "row_one": "Deze rij heeft nog {{count}} vakje kanaal nodig, en er is er nog maar {{count}} over.",
+        "row_other": "Deze rij heeft nog {{count}} vakjes kanaal nodig, en er zijn er nog maar {{count}} over.",
+        "col_one": "Deze kolom heeft nog {{count}} vakje kanaal nodig, en er is er nog maar {{count}} over.",
+        "col_other": "Deze kolom heeft nog {{count}} vakjes kanaal nodig, en er zijn er nog maar {{count}} over."
+      },
+      "continue": {
+        "end": "Dit uiteinde van het kanaal kan nog maar één kant op.",
+        "through": "Het kanaal loopt door het gemarkeerde vakje, en dat heeft nog maar twee wegen in en uit."
+      },
+      "deadEnd": "Het kanaal zou het gemarkeerde vakje in kunnen, maar er nooit meer uit.",
+      "noLoop": {
+        "ring": "Deze twee uiteinden verbinden maakt een kring.",
+        "early": "Deze twee verbinden maakt het kanaal af terwijl er nog vakjes nodig zijn."
+      },
+      "lineParity": {
+        "odd": {
+          "row": "De rivier en het veld liggen aan weerskanten van de grens tussen deze rijen, dus het kanaal steekt die een oneven aantal keer over. Het steekt nu {{crossings}} keer over, en er is nog één plek over.",
+          "col": "De rivier en het veld liggen aan weerskanten van de grens tussen deze kolommen, dus het kanaal steekt die een oneven aantal keer over. Het steekt nu {{crossings}} keer over, en er is nog één plek over."
+        },
+        "even": {
+          "row": "De rivier en het veld liggen aan dezelfde kant van de grens tussen deze rijen, dus het kanaal steekt die een even aantal keer over. Het steekt nu {{crossings}} keer over, en er is nog één plek over.",
+          "col": "De rivier en het veld liggen aan dezelfde kant van de grens tussen deze kolommen, dus het kanaal steekt die een even aantal keer over. Het steekt nu {{crossings}} keer over, en er is nog één plek over."
+        }
+      },
+      "mustReach": {
+        "through": "Elke weg van de rivier naar het veld gaat door het gemarkeerde vakje.",
+        "unreachable": "Water uit de rivier kan de gemarkeerde vakjes nooit bereiken."
+      },
+      "overspend": {
+        "row_one": "Graaf het gemarkeerde vakje en het kanaal moet doorlopen tot deze rij meer dan zijn {{count}} vakje heeft.",
+        "row_other": "Graaf het gemarkeerde vakje en het kanaal moet doorlopen tot deze rij meer dan zijn {{count}} vakjes heeft.",
+        "col_one": "Graaf het gemarkeerde vakje en het kanaal moet doorlopen tot deze kolom meer dan zijn {{count}} vakje heeft.",
+        "col_other": "Graaf het gemarkeerde vakje en het kanaal moet doorlopen tot deze kolom meer dan zijn {{count}} vakjes heeft."
+      },
+      "move": {
+        "dig_one": "Graaf het gearceerde stuk.",
+        "dig_other": "Graaf de gearceerde stukken.",
+        "dry_one": "Markeer het gearceerde vakje als droog.",
+        "dry_other": "Markeer de gearceerde vakjes als droog."
+      }
+    },
+    "controls": {
+      "move": "kies een vakje",
+      "grab": "pak het vakje op",
+      "dig": "graaf verder, of terug om dicht te gooien",
+      "drop": "leg het neer",
+      "dry": "markeer het vakje droog"
+    }
+  },
   "lightbeam": {
     "rules": {
       "mirrors": "Een spiegel buigt het licht langs elk van zijn kanten. De streepjes eromheen laten zien hoe hij nog kan liggen: de meeste geven een kwartslag, sommige blijven daar net onder en sturen het licht schuin weg.",
