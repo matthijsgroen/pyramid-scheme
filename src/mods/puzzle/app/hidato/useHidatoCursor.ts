@@ -4,9 +4,9 @@ import type { InputHandler } from "@/app/input/actions"
 import { hexFromKey, hexKey, type Hex } from "@/mods/puzzle/game/hidato/hex"
 
 /**
- * Which neighbour each direction reaches on the pointy-top comb (keyboard-controller-plan.md, V11). Left and
- * right are the cells beside; up and down are the upper-left and lower-left cells, and `right` (held alt, or
- * E and X) bends them to the upper-right and lower-right.
+ * Which neighbour each direction reaches on the pointy-top comb (docs/game-design/keyboard-and-controller.md).
+ * Left and right are the cells beside; up and down are the upper-left and lower-left cells, and `right` (held
+ * alt, or E and X) bends them to the upper-right and lower-right.
  */
 export const NEIGHBOUR_KEYS: readonly { dir: Direction; right: boolean; step: Hex }[] = [
   { dir: "n", right: false, step: { q: 0, r: -1 } },

@@ -205,7 +205,7 @@ the mouth). `yarn repaint default/pipeHole` then serves the prompt; the import u
 **Build:** a floor with two pipes is refused when its locks are planned (`pipesOnOneFloor`, `src/game/lockPlan.ts`)
 until question 6 is answered; one pipe wears no mark, as painted controls wear none. The pipe in
 `docs/mods/mechanic-contract.md` §3.2 (holes, post and take, one stone at a time, not a plate, binding `pipe` to
-`stonePipe`) and §8 Settled; the handover and `docs/designer-todo.md` updated.
+`stonePipe`) and §8 Settled; `docs/roadmap.md` updated.
 
 **Tests prove:** `lockPlan.spec.ts`: two made-up pipe locks on one floor are refused by name.
 

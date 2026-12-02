@@ -722,6 +722,10 @@ A prop is graded on its LIGHT end only — its dark end is its own shadow, which
 cannot see an object that is the right value and the wrong size. Every prop in this set that shipped
 wrong shipped wrong because it was judged from the generation instead of from the tile.
 
+**A variant of an accepted prop** (lit, pressed, with a stone, a lighter value) is a Gemini edit of its master,
+attached with "THIS VERY OBJECT … change only its values", never a fresh roll. A shadow that comes back magenta:
+`art/deshadow.sh <render> clean.png <kind>-shadow.png`, then import with `--seat=… --seat-opacity=0.55`.
+
 ## What this bought, honestly
 
 The pipeline did NOT make the market table better: that prop took one roll to paint by hand and looked

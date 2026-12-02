@@ -118,7 +118,7 @@ tombs are not sites in this table; their locks are below.
 
 ### Starter tomb
 
-A tomb's floor locks feel one tier up (`docs/superpowers/specs/2026-10-22-tomb-redesign-design.md` §5–6), so the
+A tomb's floor locks feel one tier up (`pyramid-interior-design.md`, "Two levels"), so the
 starter tomb's are junior locks, with one expert-weight capstone. The cave is the first floor lock a starter player
 meets: levers and doors only.
 

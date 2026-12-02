@@ -49,6 +49,12 @@ draws in one style (`MECHANISM_STYLE` in `src/app/SiteMap/mechanismStyle.ts`): `
 nested `light/bone`. A piece resolves deepest style first and falls back one segment at a time — `light/bone`,
 then `light`, then `default`, then the placeholder — so a style needs only the pieces it changes.
 
+Floors are not littered with icons: no door shows a mark. A door with several controls opens a board (the
+gate face) with each owner's icon and mark; a torch or lever owning such a door wears a small chip at its
+foot; painted controls (torch, lever, plate) draw no marker square. The sequence tile is sandstone with a
+plain top; its glyph's colour is its state: dark not walked, light blue in order, red out of order. Water
+is dense: the floor under a flooded cell is mostly hidden.
+
 ## The camera — one angle for the whole set
 
 Every file is drawn from the SAME viewpoint, and the renderer pins it. A side wall seen edge-on is
@@ -512,3 +518,49 @@ cushions are keyed to holes the real floor shows through, so two grids of slabs 
 here" at a glance. A rounded pooled shape of green says the opposite — it reads as something spilt, and a
 player who reads the floor as a hazard walks around it. A mat of blades cannot be mistaken for a fluid,
 which is the whole reason this tile is drawn as grass rather than as a cushion of moss.
+
+## Explorer poses
+
+### Carrying a stone
+
+Made by editing the walking sheet (`art/README.md`, "The explorer"), not by drawing him again. This needs
+the large walking poses, which are made once.
+
+```
+yarn build-sheet /tmp/walk.png explorer-s explorer-n explorer-e --from=art/masters/explorer
+# generator: the edit below, on /tmp/walk.png
+yarn cut-sheet ~/Downloads/carry.png --out=/tmp/carry --rows=front,back,side --min=0.8
+# keep each cut as art/masters/explorer/explorer-carry-{s,n,e}-<n>.webp, then import each:
+yarn import-tile art/masters/explorer/explorer-carry-s-1.webp --tier=default --name=explorer-carry-s-1 --slot=explorer --filter=smooth
+```
+
+The edit:
+
+```
+Edit this sprite sheet. Keep the same character, outfit, palette, layout, spacing and number of frames,
+and keep each frame's leg pose. Change only this: he carries a rough limestone block, about the size of a
+large loaf, hugged to his chest in both arms, leaning back slightly under its weight. His lit torch is
+tucked over his right shoulder into the pack strap, flame above his head. Same flat magenta background.
+```
+
+### Riding a zipline
+
+Made by editing the walking sheet (`art/README.md`, "The explorer"), the way the carrying set is made. It is
+one pose per facing, so build the sheet from the first walking frame of each:
+
+```
+yarn build-sheet /tmp/one-each.png explorer-s-1 explorer-n-1 explorer-e-1 --from=art/masters/explorer
+# generator: the edit below, on /tmp/one-each.png
+yarn cut-sheet ~/Downloads/zip.png --out=/tmp/zip --rows=front,back,side --min=0.8
+# keep front-1, back-1, side-1 as art/masters/explorer/explorer-zip-{s,n,e}.webp, then import each:
+yarn import-tile art/masters/explorer/explorer-zip-s.webp --tier=default --name=explorer-zip-s --slot=explorer --filter=smooth
+```
+
+The edit:
+
+```
+Edit this sprite sheet. Keep the same character, outfit, palette, layout and spacing. Change only the
+pose: he hangs from a wooden zipline handle gripped in both raised hands, the handle at the very top of
+the frame, legs tucked up, body swung slightly back. His lit torch is tucked over his right shoulder into
+the pack strap, flame beside his head. No cable drawn. Same flat magenta background.
+```

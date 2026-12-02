@@ -175,7 +175,7 @@ moves every floor after it.
 | 23  | `standSwitches.ts`        | `forks`                                                  | `switchRooms`      | G5's decision                                                       |
 | 24  | `standForkSwitches.ts`    | `junctions`, `keys`, `lay`, `nodeExitsOf`, `rooms`       | `forkSwitchRooms`  | G6's decision                                                       |
 | 25  | `placePipeHoles.ts`       | `labels`, `rooms`, `edgeAllowed`, `drops`, `switchWays`  | `pipeHoles`        | the stone pipe (stone-pipe.md); draws nothing                       |
-| 26  | `seatChambers.ts`         | `rooms`, `nodeExitsOf`, `lay`, `drops`, `pipeHoles`      | `chambers`         | pass-through-chambers-plan.md; draws nothing                        |
+| 26  | `seatChambers.ts`         | `rooms`, `nodeExitsOf`, `lay`, `drops`, `pipeHoles`      | `chambers`         | seats the pass-through chambers; draws nothing                      |
 | —   | `render.ts`               | all                                                      | grid               | 3720–4101, then G4–G7's writes                                      |
 | —   | `validate.ts`             | state, grid, its open and shut views                     | —                  | 4103–4467's checks                                                  |
 | —   | `standPieces.ts`          | `maze`, `switchWays`, `pipeHoles`, grid                  | grid               | G8, G9 (4470–4518)                                                  |

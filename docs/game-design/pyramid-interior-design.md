@@ -379,8 +379,7 @@ All mechanics active. Up to 3 floors. Floor 2 carries map pieces for wizard_b; f
 
 ### Two levels — the cave, then the cavern
 
-Every tomb is a journey of **two levels, two nodes on its map** (`TOMB_STRUCTURES` `levelCount: 2`,
-`docs/superpowers/specs/2026-10-22-tomb-redesign-design.md`). The starter tomb is described first; the other
+Every tomb is a journey of **two levels, two nodes on its map** (`TOMB_STRUCTURES` `levelCount: 2`). The starter tomb is described first; the other
 tiers' tombs share its shape without locks (last bullet).
 
 - **Level 1, the cave.** Exterior: a desert ridge with a cave mouth and an Enter button, no board

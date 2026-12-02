@@ -236,7 +236,9 @@ a journey can hold two. The formula walls come from one table (`reading/formula.
 junior up, on floor 1 of the first treasure tomb, a gap (`missing`) on the shared lying stela
 `formulaPanel`. Opened without the sign, the wall plays its `hint` — Fez naming the ghost to go back to —
 every visit; heard once, it is the proof the wall was seen, and that ghost's next visit plays
-`formula.<tier>.gift` and hands the sign over whole. A wall whose `after` has been heard stands repaired.
+`formula.<tier>.gift` and hands the sign over whole. A wall whose `after` has been heard stands repaired. The gift
+shows on the reward screen headed "You received:"; its tile carries the wall's tier, not the giver's. A gift
+always plays first, even while that ghost's own wall is still wrong.
 
 ### How the Sphinx assembles its name (decided, built)
 

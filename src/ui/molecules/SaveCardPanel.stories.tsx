@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
-import cardPng from "../../../docs/review/junior/save-card/starter-1L-card.png"
+import cardPng from "./SaveCardPanel.example.png"
 import { SaveCardPanel } from "./SaveCardPanel"
 
 const meta = {

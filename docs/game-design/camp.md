@@ -1,11 +1,9 @@
 # Camp — home base, healing and camp loot
 
-Status: built, except the animals (bought at Fez, they open the next tier or an optional tomb), which wait on
-the designer's loot-placement decision (`docs/review-camp-release.md`)  
+Status: built; the animals are bought at Fez's stall and open the next tier or an optional tomb  
 Date: 2026-10-23, current as of 2026-10-25  
 Sketches: [`docs/design/camp-sketches/`](../design/camp-sketches/README.md)  
-See also: [`camp loot spec`](../superpowers/specs/2026-10-23-camp-loot-design.md) (what the player finds and how
-the camp grows), `pyramid-interior-design.md §11` (traps and health), `shop-mechanic.md` (economy guard),
+See also: `pyramid-interior-design.md §11` (traps and health), `shop-mechanic.md` (economy guard),
 `docs/mods/ARCHITECTURE.md` (the `camp` mod), `docs/loot-report.md` (what lies where)
 
 ---
@@ -48,6 +46,12 @@ always one tap.
   with the number of new items; the story log is one of its tabs); the **stained-glass window** opens the
   mosaic; the **map table** opens Alle reizen on a phone, and on desktop pressing it makes the side panel
   grow and brighten while held. The fire is not an entrance.
+- **A detector's level is the number of its parts found**, in any order (compass 3, corridor finder 4). The
+  compass and the corridor finder (a listening horn by the table) stand at the map table from their first
+  part. The table opens the Kaarttafel screen: Reizen plus a tab per detector held. The compass runs
+  far→near (pyramid, floor, cell; camp stops at floor), offers only signs begun, and names only pieces that
+  can be taken now on floors the player has stood on. The corridor finder runs near→far and names journeys
+  only at L4. The on/off switch stays in the pyramid readout.
 - **Coming home** is a moment: the fire, the hearts refilled, the haul found since the last homecoming,
   then **Uitpakken**. An empty haul shows only the fire and the hearts. Nothing chains into the next
   journey.
@@ -76,20 +80,20 @@ built yet). Camp loot lies on puzzle slots of its own tier and never gates anyth
 
 **12 spots that keep growing.** A spot appears in one tier and gains additions in every later tier:
 
-| Spot           | Beginner                         | Junior                          | Expert               | Master                            | Wizard                         |
-| -------------- | -------------------------------- | ------------------------------- | -------------------- | --------------------------------- | ------------------------------ |
-| Fire pit       | stone ring, fire, cooking stones | pot over the fire               | seating stones       | clay oven                         | cushions and rugs on the seats |
-| Sleeping place | reed mat, blanket, windbreak     | tent, rug in the tent           | flag on the tent     | second tent                       | pavilion                       |
-| Water          | gourd, jar                       | second jar                      | water trough         | stone well                        | roof, crank and rope           |
-| Cooking corner | —                                | tripod, spice rack, bread board | bread oven           | drying rack with fish             | feast                          |
-| Donkey         | —                                | halter, donkey, saddlebags      | cart with blanket    | second donkey                     | painted cart                   |
-| Camel          | —                                | —                               | rope, camel, saddle  | second camel, trough              | caravan banner                 |
+| Spot           | Beginner                         | Junior                          | Expert              | Master                            | Wizard                         |
+| -------------- | -------------------------------- | ------------------------------- | ------------------- | --------------------------------- | ------------------------------ |
+| Fire pit       | stone ring, fire, cooking stones | pot over the fire               | seating stones      | clay oven                         | cushions and rugs on the seats |
+| Sleeping place | reed mat, blanket, windbreak     | tent, rug in the tent           | flag on the tent    | second tent                       | pavilion                       |
+| Water          | gourd, jar                       | second jar                      | water trough        | stone well                        | roof, crank and rope           |
+| Cooking corner | —                                | tripod, spice rack, bread board | bread oven          | drying rack with fish             | feast                          |
+| Donkey         | —                                | halter, donkey, saddlebags      | cart with blanket   | second donkey                     | painted cart                   |
+| Camel          | —                                | —                               | rope, camel, saddle | second camel, trough              | caravan banner                 |
 | Map table      | map (fixed)                      | —                               | table               | star map, scroll case             | astrolabe, reed globe          |
-| Palm garden    | —                                | —                               | seed, sprout, palm   | second palm, dates                | lotus planter, fig tree        |
-| Ibis pond      | —                                | —                               | —                    | edge stones, papyrus, reeds, ibis | lotus, second ibis             |
-| Lookout tower  | —                                | —                               | —                    | post, platform, ladder, roof      | flag, signal fire              |
-| God statues    | —                                | —                               | —                    | —                                 | Thoth, Bastet, Anubis, Ra      |
-| Star canopy    | —                                | —                               | —                    | —                                 | poles, cloth, stars, planets   |
+| Palm garden    | —                                | —                               | seed, sprout, palm  | second palm, dates                | lotus planter, fig tree        |
+| Ibis pond      | —                                | —                               | —                   | edge stones, papyrus, reeds, ibis | lotus, second ibis             |
+| Lookout tower  | —                                | —                               | —                   | post, platform, ladder, roof      | flag, signal fire              |
+| God statues    | —                                | —                               | —                   | —                                 | Thoth, Bastet, Anubis, Ra      |
+| Star canopy    | —                                | —                               | —                   | —                                 | poles, cloth, stars, planets   |
 
 The chest, the mosaic window and the campfire's glow are fixed from the start: they anchor the camp
 as home even when it is nearly empty.
