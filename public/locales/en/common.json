@@ -1569,7 +1569,14 @@
       }
     },
     "events": {
-      "default": ["the fire", "the water carrying", "the baking", "the boat trip", "the ox driving", "the night watch"],
+      "default": [
+        "the fire",
+        "the water carrying",
+        "the baking",
+        "the boat trip",
+        "the ox driving",
+        "the night watch"
+      ],
       "funerary": [
         "the plastering",
         "the grid drawing",
@@ -1967,5 +1974,25 @@
     },
     "writeFailed": "The save could not be written; this device kept its own.",
     "writeLost": "The save could not be replaced and this device's save may be incomplete."
+  },
+  "trios": {
+    "name": "Amulet Trios",
+    "goal": "Every trio among the amulets lies in a row of its own.",
+    "rules": {
+      "pieces": "Each amulet carries one, two or three pyramids, sun discs or stone blocks: open, striped or solid.",
+      "piecesColour": "Each amulet carries one, two or three pyramids, sun discs or stone blocks: open, striped or solid, in lapis, terracotta or gold.",
+      "trio": "Three amulets are a trio when each of those things is the same on all three, or different on all three.",
+      "rows": "There is one row for every trio on the table, so an empty row is a trio still to find.",
+      "overlap": "An amulet may belong to more than one trio.",
+      "enter": "Tap three amulets to lay them in a row. Three that are not a trio go back to the table; a trio you already have lights up its row."
+    },
+    "controls": {
+      "move": "choose an amulet",
+      "pick": "pick it up or put it back"
+    },
+    "hint": {
+      "card": "The marked amulet belongs to a trio you have not laid in a row yet.\nFind the pair that completes it.",
+      "partner": "The marked amulets belong together in a trio you have not laid in a row yet.\nFind the amulet that completes them."
+    }
   }
 }

@@ -1569,7 +1569,14 @@
       }
     },
     "events": {
-      "default": ["het vuur", "het water halen", "het bakken", "de boottocht", "het ossen drijven", "de nachtwake"],
+      "default": [
+        "het vuur",
+        "het water halen",
+        "het bakken",
+        "de boottocht",
+        "het ossen drijven",
+        "de nachtwake"
+      ],
       "funerary": [
         "het pleisteren",
         "het uitzetten van het raster",
@@ -1967,5 +1974,25 @@
     },
     "writeFailed": "De save kon niet worden opgeslagen; dit apparaat houdt zijn eigen save.",
     "writeLost": "De save kon niet vervangen worden; de save op dit apparaat is mogelijk onvolledig."
+  },
+  "trios": {
+    "name": "Amulettrio's",
+    "goal": "Elk trio onder de amuletten ligt in een eigen rij.",
+    "rules": {
+      "pieces": "Elke amulet draagt één, twee of drie piramides, zonneschijven of stenen blokken: open, gestreept of massief.",
+      "piecesColour": "Elke amulet draagt één, twee of drie piramides, zonneschijven of stenen blokken: open, gestreept of massief, in lapis, terracotta of goud.",
+      "trio": "Drie amuletten vormen een trio als elk van die dingen op alle drie gelijk is, of op alle drie verschillend.",
+      "rows": "Er is één rij voor elk trio op tafel, dus een lege rij is een trio dat je nog moet vinden.",
+      "overlap": "Een amulet kan bij meer dan één trio horen.",
+      "enter": "Tik drie amuletten aan om ze in een rij te leggen. Drie die geen trio zijn gaan terug naar tafel; een trio dat je al hebt laat zijn rij oplichten."
+    },
+    "controls": {
+      "move": "kies een amulet",
+      "pick": "pak hem op of leg hem terug"
+    },
+    "hint": {
+      "card": "De gemarkeerde amulet hoort bij een trio dat nog niet in een rij ligt.\nZoek het paar dat het trio compleet maakt.",
+      "partner": "De gemarkeerde amuletten horen samen bij een trio dat nog niet in een rij ligt.\nZoek de amulet die ze compleet maakt."
+    }
   }
 }
