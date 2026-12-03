@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## Unreleased
 
+## 0.49.0 - 2026-12-03
+
 ### Added
 
 - Music and sound: background music (off by default, in Settings) and quiet sounds for torches, levers, chests, traps, puzzles and more.
