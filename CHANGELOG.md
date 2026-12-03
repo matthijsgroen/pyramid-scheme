@@ -9,33 +9,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- Background music (Egyptian Dawn by kaazoom), off by default; switch it on in Settings. It fades out during puzzles and traps (quickly for a trap) and returns once a solved board shows your time.
-- A move on a puzzle board makes a soft tap.
-- Lighting a torch makes a sound.
-- A first small puzzle right after meeting Fez in the very first pyramid.
-- Quiet sounds for levers, stones, chests, coins, traps, the campfire, finds, healing, opened locks and solved puzzles.
+- Music and sound: background music (off by default, in Settings) and quiet sounds for torches, levers, chests, traps, puzzles and more.
+- A first small puzzle right after meeting Fez.
 - Settings open from inside an expedition.
 
 ### Changed
 
-- Rush hour by the water is now barges at a stone quay; a boat you move leaves rings on the water and settles with a splash.
-- Rush hour: your boat now always starts in one of the two middle rows, so a board can no longer be read off from the edge.
-- Sudoku, futoshiki and sumplete take on the colours of their place: the Nile, lamplight, or lapis and gold.
-- Themed expeditions mix in more puzzle types: sudoku, futoshiki and sumplete can turn up in any of them, rush hour and balance scale in the ibis marsh.
-- Junior canister boards vary: some open the other way round, some start with the water split over two.
-- In the Lighthouse of Alexandria, the torch in pyramids 2 and 5 goes out under water, like every torch.
-- A built camp structure that stands on one not built yet says what it waits for.
-- The camp mosaic shows how many pieces are waiting to be placed in a badge, like the chest.
+- Puzzles: more variety per expedition, rush hour with barges at a quay, and boards in the colours of their place.
+- Camp: structures say what they wait for, and the mosaic shows pieces waiting to be placed.
 
 ### Fixed
 
-- Sound effects on iPhone play from the start, without first switching the music on.
-- The canister hint no longer crashes when the amount asked for is a canister’s own size.
-- Pinch-zooming the camp on iPhone no longer crashes the browser.
-- A shut door can no longer be walked through when the ground behind it was explored before.
-- Walking up to a shut door no longer puts you behind it; a save stuck there resumes at your last stop.
-- A door beside or behind you no longer turns see-through.
-- An open gate lies sunk in the floor across the whole width of its passage, behind the wall in front of it, instead of standing up as a thin post.
+- The torch in the Lighthouse of Alexandria goes out under water.
+- Pinch-zooming the camp on iPhone no longer crashes.
+- Doors: no more walking through or getting stuck behind a shut door, no see-through doors, and open gates lie in the floor.
+- Sound plays on iPhone from the start; the canister hint no longer crashes.
 
 ## 0.48.4 - 2026-11-23
 
